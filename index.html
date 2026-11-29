@@ -132,6 +132,7 @@ body.dev-cover .su-foot{padding:8px 16px 12px}
   .scr > .body:has(> .qhead){display:flex;flex-direction:column}
   .scr > .body:has(> .qhead) > *{flex:none}
   .scr > .body:has(> .qhead) > .canvas{flex:1 1 auto;height:auto !important;min-height:96px;max-height:380px}
+  .scr > .body:has(> .qhead) > .canvas{margin-bottom:calc(10px / 1.1)}  /* 모든 쓰기 영역 세로 10px 짧게 (문제 화면은 110% 확대라 나눠 줌) */
   .scr > .body:has(> .qhead) > .reveal.show{flex:none}
 /* 폴드8 커버: 홈이 스크롤 없이 한 화면에 들어가도록 */
 body.dev-cover .hero{padding:11px 14px;border-radius:16px}
@@ -197,8 +198,14 @@ body.dev-cover .tile.wide b{font-size:14px}
   /* 학습 설정·결과 화면(모의시험 결과 포함)도 내용과 아래 버튼 10% 크게 */
   /* 사전·북마크 한자·한자정보: 내용과 아래 버튼 10% 크게 */
   #scr-dict > .body, #scr-kbm > .body, #scr-kdet > .body, #scr-kdet > .kd-foot{zoom:1.1}
+  #scr-kdet > .body{zoom:1.32}
+  .kdet .top .muted{white-space:nowrap}  /* 「한자 No.1 (552) 준1급」 한 줄 */
+  .kdet .top .big{flex:none}
+  .kdet .kd-acts{gap:0}
+  body.dev-cover #scr-kdet .kdet .top .big{width:80px;height:80px;font-size:54px}  /* 커버: 한 줄에 들어가게 큰 한자 칸만 조금 작게 */  /* 한자정보 내용 20% 더 크게 (110% → 132%) */
+  .kpop-b{zoom:1.2}  /* 문제 화면의 한자정보 창도 20% 크게 */
   #scr-kbm > .body{zoom:1.21}  /* 북마크 한자는 한 번 더 10% (110% → 121%) */
-  #scr-srs > .body{zoom:1.1}  /* 플래쉬 카드도 10% 크게 */
+  #scr-srs > .body{zoom:1.32}  /* 플래쉬 카드: 110% → 20% 더 크게 */
   #scr-srs > .kd-foot{zoom:1.089}  /* 플래쉬 카드 이전/다음 버튼: 121%에서 10% 줄임 */
   .scr[id^="set-"] > .body, .scr[id^="set-"] > .su-foot, .scr[id^="res-"] > .body, .scr[id^="res-"] > .res-foot, #scr-exres > .body, #scr-exres > .res-foot{zoom:1.1}
   /* 커버: 10% 키운 만큼 학습 설정의 챕터·세트 칸 위아래 여백만 줄여 한 화면에 */
@@ -356,7 +363,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   .ans-in{margin-top:14px;display:flex;gap:8px}
   .ans-in input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:17px;font-family:var(--mincho);background:var(--card);outline:none}
   .ans-in input:focus{border-color:var(--ink)}
-  .ans-in button{border:0;border-radius:12px;background:var(--ink);color:#fff;padding:0 16px;font-weight:700;font-family:inherit;cursor:pointer}
+  .ans-in button{border:0;border-radius:12px;background:var(--ink);color:#fff;padding:0 18.5px;font-weight:700;font-family:inherit;cursor:pointer}  /* 확인 버튼: 가로 5px 넓게 */
   .reveal{margin-top:12px;border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--line);display:none}
   .reveal.show{display:block}
   .reveal .res{font-weight:800;font-size:15px;margin-bottom:6px}
@@ -414,7 +421,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   /* flashcard */
   .flash{perspective:1200px;height:380px;cursor:pointer}
   /* ㊳: 카드가 화면 아래까지 남은 세로를 채움 */
-  #scr-srs .flash{flex:1 1 auto;height:auto;min-height:380px}
+  #scr-srs .flash{flex:1 1 auto;height:auto;min-height:240px}
   .flash .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
   .flash.flip .in{transform:rotateY(180deg)}
   .flash .f,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column}
@@ -2242,7 +2249,7 @@ if (D.full) {
   app.addEventListener('click', () => requestAnimationFrame(() => autoFit(cur)));
   /* 화면 높이가 모자라면(폴드 커버의 상태 표시줄·내비게이션 바 등) 그 화면 내용을 통째로 살짝 줄여 스크롤 없이 맞춤.
      목록이 길어 원래 스크롤하는 화면(사전·북마크·결과)은 제외 */
-  const NOFIT = /^(scr-dict|scr-kbm|res-|scr-exres)/;
+  const NOFIT = /^(scr-dict|scr-kbm|scr-kdet|res-|scr-exres)/;  /* 한자정보도 예시가 길면 스크롤 */
   const autoFit = s => { const b = s?.querySelector(':scope > .body'); if (!b || NOFIT.test(s.id) || s.querySelector('.reveal.show')) return; b.style.zoom = '';  /* 해설을 펼친 뒤에는 그대로(해설은 스크롤로 읽음) */
     const z0 = parseFloat(getComputedStyle(b).zoom) || 1;  /* CSS로 이미 키운 화면(문제 화면 110%)은 그 배율에서 시작 */
     for (let k = 0; k < 3; k++) { const z = parseFloat(b.style.zoom) || z0, o = b.scrollHeight - b.clientHeight; if (o <= 0) break; b.style.zoom = Math.max(.72, z * b.clientHeight / b.scrollHeight - .005).toFixed(3); } };
