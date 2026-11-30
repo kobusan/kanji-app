@@ -188,7 +188,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   .appbar .back{width:36px;height:36px;font-size:18px}  /* 뒤로 버튼 20% 크게 */
   /* 모든 문제 화면(과목별·준1급 한자·모의시험 문제): 내용과 아래 버튼 10% 크게 */
   .scr[id^="q-"] > .body, .scr[id^="q-"] > .qfoot, .scr[id^="scr-exq"] > .body, .scr[id^="scr-exq"] > .qfoot{zoom:1.1}
-  /* 모든 아래 버튼 높이 통일: ㉝ 「정답확인」 버튼 높이 기준 (커버 45.4px · 그 외 49.8px, 확대 배율을 나눠서 보이는 높이를 같게) */
+  /* 모든 아래 버튼 높이 통일: ㉝ 「정답 확인」 버튼 높이 기준 (커버 45.4px · 그 외 49.8px, 확대 배율을 나눠서 보이는 높이를 같게) */
   .scr{--bh:49.8px}
   body.dev-cover .scr{--bh:45.4px}
   .qfoot .btn, .su-foot .btn, .res-foot .btn, .kd-foot .btn, .exm-foot .btn{box-sizing:border-box;padding-top:0 !important;padding-bottom:0 !important;display:flex;align-items:center;justify-content:center;white-space:nowrap;height:calc(var(--bh) / 1.1)}
@@ -196,14 +196,14 @@ body.dev-cover .tile.wide b{font-size:14px}
   #scr-srs .kd-foot .btn{height:calc(var(--bh) / 1.089)}
   .qfoot .btn-row .btn, .res-foot .btn{min-width:0}
   /* 학습 설정·결과 화면(모의시험 결과 포함)도 내용과 아래 버튼 10% 크게 */
-  /* 사전·북마크 한자·한자정보: 내용과 아래 버튼 10% 크게 */
+  /* 사전·북마크 한자·한자 정보: 내용과 아래 버튼 10% 크게 */
   #scr-dict > .body, #scr-kbm > .body, #scr-kdet > .body, #scr-kdet > .kd-foot{zoom:1.1}
   #scr-kdet > .body{zoom:1.32}
   .kdet .top .muted{white-space:nowrap}  /* 「한자 No.1 (552) 준1급」 한 줄 */
   .kdet .top .big{flex:none}
   .kdet .kd-acts{gap:0}
-  body.dev-cover #scr-kdet .kdet .top .big{width:80px;height:80px;font-size:54px}  /* 커버: 한 줄에 들어가게 큰 한자 칸만 조금 작게 */  /* 한자정보 내용 20% 더 크게 (110% → 132%) */
-  .kpop-b{zoom:1.2}  /* 문제 화면의 한자정보 창도 20% 크게 */
+  body.dev-cover #scr-kdet .kdet .top .big{width:80px;height:80px;font-size:54px}  /* 커버: 한 줄에 들어가게 큰 한자 칸만 조금 작게 */  /* 한자 정보 내용 20% 더 크게 (110% → 132%) */
+  .kpop-b{zoom:1.2}  /* 문제 화면의 한자 정보 창도 20% 크게 */
   #scr-kbm > .body{zoom:1.21}  /* 북마크 한자는 한 번 더 10% (110% → 121%) */
   #scr-srs > .body{zoom:1.32}  /* 플래쉬 카드: 110% → 20% 더 크게 */
   #scr-srs > .kd-foot{zoom:1.089}  /* 플래쉬 카드 이전/다음 버튼: 121%에서 10% 줄임 */
@@ -386,7 +386,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   /* 정답/오답 줄 오른쪽 끝: 북마크 별 (☆/★) */
   .reveal .res-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
   .reveal .res-row .res{margin-bottom:0}
-  /* 자가채점형처럼 정답/오답 줄이 비어 있으면: 별을 정답 단어 줄 오른쪽 끝으로 */
+  /* 자가 채점형처럼 정답/오답 줄이 비어 있으면: 별을 정답 단어 줄 오른쪽 끝으로 */
   .reveal:has(> .res-row > .res:empty){position:relative}
   .reveal .res-row:has(> .res:empty){position:absolute;top:20px;right:14px;margin:0}
   .reveal:has(> .res-row > .res:empty) > .a{padding-right:34px}
@@ -478,7 +478,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   .dict-top .kbm-go .n{margin:0;font-size:10.5px}
   #scr-dict .search{font-size:16.8px;padding:12px 14px}
   .kbm-empty{grid-column:1/-1;font-size:12px;color:var(--ink3);line-height:1.6;padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
-  #exbmlist .kbm-empty{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:17.6px;font-size:13.2px}  /* 북마크 한자 플래쉬카드 안내문과 같은 모양(그 화면은 1.21배 확대 × .9091) */
+  #exbmlist .kbm-empty{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:17.6px;font-size:13.2px}  /* 북마크 한자 플래쉬 카드 안내문과 같은 모양(그 화면은 1.21배 확대 × .9091) */
   .klist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
   .klist div{aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font-family:var(--mincho);font-size:24px;position:relative}
   /* 한자마다 오른쪽 위 ☆ = 북마크 켜기/끄기 */
@@ -645,6 +645,10 @@ body.dev-cover .tile.wide b{font-size:14px}
   #exbmchap span small{white-space:nowrap}
   #exbmchap[hidden]{display:none}
   .exbm-tab span{white-space:nowrap}
+  .kind.exbm-tab{zoom:1.1;margin-bottom:8px;height:48.8px;flex-shrink:0}
+  body.dev-cover .kind.exbm-tab{height:44.8px}
+  body.dev-ipad .kind.exbm-tab, body.dev-ipad-l .kind.exbm-tab{height:49.4px}  /* 학습 설정 문제 종류 줄 높이(★ 칸의 숫자 줄 포함)와 같게 */  /* 학습 설정 「문제 종류」와 같은 모양·크기(학습 설정 화면은 110%) */
+  .kind.exbm-tab span b{font-family:inherit}
   #exbmlist .wr .rn{flex:none;font-size:10.5px;font-weight:700;color:var(--ai);background:#e8eef8;border-radius:6px;padding:1px 5px}
   #exbmGo:disabled{opacity:.35}
   #exbmchap span .kan{font-size:10px;color:var(--ai);margin-left:1px}
@@ -669,7 +673,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   /* ㊵㊶㊷ 모의시험 문제 */
   .exq-r{margin-left:auto;display:flex;align-items:center;gap:10px}
   .exq-sub{border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;cursor:pointer;white-space:nowrap}
-  .exq-stop{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}  /* 시험중지: 흰 버튼 */
+  .exq-stop{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}  /* 시험 중지: 흰 버튼 */
   .exq-r .exq-stop{margin-right:4px}  /* 오른쪽 마진 +8px (-4 → 4) */
   body.dev-cover .exq-r{gap:3px}
   body.dev-cover .exq-sub{padding:6px 6px}
@@ -680,7 +684,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   .exq-note{font-size:11px;margin-top:8px}
   .exm-gap{height:17px;margin:6px 0 8px}  /* 안내 문구를 지운 자리: 간격만 유지 */
   html.full .demo-ans{display:none}  /* 프로토타입에서는 정답 미리보기 숨김 */
-  /* 모의시험 손글씨 자가채점 */
+  /* 모의시험 손글씨 자가 채점 */
   .xg-row{display:flex;gap:8px;margin-top:10px}
   .xg-box{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
   .xg-box img{width:100%;height:auto;max-height:180px;object-fit:contain;background:var(--paper);border-radius:8px}
@@ -716,7 +720,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
 <div class="devbar"><b>미리보기</b><button data-dev="dev-cover">폴드8 커버 416×657</button><button data-dev="dev-main">폴드8 메인 840×1113</button><button data-dev="dev-ipad">아이패드 세로 1024×1366</button><button data-dev="dev-ipad-l">아이패드 가로 1366×1024</button></div>
 <header class="doc">
   <h1><span>漢検 準1級</span> 학습앱 — UI 화면 초안</h1>
-  <p>엑셀 <b>공부용원본</b>의 11개 시트(준1급 한자 + 대문 1~10)를 그대로 데이터로 쓰는 개인용 학습앱(PWA — 갤럭시 Z 폴드8·아이패드 프로 12.9 모두 브라우저에서 「홈 화면에 추가」로 설치)의 화면 초안입니다. 모든 문제·해설 텍스트는 엑셀에서 실제로 뽑아낸 행이며, 문제풀이 화면은 직접 눌러볼 수 있습니다.</p>
+  <p>엑셀 <b>공부용원본</b>의 11개 시트(준1급 한자 + 대문 1~10)를 그대로 데이터로 쓰는 개인용 학습앱(PWA — 갤럭시 Z 폴드8·아이패드 프로 12.9 모두 브라우저에서 「홈 화면에 추가」로 설치)의 화면 초안입니다. 모든 문제·해설 텍스트는 엑셀에서 실제로 뽑아낸 행이며, 문제 풀이 화면은 직접 눌러볼 수 있습니다.</p>
   <div class="legend">
     <span><b>(一)~(十)</b> 시트 1~10 = 시험 대문</span>
     <span><b>配当</b> 시트 「배당」 = 준1급 한자 사전</span>
@@ -726,19 +730,19 @@ html.app *{-webkit-tap-highlight-color:transparent}
 
 <section class="group">
   <h2><span class="num">0</span> 데이터 구조 → 화면 매핑</h2>
-  <p>시트별 열을 그대로 앱의 테이블로 옮깁니다. 출제 형식이 비슷한 시트끼리 같은 문제 화면 템플릿(입력형 / 자가채점형 / 선택형 / 카드형)을 공유하므로, 실제 구현할 화면 종류는 많지 않습니다.</p>
+  <p>시트별 열을 그대로 앱의 테이블로 옮깁니다. 출제 형식이 비슷한 시트끼리 같은 문제 화면 템플릿(입력형 / 자가 채점형 / 선택형 / 카드형)을 공유하므로, 실제 구현할 화면 종류는 많지 않습니다.</p>
   <table class="map">
     <tr><th>시트</th><th>대문</th><th class="n">문항</th><th>주요 열</th><th>문제 화면 템플릿</th><th>본시험 배점</th></tr>
     <tr><td>1</td><td class="jp">(一) 読み</td><td class="n" data-c="1"></td><td>문제 · 정답 · 음독 · 한국어의미 · 의미 · 중</td><td>입력형(히라가나) / 카드</td><td>1점×30</td></tr>
     <tr><td>2</td><td class="jp">(二) 表外の読み</td><td class="n" data-c="2"></td><td>문제 · 음독 · 정답 · 한국어의미 · 의미 · 중</td><td>입력형(히라가나)</td><td>1점×10</td></tr>
     <tr><td>3</td><td class="jp">(三) 熟語と一字訓</td><td class="n" data-c="3"></td><td>숙어 · 동사 · 숙어정답 · 동사정답 · 음독 · 의미</td><td>입력형 2칸(숙어+훈)</td><td>1점×10</td></tr>
-    <tr><td>4</td><td class="jp">(四) 共通の漢字</td><td class="n" data-c="4"></td><td>한자 · 음 · 문제 · 정답 · 읽기 · 그룹(3-1,3-2)</td><td>보기 선택 + 손글씨 자가채점</td><td>2점×5</td></tr>
-    <tr><td>5</td><td class="jp">(五) 書き取り</td><td class="n" data-c="5"></td><td>문제(가타카나) · 정답 · 음독 · 의미 · 중</td><td>자가채점형 + 손글씨 메모</td><td>2점×20</td></tr>
-    <tr><td>6</td><td class="jp">(六) 誤字訂正</td><td class="n" data-c="6"></td><td>문제 · 오(틀린 글자) · 정 · 정답 · 읽기</td><td>글자 탭 선택 + 손글씨 자가채점</td><td>2점×5</td></tr>
-    <tr><td>7</td><td class="jp">(七) 四字熟語</td><td class="n" data-c="7"></td><td>사자성어 · 음독 · 앞/뒤 2자와 읽기 · 의미 · 보충</td><td>글자별 읽기 → 칸 눌러 2자씩 공개 + 자가채점</td><td>2점×15</td></tr>
-    <tr><td>8</td><td class="jp">(八) 対義語・類義語</td><td class="n" data-c="8"></td><td>구분 · 단어/음독/의미 ×2</td><td>글자별 읽기 → 칸 눌러 공개 + 자가채점</td><td>2점×10</td></tr>
-    <tr><td>9</td><td class="jp">(九) 故事・諺</td><td class="n" data-c="9"></td><td>문제 · 정답 · 읽기 · 한국어번역 · 의미 · 보충</td><td>자가채점형 (정답 없는 행은 읽기 카드)</td><td>2점×10</td></tr>
-    <tr><td>10</td><td class="jp">(十) 文章題</td><td class="n" data-c="10"></td><td>문제 · 정답 · 음독 · 의미 · 중 · 구(읽/쓰)</td><td>읽기/쓰기 탭으로 나눠 풀기 (읽→입력형, 쓰→자가채점형)</td><td>읽1×10 + 쓰2×5</td></tr>
+    <tr><td>4</td><td class="jp">(四) 共通の漢字</td><td class="n" data-c="4"></td><td>한자 · 음 · 문제 · 정답 · 읽기 · 그룹(3-1,3-2)</td><td>보기 선택 + 손글씨 자가 채점</td><td>2점×5</td></tr>
+    <tr><td>5</td><td class="jp">(五) 書き取り</td><td class="n" data-c="5"></td><td>문제(가타카나) · 정답 · 음독 · 의미 · 중</td><td>자가 채점형 + 손글씨 메모</td><td>2점×20</td></tr>
+    <tr><td>6</td><td class="jp">(六) 誤字訂正</td><td class="n" data-c="6"></td><td>문제 · 오(틀린 글자) · 정 · 정답 · 읽기</td><td>글자 탭 선택 + 손글씨 자가 채점</td><td>2점×5</td></tr>
+    <tr><td>7</td><td class="jp">(七) 四字熟語</td><td class="n" data-c="7"></td><td>사자성어 · 음독 · 앞/뒤 2자와 읽기 · 의미 · 보충</td><td>글자별 읽기 → 칸 눌러 2자씩 공개 + 자가 채점</td><td>2점×15</td></tr>
+    <tr><td>8</td><td class="jp">(八) 対義語・類義語</td><td class="n" data-c="8"></td><td>구분 · 단어/음독/의미 ×2</td><td>글자별 읽기 → 칸 눌러 공개 + 자가 채점</td><td>2점×10</td></tr>
+    <tr><td>9</td><td class="jp">(九) 故事・諺</td><td class="n" data-c="9"></td><td>문제 · 정답 · 읽기 · 한국어번역 · 의미 · 보충</td><td>자가 채점형 (정답 없는 행은 읽기 카드)</td><td>2점×10</td></tr>
+    <tr><td>10</td><td class="jp">(十) 文章題</td><td class="n" data-c="10"></td><td>문제 · 정답 · 음독 · 의미 · 중 · 구(읽/쓰)</td><td>읽기/쓰기 탭으로 나눠 풀기 (읽→입력형, 쓰→자가 채점형)</td><td>읽1×10 + 쓰2×5</td></tr>
     <tr><td>배당</td><td class="jp">配当漢字</td><td class="n" data-c="배당"></td><td>한자 · 훈(한국) · 음독 · 훈독 · 예시×n · 읽/쓰 출제수 · 이체자</td><td>사전 + 플래시카드(SRS)</td><td>—</td></tr>
   </table>
 </section>
@@ -770,7 +774,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
 
 <section class="group">
   <h2><span class="num">2</span> 문제 풀이 화면 (직접 눌러볼 수 있음)</h2>
-  <p>시트 1~10 모두 시험 순서대로 문제 화면을 하나씩 두었습니다. 읽기 문제는 일본어 키보드로 입력해 자동 채점하고, 쓰기 문제는 손으로 써본 뒤 정답과 비교해 ○/× 자가채점합니다. 정답 공개 후에는 엑셀의 음독(한국 훈음) · 한국어의미 · 일본어 의미 · 빈도를 같은 해설 패널에 보여줍니다.</p>
+  <p>시트 1~10 모두 시험 순서대로 문제 화면을 하나씩 두었습니다. 읽기 문제는 일본어 키보드로 입력해 자동 채점하고, 쓰기 문제는 손으로 써본 뒤 정답과 비교해 ○/× 자가 채점합니다. 정답 공개 후에는 엑셀의 음독(한국 훈음) · 한국어의미 · 일본어 의미 · 빈도를 같은 해설 패널에 보여줍니다.</p>
   <div class="row">
     <div class="duo">
     <figure>
@@ -823,7 +827,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="q-kyotsu"></div></div>
-      <figcaption><b>⑫ (四) 共通の漢字 — 선택 + 쓰기</b>보기에서 읽기를 고르고(선택 표시만, 채점 안 함) 아래 칸에 한자를 써본 뒤 「정답 보기」 → ○/× 자가채점.</figcaption>
+      <figcaption><b>⑫ (四) 共通の漢字 — 선택 + 쓰기</b>보기에서 읽기를 고르고(선택 표시만, 채점 안 함) 아래 칸에 한자를 써본 뒤 「정답 보기」 → ○/× 자가 채점.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="res-kyotsu"></div></div>
@@ -837,7 +841,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="q-write"></div></div>
-      <figcaption><b>⑮ (五) 書き取り — 자가채점형</b>손글씨 칸에 써보고 「정답 보기」 → ○/× 선택.</figcaption>
+      <figcaption><b>⑮ (五) 書き取り — 자가 채점형</b>손글씨 칸에 써보고 「정답 보기」 → ○/× 선택.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="res-write"></div></div>
@@ -851,7 +855,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="q-goji"></div></div>
-      <figcaption><b>⑱ (六) 誤字訂正 — 선택 + 쓰기</b>틀린 글자를 탭해 표시만 하고(채점 안 함) 아래 칸에 바른 한자를 써본 뒤 「정답 보기」 → ○/× 자가채점.</figcaption>
+      <figcaption><b>⑱ (六) 誤字訂正 — 선택 + 쓰기</b>틀린 글자를 탭해 표시만 하고(채점 안 함) 아래 칸에 바른 한자를 써본 뒤 「정답 보기」 → ○/× 자가 채점.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="res-goji"></div></div>
@@ -895,7 +899,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="q-kotowaza"></div></div>
-      <figcaption><b>㉗ (九) 故事・諺 — 자가채점형</b>（ ）의 가타카나를 한자로. 정답 뒤에 고사 전체 읽기 · 직역 · 뜻을 보여줌.</figcaption>
+      <figcaption><b>㉗ (九) 故事・諺 — 자가 채점형</b>（ ）의 가타카나를 한자로. 정답 뒤에 고사 전체 읽기 · 직역 · 뜻을 보여줌.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="res-kotowaza"></div></div>
@@ -911,7 +915,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="q-bunsho"></div></div>
-      <figcaption><b>㉚ (十) 文章題 — 읽기/쓰기 분리</b>위쪽 탭으로 読み(「구」=읽, 입력형)와 書き取り(「구」=쓰, 손글씨 자가채점형)를 따로 풀기.</figcaption>
+      <figcaption><b>㉚ (十) 文章題 — 읽기/쓰기 분리</b>위쪽 탭으로 読み(「구」=읽, 입력형)와 書き取り(「구」=쓰, 손글씨 자가 채점형)를 따로 풀기.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="res-bunsho"></div></div>
@@ -926,7 +930,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="q-kanji"></div></div>
-      <figcaption><b>㉝ 配当漢字 — 読み/書き取り 탭</b>홈의 「配当漢字」로 들어오는 학습. 엑셀 B열 한자 번호 기준으로 묶은 예시 문제(초안은 챕터1-1 = 한자 1~10번의 예시 38문제). 読み: 밑줄 부분 읽기를 히라가나로 입력 → 자동 채점 · 書き取り: 히라가나를 한자로 손글씨 → ○/× 자가채점.</figcaption>
+      <figcaption><b>㉝ 配当漢字 — 読み/書き取り 탭</b>홈의 「配当漢字」로 들어오는 학습. 엑셀 B열 한자 번호 기준으로 묶은 예시 문제(초안은 챕터1-1 = 한자 1~10번의 예시 38문제). 読み: 밑줄 부분 읽기를 히라가나로 입력 → 자동 채점 · 書き取り: 히라가나를 한자로 손글씨 → ○/× 자가 채점.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="res-kanji"></div></div>
@@ -952,28 +956,28 @@ html.app *{-webkit-tap-highlight-color:transparent}
           <div class="klist" id="klist"></div>
         </div>
       </div></div>
-      <figcaption><b>㉟ 사전 목록</b>한자 번호 100자씩 챕터(1~100, 101~200 … 801~858, 9개)로 묶음 — 챕터를 누르면 아래에 그 챕터 한자가 펼쳐짐. 챕터 칸 오른쪽 위 ☆ = 그 챕터 한자 전부 북마크(모두 북마크면 금색 ★, 다시 누르면 확인 후 모두 해제). 클립이 걸린 한자가 든 챕터에는 왼쪽 위 빨간 점, 처음엔 그 챕터가 열림. 검색하면 챕터 없이 결과만. 왼쪽 위 집 = 홈. 검색창에 한자·음독·훈독·한국어 훈을 입력하면 바로 걸러짐. 한자를 누르면 ㊲ 상세. 엑셀 순서(No.1 그룹) 그대로. 한자마다 오른쪽 위 ☆을 누르면 북마크 켜기/끄기(★). 맨 위 검색칸 오른쪽 클립 칸(아래 = 클립을 건 한자)을 누르면 그 한자의 ㊲ 한자정보로, ★ 칸(아래 숫자 = 북마크 수)을 누르면 ㊱ 북마크 한자. 위 글자 수는 858자. (초안은 파일 크기 때문에 앞 100자만 넣음 — 실제 앱은 858자 전체)</figcaption>
+      <figcaption><b>㉟ 사전 목록</b>한자 번호 100자씩 챕터(1~100, 101~200 … 801~858, 9개)로 묶음 — 챕터를 누르면 아래에 그 챕터 한자가 펼쳐짐. 챕터 칸 오른쪽 위 ☆ = 그 챕터 한자 전부 북마크(모두 북마크면 금색 ★, 다시 누르면 확인 후 모두 해제). 클립이 걸린 한자가 든 챕터에는 왼쪽 위 빨간 점, 처음엔 그 챕터가 열림. 검색하면 챕터 없이 결과만. 왼쪽 위 집 = 홈. 검색창에 한자·음독·훈독·한국어 훈을 입력하면 바로 걸러짐. 한자를 누르면 ㊲ 상세. 엑셀 순서(No.1 그룹) 그대로. 한자마다 오른쪽 위 ☆을 누르면 북마크 켜기/끄기(★). 맨 위 검색칸 오른쪽 클립 칸(아래 = 클립을 건 한자)을 누르면 그 한자의 ㊲ 한자 정보로, ★ 칸(아래 숫자 = 북마크 수)을 누르면 ㊱ 북마크 한자. 위 글자 수는 858자. (초안은 파일 크기 때문에 앞 100자만 넣음 — 실제 앱은 858자 전체)</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="scr-kbm">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><div class="back">‹</div><h3>북마크 한자 플래쉬카드 <span class="muted"></span></h3></div>
+        <div class="appbar"><div class="back">‹</div><h3>북마크 한자 플래쉬 카드 <span class="muted"></span></h3></div>
         <div class="body">
           <div class="kgr" id="kbmgr"></div>
           <div class="kchap" id="kbmchap"></div>
           <div class="klist" id="kbmlist"></div>
         </div>
       </div></div>
-      <figcaption><b>㊱ 북마크 한자 플래쉬카드</b>사전과 같은 100자 챕터로 나눔 — 칸 아래 숫자는 그 챕터의 북마크 수(없으면 흐리게), 누르면 그 챕터의 북마크 한자만 표시. 플래쉬 카드 클립이 걸린 한자와 그 챕터에 빨간 점(사전 클립과는 별개). ㉟ 사전 목록 검색칸 오른쪽 ★ 칸으로 들어오는 화면. 사전에서 ☆을 눌러 북마크한 한자만 사전과 같은 배열로 모아 보여줌. 한자를 누르면 그 한자로 ㊳ 플래쉬 카드, ★을 누르면 북마크 해제(목록에서 빠짐). ‹ → 사전 목록.</figcaption>
+      <figcaption><b>㊱ 북마크 한자 플래쉬 카드</b>사전과 같은 100자 챕터로 나눔 — 칸 아래 숫자는 그 챕터의 북마크 수(없으면 흐리게), 누르면 그 챕터의 북마크 한자만 표시. 플래쉬 카드 클립이 걸린 한자와 그 챕터에 빨간 점(사전 클립과는 별개). ㉟ 사전 목록 검색칸 오른쪽 ★ 칸으로 들어오는 화면. 사전에서 ☆을 눌러 북마크한 한자만 사전과 같은 배열로 모아 보여줌. 한자를 누르면 그 한자로 ㊳ 플래쉬 카드, ★을 누르면 북마크 해제(목록에서 빠짐). ‹ → 사전 목록.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="scr-kdet">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><div class="back">‹</div><h3>한자정보</h3></div>
+        <div class="appbar"><div class="back">‹</div><h3>한자 정보</h3></div>
         <div class="body kdet" id="kdet"></div>
         <div class="kd-foot"><button class="btn ghost kd-prev" id="kdPrev">‹ 이전</button><button class="btn kd-next" id="kdNext">다음 ›</button></div>
       </div></div>
-      <figcaption><b>㊲ 한자정보</b>한자 줄 맨 오른쪽 ☆ = 북마크(★, 사전 목록의 별·㊱ 북마크 한자와 같이 바뀜), 그 왼쪽 클립 = 「여기까지 학습」 표시 — 한 자에만 걸 수 있고(다른 한자에 걸면 옮겨감), 사전 목록의 그 한자와 그 챕터에 빨간 점. 한국어 훈음, 음독·훈독, 이체자, 예시 단어(읽기+뜻). 아래 왼쪽 「‹ 이전」·오른쪽 「다음 ›」으로 앞뒤 번호 한자로 이동(버튼에 그 한자와 번호 표시, 첫/마지막 한자에서는 흐리게).</figcaption>
+      <figcaption><b>㊲ 한자 정보</b>한자 줄 맨 오른쪽 ☆ = 북마크(★, 사전 목록의 별·㊱ 북마크 한자와 같이 바뀜), 그 왼쪽 클립 = 「여기까지 학습」 표시 — 한 자에만 걸 수 있고(다른 한자에 걸면 옮겨감), 사전 목록의 그 한자와 그 챕터에 빨간 점. 한국어 훈음, 음독·훈독, 이체자, 예시 단어(읽기+뜻). 아래 왼쪽 「‹ 이전」·오른쪽 「다음 ›」으로 앞뒤 번호 한자로 이동(버튼에 그 한자와 번호 표시, 첫/마지막 한자에서는 흐리게).</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="scr-srs">
@@ -988,7 +992,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
         </div>
         <div class="kd-foot"><button class="btn ghost" id="fcPrev">‹ 이전</button><button class="btn" id="fcNext">다음 ›</button></div>
       </div></div>
-      <figcaption><b>㊳ 플래쉬 카드</b>카드 오른쪽 위 클립 = 플래쉬 카드 안에서만 쓰는 「여기까지 학습」 표시(한 장만, 사전 클립과 별개), 그 오른쪽 ☆ = 북마크(사전·한자정보·북마크 한자와 같은 북마크). 오답과 준1급 한자를 같은 큐에서 복습. 카드를 누르면 뒤집혀 음·훈과 뜻을 확인. 아래 「‹ 이전」「다음 ›」으로 카드 이동(북마크 한자에서 열면 북마크한 한자끼리, 위 숫자는 몇 번째 카드인지).</figcaption>
+      <figcaption><b>㊳ 플래쉬 카드</b>카드 오른쪽 위 클립 = 플래쉬 카드 안에서만 쓰는 「여기까지 학습」 표시(한 장만, 사전 클립과 별개), 그 오른쪽 ☆ = 북마크(사전·한자 정보·북마크 한자와 같은 북마크). 오답과 준1급 한자를 같은 큐에서 복습. 카드를 누르면 뒤집혀 음·훈과 뜻을 확인. 아래 「‹ 이전」「다음 ›」으로 카드 이동(북마크 한자에서 열면 북마크한 한자끼리, 위 숫자는 몇 번째 카드인지).</figcaption>
     </figure>
   </div>
 </section>
@@ -1002,19 +1006,19 @@ html.app *{-webkit-tap-highlight-color:transparent}
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
         <div class="appbar"><span class="res-home ico" data-exam-home title="홈" aria-label="홈"></span><h3>모의시험</h3><span class="timer">60:00</span></div>
         <div class="body">
-          <div class="exm-top"><div class="card exm-last"><span class="exm-lt">모의시험결과</span><b>143 → 158 → 85<small class="kan">(간)</small> → 166 → <span style="color:var(--shu)">171</span></b></div><div class="kbm-go exbm-go" title="모의시험 북마크 문제"><span class="s">★</span><span class="n">10</span></div></div>
+          <div class="exm-top"><div class="card exm-last"><span class="exm-lt">모의시험 결과</span><b>143 → 158 → 85<small class="kan">(간)</small> → 166 → <span style="color:var(--shu)">171</span></b></div><div class="kbm-go exbm-go" title="모의시험 북마크 문제"><span class="s">★</span><span class="n">10</span></div></div>
           <div class="exm-modes"><div class="exm on" data-mode="full"><b>실전 모드</b><div class="muted">200점 · 60분 · 130문제<br>합격선 약 160점</div></div><div class="exm" data-mode="half"><b>간단 모드</b><div class="muted">104점 · 30분 · 67문제<br>대문별 문제 수 50%(홀수는 올림) · 합격선 약 83점</div></div></div>
           <div class="exm-gap"></div>
           <div id="exam"></div>
         </div>
         <div class="exm-foot"><button class="btn shu">시험 시작</button></div>
       </div></div>
-      <figcaption><b>㊴ 모의시험</b>왼쪽 위 집 = 홈(시험 중에는 제출 후 이동). 「실전 모드」는 본시험과 같은 문항 수·배점(200점·60분), 「간단 모드」는 대문마다 문제 수를 절반으로 줄인 짧은 시험 — 홀수면 50%로 나눌 수 없으므로 한 문제 더(10→5, 5→3, 15→8) → 67문제·104점·30분, 합격선은 80%인 약 83점. 두 모드 모두 과목마다 <b>아직 학습하지 않은 문제를 먼저</b>, 모자라면 <b>학습 횟수가 적은 문제</b>에서 랜덤으로 뽑음(이미 많이 푼 문제는 뒤로). 모드를 고르면 아래 대문 아이콘의 「배점×문항 수」와 타이머가 바뀜. 맨 위 「모의시험결과」는 지난 회차 점수 흐름 — 최대 5건, 가장 최근에 응시한 회차부터 거슬러 5건을 왼쪽(오래된 것) → 오른쪽(최근) 순으로 표시(맨 오른쪽 빨간 숫자 = 최근).  간단 모드(104점 만점) 회차는 「85(간)」처럼 (간)을 붙여 구분. 「시험 시작」을 누르면 타이머가 돌기 시작하고 ㊵ 첫 문제로 이동. 시험 중에 이 화면으로 돌아오면 버튼이 「시험으로 돌아가기」로 바뀜.</figcaption>
+      <figcaption><b>㊴ 모의시험</b>왼쪽 위 집 = 홈(시험 중에는 제출 후 이동). 「실전 모드」는 본시험과 같은 문항 수·배점(200점·60분), 「간단 모드」는 대문마다 문제 수를 절반으로 줄인 짧은 시험 — 홀수면 50%로 나눌 수 없으므로 한 문제 더(10→5, 5→3, 15→8) → 67문제·104점·30분, 합격선은 80%인 약 83점. 두 모드 모두 과목마다 <b>아직 학습하지 않은 문제를 먼저</b>, 모자라면 <b>학습 횟수가 적은 문제</b>에서 랜덤으로 뽑음(이미 많이 푼 문제는 뒤로). 모드를 고르면 아래 대문 아이콘의 「배점×문항 수」와 타이머가 바뀜. 맨 위 「모의시험 결과」는 지난 회차 점수 흐름 — 최대 5건, 가장 최근에 응시한 회차부터 거슬러 5건을 왼쪽(오래된 것) → 오른쪽(최근) 순으로 표시(맨 오른쪽 빨간 숫자 = 최근).  간단 모드(104점 만점) 회차는 「85(간)」처럼 (간)을 붙여 구분. 「시험 시작」을 누르면 타이머가 돌기 시작하고 ㊵ 첫 문제로 이동. 시험 중에 이 화면으로 돌아오면 버튼이 「시험으로 돌아가기」로 바뀜.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="scr-exq1">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
+        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전 모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험 중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:23%"></i></div><span class="cnt">30/130</span></div>
           <div class="exq-sec"><b>(一) 読み <em class="exq-last">과목 마지막 문제</em></b><span>1점 · 30/30</span></div>
@@ -1024,12 +1028,12 @@ html.app *{-webkit-tap-highlight-color:transparent}
         </div>
         <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprev1>이전</button><button class="btn" data-exnext>다음 (二) 表外の読み ›</button></div></div>
       </div></div>
-      <figcaption><b>㊵ 모의시험 문제 ① — 입력형 · 과목 마지막 문제</b>왼쪽 위 집 = 홈, 오른쪽 위 흰 「시험중지」 = 시험을 그만두고 ㊴ 모의시험으로(둘 다 시험 중이면 확인 창 — 푼 답·채점은 저장 안 함, 응시 이력에도 안 남음). (一) 読み의 마지막 문제(30/130 · 과목 안 30/30). 과목 이름 옆에 「과목 마지막 문제」 표시, 「다음」 버튼은 「다음 (二) 表外の読み ›」로 바뀜. 위쪽에 남은 시간과 「제출」, 진행 막대와 전체 문제 번호, 그 아래 지금 과목과 배점·과목 안 번호. 입력형은 확인 버튼 없이 입력한 답이 바로 저장되고 채점 결과는 끝난 뒤에 공개. 「이전/다음」으로 이동, 언제든 「제출」로 끝낼 수 있음.</figcaption>
+      <figcaption><b>㊵ 모의시험 문제 ① — 입력형 · 과목 마지막 문제</b>왼쪽 위 집 = 홈, 오른쪽 위 흰 「시험 중지」 = 시험을 그만두고 ㊴ 모의시험으로(둘 다 시험 중이면 확인 창 — 푼 답·채점은 저장 안 함, 응시 이력에도 안 남음). (一) 読み의 마지막 문제(30/130 · 과목 안 30/30). 과목 이름 옆에 「과목 마지막 문제」 표시, 「다음」 버튼은 「다음 (二) 表外の読み ›」로 바뀜. 위쪽에 남은 시간과 「제출」, 진행 막대와 전체 문제 번호, 그 아래 지금 과목과 배점·과목 안 번호. 입력형은 확인 버튼 없이 입력한 답이 바로 저장되고 채점 결과는 끝난 뒤에 공개. 「이전/다음」으로 이동, 언제든 「제출」로 끝낼 수 있음.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="scr-exq1b">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
+        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전 모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험 중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:24%"></i></div><span class="cnt">31/130</span></div>
           <div class="exq-sec"><b>(二) 表外の読み <em class="exq-last">새 과목</em></b><span>1점 · 1/10</span></div>
@@ -1044,13 +1048,13 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-exq2">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
+        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전 모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험 중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:100%"></i></div><span class="cnt">130/130</span></div>
           <div class="exq-sec"><b>(十) 文章題 <em class="exq-last">마지막 문제</em></b><span>書き取り · 2점 · 15/15</span></div>
-          <div class="qcard" style="min-height:120px"><div class="qinst">가타카나를 한자로 쓰세요</div><div class="qtext" id="exq2t"></div></div>
+          <div class="qcard" style="min-height:120px"><div class="qinst">가타카나를 한자로 쓰기</div><div class="qtext" id="exq2t"></div></div>
           <div class="canvas"><canvas></canvas><span class="clr">지우기</span></div>
-          <div class="muted exq-note">書取り문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/X 채점</div>
+          <div class="muted exq-note">書取り 문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/X 채점</div>
         </div>
         <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprev>이전</button><button class="btn shu" data-exnext2>제출하고 채점</button></div></div>
       </div></div>
@@ -1075,14 +1079,14 @@ html.app *{-webkit-tap-highlight-color:transparent}
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
         <div class="appbar"><div class="back">‹</div><h3>모의시험 북마크 문제 <span class="muted"></span></h3></div>
         <div class="body">
-          <div class="seg s10 exbm-tab"><span class="on" data-t="0">회차별 문제풀기</span><span data-t="1">전체 문제풀기</span></div>
+          <div class="kind exbm-tab"><span class="on" data-t="0"><b>회차별 문제 풀기</b></span><span data-t="1"><b>전체 문제 풀기</b></span></div>
           <div class="kchap" id="exbmchap"></div>
           <div class="exbm-sum" id="exbmsum"></div>
           <div id="exbmlist"></div>
         </div>
-        <div class="exm-foot"><button class="btn shu" id="exbmGo">문제풀기</button></div>
+        <div class="exm-foot"><button class="btn shu" id="exbmGo">문제 풀기</button></div>
       </div></div>
-      <figcaption><b>㊹ 모의시험 북마크 문제</b>㊴ 모의시험 메뉴의 「모의시험결과」 오른쪽 ★ 칸(숫자 = 모든 회차의 북마크 문제 수)으로 들어오는 화면. ㊸ 결과 화면에서 오답 ☆(또는 「오답 모두 북마크」)으로 북마크한 문제가 응시 회차별로 모임. 맨 위 탭 「회차별 문제풀기」 = 회차 칸을 눌러 여러 회차를 골라(다시 누르면 해제) 그 회차들의 북마크만, 「전체 문제풀기」 = 모든 회차의 북마크(회차 칸 숨김). 아래 「문제풀기 · N문제」 = ★인 문제(여러 회차에 같은 문제가 있으면 한 번만)를 모의시험 문제 화면에서 과목 순서로 풂 — 시간 제한 없이 걸린 시간만 표시, 채점·결과는 모의시험과 같고 응시 이력(모의시험결과·회차)에는 남지 않음. 여러 회차를 고르면 줄 앞에 회차 표시. 위쪽 칸 = 최근 10회까지의 회차(번호는 응시 순서, 간단모드는 (간)) — 5칸씩 2줄, 칸 아래 숫자는 그 회차의 북마크 수(없으면 흐리게). 처음엔 가장 최근 회차가 열림. 줄 = [☆ · 과목 · 문제에서 본 것 · 정답], 줄을 누르면 해설이 펼쳐짐. ☆을 끄면 그 회차 목록과 과목 문제 북마크에서 함께 빠짐(화면을 다시 열 때까지는 ☆로 남아 있어 바로 되돌릴 수 있음). 왼쪽 위 ‹ = 「전체 문제풀기」 탭에서는 「회차별 문제풀기」 탭(회차별 북마크 목록)으로, 「회차별 문제풀기」 탭에서는 모의시험 메뉴로</figcaption>
+      <figcaption><b>㊹ 모의시험 북마크 문제</b>㊴ 모의시험 메뉴의 「모의시험 결과」 오른쪽 ★ 칸(숫자 = 모든 회차의 북마크 문제 수)으로 들어오는 화면. ㊸ 결과 화면에서 오답 ☆(또는 「오답 모두 북마크」)으로 북마크한 문제가 응시 회차별로 모임. 맨 위 탭 「회차별 문제 풀기」 = 회차 칸을 눌러 여러 회차를 골라(다시 누르면 해제) 그 회차들의 북마크만, 「전체 문제 풀기」 = 모든 회차의 북마크(회차 칸 숨김). 아래 「문제 풀기 · N문제」 = ★인 문제(여러 회차에 같은 문제가 있으면 한 번만)를 모의시험 문제 화면에서 과목 순서로 풂 — 시간 제한 없이 걸린 시간만 표시, 채점·결과는 모의시험과 같고 응시 이력(모의시험 결과·회차)에는 남지 않음. 여러 회차를 고르면 줄 앞에 회차 표시. 위쪽 칸 = 최근 10회까지의 회차(번호는 응시 순서, 간단 모드는 (간)) — 5칸씩 2줄, 칸 아래 숫자는 그 회차의 북마크 수(없으면 흐리게). 처음엔 가장 최근 회차가 열림. 줄 = [☆ · 과목 · 문제에서 본 것 · 정답], 줄을 누르면 해설이 펼쳐짐. ☆을 끄면 그 회차 목록과 과목 문제 북마크에서 함께 빠짐(화면을 다시 열 때까지는 ☆로 남아 있어 바로 되돌릴 수 있음). 왼쪽 위 ‹ = 「전체 문제 풀기」 탭에서는 「회차별 문제 풀기」 탭(회차별 북마크 목록)으로, 「회차별 문제 풀기」 탭에서는 모의시험 메뉴로</figcaption>
     </figure>
   </div>
 </section>
@@ -1191,7 +1195,7 @@ const frame = (title, sub, inner, chip) => `
   <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
   <div class="appbar"><span class="res-home ico" data-qhome title="홈" aria-label="홈">${HOME_SVG}</span><h3><span class="mincho">${title}</span>${chip || ''}</h3><span class="sub gear" title="설정">${GEAR_SVG}</span></div>
   <div class="body">${inner}</div>`;
-/* 훈음 영역: 준1급 한자 행마다 오른쪽 끝에 「사전」(누르면 한자정보 플로팅 창) */
+/* 훈음 영역: 준1급 한자 행마다 오른쪽 끝에 「사전」(누르면 한자 정보 플로팅 창) */
 const hunHtml = h => { const ks = window._ks ||= new Set([...(D.kall || D.kd.map(x => x.k).join('')), ...(D.jy || []).map(r => r[0])]);
   return `<div class="hun">${String(h || '').split('\n').map(l => { const k = (l.match(/\((.)\)/) || [])[1];
     return ks.has(k) ? `<div class="hl"><span>${esc(l)}</span><span class="chip g" data-rk="${k}">사전</span></div>` : `<div>${esc(l)}</div>`; }).join('')}</div>`; };
@@ -1247,7 +1251,7 @@ function quiz(el, title, items, render, opts = {}) {
       if (ok !== null && !restore) { window.qMark?.(el, ok); qStudied(el); }
       if (ok === true) { res.className = 'res o'; res.textContent = '○ 정답'; restore || playSnd(true); }
       else if (ok === false) { res.className = 'res x'; res.textContent = '× 오답'; restore || playSnd(false); }
-      else res.textContent = '';  /* 자가채점형: 줄은 비워 두고 별은 정답 단어 줄 오른쪽 */
+      else res.textContent = '';  /* 자가 채점형: 줄은 비워 두고 별은 정답 단어 줄 오른쪽 */
       ctl.innerHTML = ok === null
         ? `<div class="btn-row"><button class="btn shu" data-n>× 틀림</button><button class="btn ok" data-n>○ 맞음</button></div>`
         : `<button class="btn" data-n>${last ? '결과 보기' : '다음 문제'}</button>`;
@@ -1262,7 +1266,7 @@ function quiz(el, title, items, render, opts = {}) {
       const check = () => show(opts.check ? opts.check(it, inps.map(x => x.value)) : ok1(inps[0].value, it.a));
       const inp = inps[inps.length - 1];
       go.onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); };
-      ctl.innerHTML = `<button class="btn ghost" data-s>정답확인</button>`;
+      ctl.innerHTML = `<button class="btn ghost" data-s>정답 확인</button>`;
       ctl.querySelector('[data-s]').onclick = () => show(false);
     } else {
       ctl.innerHTML = `<button class="btn" data-s>정답 보기</button>`;
@@ -1329,11 +1333,11 @@ const yomi = (mode) => {
 yomi('音');
 
 quiz($('#q-write'), '(五) 書き取り', D.s5, it => `
-  <div class="qcard" style="min-height:150px"><div class="qinst">가타카나를 한자로 쓰세요</div><div class="qtext">${mark(it.q)}</div></div>
+  <div class="qcard" style="min-height:150px"><div class="qinst">가타카나를 한자로</div><div class="qtext">${mark(it.q)}</div></div>
   <div class="canvas"><canvas></canvas><span class="clr">지우기</span></div>`);
 
 quiz($('#q-goji'), '(六) 誤字訂正', D.s6, it => `
-  <div class="qcard"><div class="qinst">잘못 쓰인 한자 1자를 탭하세요</div>
+  <div class="qcard"><div class="qinst">잘못 쓰인 한자 1자 선택</div>
   <div class="qtext" style="font-size:18px">${[...it.q].map(c => `<span class="tap">${esc(c)}</span>`).join('')}</div></div>
   <div class="muted" style="margin-top:8px" id="gsel">선택한 글자: —</div>
   <div class="canvas" style="height:105px"><canvas></canvas><span class="clr">지우기</span></div>`,
@@ -1353,7 +1357,7 @@ const yTabs = () => {}; /* 탭은 표시만 (문제 종류는 학습 설정 화�
 const yoji = () => {
   quiz($('#q-yoji'), '(七) 四字熟語', D.s7, it => {
     const rd = it.rs || YOJI_SPLIT[it.w] || [it.r1, '', it.r2, ''];
-    return `<div class="qcard"><div class="qinst">칸마다 읽기가 적혀 있습니다. 한자를 떠올린 뒤 칸을 누르면 앞 2자 / 뒤 2자가 공개됩니다</div>
+    return `<div class="qcard"><div class="qinst">각 칸마다 한자의 음독이 표시됨. 한자를 떠올린 뒤 칸을 누르면 앞 2자 / 뒤 2자가 표시됨</div>
       <div class="yonji">${[...it.w].map((k, j) => `<div class="blank yj" data-h="${j < 2 ? 0 : 1}" data-k="${esc(k)}" data-r="${esc(rd[j])}">${esc(rd[j])}</div>`).join('')}</div>
       <div class="muted" style="text-align:center;margin-top:8px">${esc(it.r1)} ｜ ${esc(it.r2)}</div></div>
       <div class="canvas" style="height:105px"><canvas></canvas><span class="clr">지우기</span></div>`;
@@ -1364,7 +1368,7 @@ const yoji = () => {
     }); yTabs(el); }, head: yhead('字')});
 };
 const yimi = () => quiz($('#q-yoji'), '(七) 四字熟語の意味', D.s7m, it => `
-  <div class="qcard"><div class="qinst">뜻에 맞는 사자성어를 고르고 그 음독을 히라가나로 입력하세요</div>
+  <div class="qcard"><div class="qinst">의미에 맞는 사자성어를 선택하고 그 음독을 히라가나로 입력</div>
     <div class="mean" style="font-size:15px;line-height:1.7">${esc(it.ko)}</div>
     <div class="muted" style="margin-top:8px;line-height:1.6">${esc(it.ja)}</div></div>
   <div class="choices yc">${it.opts.map(o => `<span class="mincho">${esc(o)}</span>`).join('')}</div>
@@ -1399,7 +1403,7 @@ quiz($('#q-jukugo'), '(三) 熟語と一字訓', D.s3, it => `
    panel: it => ({a: `${it.w} · ${it.v}`, r: `${ansDisp(it.wa)} · ${ansDisp(it.va)}`, h: it.h, ko: it.ko, ja: it.ja, f: it.f})});
 
 quiz($('#q-kotowaza'), '(九) 故事・諺', D.s9, it => `
-  <div class="qcard"><div class="qinst">가타카나를 한자로 쓰세요</div><div class="qtext">${mark(it.q)}</div></div>
+  <div class="qcard"><div class="qinst">가타카나를 한자로 쓰기</div><div class="qtext">${mark(it.q)}</div></div>
   <div class="canvas" style="height:115px"><canvas></canvas><span class="clr">지우기</span></div>`,
   {panel: it => ({a: it.a, r: it.r, h: it.h, ko: `${it.tr}\n→ ${it.ko}`, ja: it.ja})});
 
@@ -1432,7 +1436,7 @@ const rei = (mode, el, src, name) => {
   ${multi(it) ? it.sp.map((_, j) => `<div class="ans-in" style="${j ? 'margin-top:8px' : ''}"><input placeholder="${'①②③④'[j]} 読み" lang="ja">${j === it.sp.length - 1 ? '<button>확인</button>' : ''}</div>`).join('')
     : `<div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"><button>확인</button></div>`}
   <div class="muted demo-ans" style="margin-top:6px">예시 정답: ${esc(it.a || it.r)} (초안 확인용 표시)</div>` : `
-  <div class="qcard" style="min-height:140px"><div class="qinst">밑줄 친 히라가나를 한자로 쓰세요</div><div class="qtext">${hira(it)}</div></div>
+  <div class="qcard" style="min-height:140px"><div class="qinst">밑줄 친 히라가나를 한자로 쓰기</div><div class="qtext">${hira(it)}</div></div>
   <div class="canvas" style="height:115px"><canvas></canvas><span class="clr">지우기</span></div>`,
   {input: mode === '읽', head,
    panelHtml: it => panel({a: it.w, r: it.a ? `${ansDisp(it.a)}　（전체: ${ansDisp(it.r)}）` : ansDisp(it.r), h: it.hk || '', ko: it.m}).replace(`<div class="a">${esc(it.w)}</div>`, `<div class="a qtext" style="font-size:26px">${ul(it)}</div>`),
@@ -1446,13 +1450,13 @@ const SETS = {
   read:     {no: '②', t: '(一) 読み', n: D.counts[1], fq: true, tab: ['音読み', '訓読み', '★'], how: '히라가나로 읽기를 입력 → 자동 채점', wrong: 112},
   hyogai:   {no: '⑤', t: '(二) 表外の読み', n: D.counts[2], fq: true, how: '오쿠리가나 앞까지 히라가나 입력 → 자동 채점', wrong: 41},
   jukugo:   {no: '⑧', t: '(三) 熟語と一字訓', n: D.counts[3], fq: true, how: '숙어 읽기와 훈독 2칸 입력 → 자동 채점', wrong: 27},
-  kyotsu:   {no: '⑪', t: '(四) 共通の漢字', n: D.counts[4], fq: true, how: '보기에서 읽기를 고르고 손글씨 → ○/× 자가채점', wrong: 63},
-  write:    {no: '⑭', t: '(五) 書き取り', n: D.counts[5], fq: true, how: '손글씨로 써 보고 → ○/× 자가채점', wrong: 88},
-  goji:     {no: '⑰', t: '(六) 誤字訂正', n: D.counts[6], fq: true, how: '틀린 글자를 탭하고 바른 한자 손글씨 → ○/× 자가채점', wrong: 19},
+  kyotsu:   {no: '⑪', t: '(四) 共通の漢字', n: D.counts[4], fq: true, how: '보기에서 읽기를 고르고 손글씨 → ○/× 자가 채점', wrong: 63},
+  write:    {no: '⑭', t: '(五) 書き取り', n: D.counts[5], fq: true, how: '손글씨로 써 보고 → ○/× 자가 채점', wrong: 88},
+  goji:     {no: '⑰', t: '(六) 誤字訂正', n: D.counts[6], fq: true, how: '틀린 글자를 탭하고 바른 한자 손글씨 → ○/× 자가 채점', wrong: 19},
   yoji:     {no: '⑳', t: '(七) 四字熟語', n: D.counts[7], fq: true, fqName: '출제 빈도(중복)', tab: ['四字熟語', '四字熟語の意味'], how: '四字熟語: 칸 눌러 한자 공개 · 意味: 4지선다 + 음독 입력', wrong: 35},
   taigi:    {no: '㉓', t: '(八) 対義語・類義語', n: D.counts[8], tab: ['対義語', '類義語'], how: '칸을 눌러 짝 단어의 한자 공개', wrong: 22},
-  kotowaza: {no: '㉖', t: '(九) 故事・諺', n: D.counts[9], how: '가타카나를 한자로 손글씨 → ○/× 자가채점', wrong: 30},
-  bunsho:   {no: '㉙', t: '(十) 文章題', n: D.counts[10], fq: true, tab: ['読み', '書き取り'], how: '読み: 히라가나 입력 · 書き取り: 손글씨 자가채점', wrong: 97},
+  kotowaza: {no: '㉖', t: '(九) 故事・諺', n: D.counts[9], how: '가타카나를 한자로 손글씨 → ○/× 자가 채점', wrong: 30},
+  bunsho:   {no: '㉙', t: '(十) 文章題', n: D.counts[10], fq: true, tab: ['読み', '書き取り'], how: '読み: 히라가나 입력 · 書き取り: 손글씨 자가 채점', wrong: 97},
   kanji:    {no: '㉜', t: '준1급 예시 문제', n: D.exCount, unit: '예시', byK: true, tab: ['読み', '書き取り'], how: '読み: 밑줄 부분 읽기 입력 · 書き取り: 히라가나를 한자로 손글씨', wrong: 54},
 };
 /* 「문제 종류」에서 고른 순서(0,1,2)대로 문제 화면을 다시 그림 */
@@ -1503,7 +1507,7 @@ Object.entries(SETS).forEach(([id, c]) => {
   <div class="su-foot">
     <div class="su-sum"><div><b class="pick"></b><div class="muted range"></div></div>
       <div class="seg ord"><span class="on">랜덤</span><span>번호순</span></div></div>
-    <div class="muted ordh">선택된 챕터 내 10문제 안에서만 랜덤출제</div>
+    <div class="muted ordh">선택된 챕터 내 10문제 안에서만 랜덤 출제</div>
     <div class="qf-row su-row"><button class="btn ghost qback su-prev" hidden>‹ 이전</button><button class="btn" data-go="${id}">시작하기</button></div>
   </div>`;
   document.getElementById('cap-set-' + id).innerHTML = `<b>${c.no} ${c.t} 학습 설정</b>${c.single ? '「문제 종류」(이 대문은 한 종류) → ' : '「문제 종류」(문제 화면 위쪽 탭과 같은 구분) → '}「챕터」(100문제씩)는 켜고 끄는 버튼 — 켜면 그 챕터 바로 아래에 「세트」(10문제씩)가 펼쳐지고, 다시 누르면 닫힘(닫힌 상태에선 시작 불가). 세트를 고르고, 아래에서 순서(랜덤 = 세트 안에서만 섞음 / 번호순 = 엑셀 No. 순서)를 정한 뒤 「시작하기」. 챕터 버튼의 막대와 세트의 ✓는 진도(예시 값).`;
@@ -1516,11 +1520,11 @@ Object.entries(SETS).forEach(([id, c]) => {
   const ordRandom = () => scr.querySelector('.ord span').classList.contains('on');
   const summary = () => { const n = total(), a = ch * 100 + st * 10 + 1, b = Math.min(a + 9, n), go = scr.querySelector('[data-go]');
     go.disabled = ch === null; go.style.opacity = ch === null ? .35 : '';
-    if (ch === null) { scr.querySelector('.pick').innerHTML = `${c.tab ? esc(c.tab[kindIdx()]) + '<span class="sgap"></span>' : ''}${n ? '챕터 선택' : '문제 없음'}`; scr.querySelector('.range').textContent = n ? '챕터를 누르면 아래에 세트가 펼쳐짐' : '북마크한 문제가 없습니다'; return; }
+    if (ch === null) { scr.querySelector('.pick').innerHTML = `${c.tab ? esc(c.tab[kindIdx()]) + '<span class="sgap"></span>' : ''}${n ? '챕터 선택' : '문제 없음'}`; scr.querySelector('.range').textContent = n ? '챕터를 누르면 아래에 세트가 펼쳐짐' : '북마크한 문제 없음'; return; }
     scr.querySelector('.pick').innerHTML = `${c.tab ? esc(c.tab[kindIdx()]) + '<span class="sgap"></span>' : ''}챕터 ${ch + 1}-${st + 1}`;
     const qn = c.byK && !isBm() ? exIn(a, b) : b - a + 1;
     scr.querySelector('.range').innerHTML = c.byK && !isBm() ? `한자 No.${a} (${D.kC[a - 1]}) ~ ${b} (${D.kC[b - 1]})<span class="sgap"></span>${qn}문제` : `No.${fmt(a)} ~ ${fmt(b)}<span class="sgap"></span>${qn}문제`;
-    scr.querySelector('.ordh').textContent = ordRandom() ? `선택된 챕터 내 ${qn}문제 안에서만 랜덤출제` : '순차출제'; };
+    scr.querySelector('.ordh').textContent = ordRandom() ? `선택된 챕터 내 ${qn}문제 안에서만 랜덤 출제` : '순차 출제'; };
   const drawSets = () => { const n = total(), base = ch * 100, k = Math.min(10, Math.ceil((n - base) / 10)), dn = doneSets(ch);
     scr.querySelector('.sets').innerHTML = Array.from({length: k}, (_, j) => { const a = base + j * 10 + 1, b = Math.min(a + 9, n);
       return `<span class="${j === st ? 'on' : ''}${(D.full ? isDone(ch, j) : j < dn) ? ' done' : ''}">${j + 1}<small>${a}~${b}</small></span>`; }).join('');
@@ -1528,7 +1532,7 @@ Object.entries(SETS).forEach(([id, c]) => {
     scr.querySelectorAll('.sets span').forEach((x, j) => x.onclick = () => { st = j; drawSets(); });
     summary(); };
   const drawChap = () => { const n = total(), m = Math.ceil(n / 100); if (ch !== null && ch >= m) ch = 0;
-    if (!n) { ch = null; scr.querySelector('.chap').classList.remove('many', 'lots', 'tight'); scr.querySelector('.chap').innerHTML = '<div class="chap-empty"><span class="bl">・북마크한 문제 없음</span><span class="bl">・문제풀이 결과 페이지에서 북마크 한 문제가 표시됨</span></div>'; summary(); return; }
+    if (!n) { ch = null; scr.querySelector('.chap').classList.remove('many', 'lots', 'tight'); scr.querySelector('.chap').innerHTML = '<div class="chap-empty"><span class="bl">・북마크한 문제 없음</span><span class="bl">・문제 풀이 결과 페이지에서 북마크한 문제가 표시됨</span></div>'; summary(); return; }
     const box = scr.querySelector('.chap'); box.classList.toggle('many', m > 15); box.classList.toggle('lots', m > 30);
     box.innerHTML = Array.from({length: m}, (_, j) => { const k = Math.min(10, Math.ceil((n - j * 100) / 10));
       return `<span class="${j === ch ? 'on' : ''}">${j + 1}<small>${fmt(j * 100 + 1)}~${fmt(Math.min(j * 100 + 100, n))}</small><i style="width:${doneSets(j) / k * 100}%"></i></span>`; }).join('');
@@ -1570,7 +1574,7 @@ const bunsho = (mode) => {
   const tab = (m, label) => `<span class="${m === mode ? 'on' : ''}" data-m="${m}">${label} <small>${D.c10[m].toLocaleString()}</small></span>`;
   const head = `<div class="seg s10 lock" style="margin-bottom:12px">${tab('읽', '読み')}${tab('쓰', '書き取り')}</div>`;
   quiz($('#q-bunsho'), mode === '읽' ? '(十) 文章題 · 読み' : '(十) 文章題 · 書き取り', items, it => `
-  <div class="qcard" style="min-height:140px"><div class="qinst">${it.t === '쓰' ? '가타카나를 한자로 쓰세요' : '밑줄 친 한자의 읽기를 히라가나로'}</div><div class="qtext">${mark(it.q)}</div></div>
+  <div class="qcard" style="min-height:140px"><div class="qinst">${it.t === '쓰' ? '가타카나를 한자로 쓰기' : '밑줄 친 한자의 읽기를 히라가나로'}</div><div class="qtext">${mark(it.q)}</div></div>
   ${it.t === '쓰'
     ? `<div class="canvas" style="height:115px"><canvas></canvas><span class="clr">지우기</span></div>`
     : `<div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"><button>확인</button></div><div class="muted demo-ans" style="margin-top:6px">예시 정답: ${esc(it.a)} (초안 확인용 표시)</div>`}`,
@@ -1583,7 +1587,7 @@ const groups = {}; D.s4.forEach(x => { const g = x.k; (groups[g] = groups[g] || 
 const kItems = Object.values(groups).map(arr => ({arr, id: D.full ? 'k4:' + arr[0].k : undefined, a: arr[0].k, r: arr[0].on, h: arr.map(x => `${x.a}（${x.r}）`).join('\n') + '\n' + [...new Set(arr.flatMap(x => x.hk.split('\n')))].join('\n'), ko: arr.map(x => `${x.a}: ${x.ko}`).join('  /  '), ja: arr.map(x => `${x.a}: ${x.ja}`).join('\n'), f: arr[0].f}));
 const opts4 = ['あ','あい','いん','えい','かん','きょう','こう','しょう'];
 quiz($('#q-kyotsu'), '(四) 共通の漢字', kItems, it => `
-  <div class="qcard" style="min-height:160px"><div class="qinst">두 문장의 （　）에 공통으로 들어갈 한자를 보기의 읽기에서 고르세요</div>
+  <div class="qcard" style="min-height:160px"><div class="qinst">두 문장의 （　）에 공통으로 들어갈 한자를 보기의 읽기에서 고르기</div>
   ${it.arr.map((x, j) => `<div class="qtext" style="font-size:18px">${j + 1}. ${mark(x.q)}</div>`).join('')}</div>
   <div class="choices">${opts4.map(o => `<span>${o}</span>`).join('')}</div>
   <div class="canvas" style="height:105px"><canvas></canvas><span class="clr">지우기</span></div>`,
@@ -1600,7 +1604,7 @@ const yjBoxes = (w, r, g, rs) => { const rd = rs || TAIGI_SPLIT[w] || [r];  /* r
   return `<div class="yonji sm" style="margin:0">${[...w].map((k, j) => `<div class="blank yj" data-h="${g}" data-k="${esc(k)}" data-r="${esc(rd[j] || '')}">${esc(rd[j] || '')}</div>`).join('')}</div>`; };
 quiz($('#q-taigi'), '(八) 対義語・類義語', D.s8, it => `
   <div class="qcard"><div style="text-align:center;margin-bottom:10px"><span class="chip tchip ${it.t === '対義語' ? 'shu' : ''}">${it.t}</span></div>
-    <div class="qinst" style="text-align:center">칸을 누르면 그 단어의 한자가 공개됩니다</div>
+    <div class="qinst" style="text-align:center">칸을 선택하면 한자가 표시됨</div>
     <div class="pair">${yjBoxes(it.w1, it.r1, 'L', it.rs1)}
     <div class="arrow">${it.t === '対義語' ? '⇔' : '≒'}</div>
     ${yjBoxes(it.w2, it.r2, 'R', it.rs2)}</div></div>
@@ -1720,9 +1724,9 @@ drawExam(false);
     const pv = LL[i - 1], pb = S('kdPrev'); pb.disabled = !pv; pb.innerHTML = pv ? `‹ 이전 <b>${pv.k}</b> <span>No.${i}</span>` : '첫 한자'; };
   S('kdPrev').onclick = () => { const k = S('kdet').dataset.k, LL = kl(k), i = LL.findIndex(x => x.k === k); if (LL[i - 1]) renderKdet(LL[i - 1].k); };
   S('kdNext').onclick = () => { const k = S('kdet').dataset.k, LL = kl(k), i = LL.findIndex(x => x.k === k); if (LL[i + 1]) renderKdet(LL[i + 1].k); };
-  /* 문제 화면 「관련 한자 보기」: 페이지 이동 없이 플로팅 창으로 한자정보 */
-  const kdetPop = (scr, k) => { if (!KDM[k]) { toast(scr, `${k} — 초안에는 앞 100자만 들어 있음 (앱에서는 한자정보 표시)`); return; } scr.querySelector('.kpop-bg')?.remove(); const bg = document.createElement('div'); bg.className = 'kpop-bg';
-    bg.innerHTML = `<div class="kpop"><div class="kpop-h"><b>한자정보</b><span class="kpop-x">✕</span></div><div class="kpop-b kdet">${kdetHtml(k)}</div></div>`;
+  /* 문제 화면 「관련 한자 보기」: 페이지 이동 없이 플로팅 창으로 한자 정보 */
+  const kdetPop = (scr, k) => { if (!KDM[k]) { toast(scr, `${k} — 초안에는 앞 100자만 들어 있음 (앱에서는 한자 정보 표시)`); return; } scr.querySelector('.kpop-bg')?.remove(); const bg = document.createElement('div'); bg.className = 'kpop-bg';
+    bg.innerHTML = `<div class="kpop"><div class="kpop-h"><b>한자 정보</b><span class="kpop-x">✕</span></div><div class="kpop-b kdet">${kdetHtml(k)}</div></div>`;
     bg.onclick = ev => { if (ev.target === bg || ev.target.closest('.kpop-x')) bg.remove(); }; scr.appendChild(bg); };
   renderKdet(D.kd[0].k);
 
@@ -1737,7 +1741,7 @@ drawExam(false);
     const back = e.target.closest('.appbar .back');
     if (back) { const scr = back.closest('.scr'), id = scr.id;
       if (id.startsWith('q-') && scr._prev && scr._prev()) return;  /* 문제 화면: 이전 문제가 있으면 그 문제로 */
-      if (id === 'scr-exbm' && window.exbmBack?.()) return;  /* ㊹ 전체 문제풀기 탭: 회차별 탭으로 */
+      if (id === 'scr-exbm' && window.exbmBack?.()) return;  /* ㊹ 전체 문제 풀기 탭: 회차별 탭으로 */
       if (window.appBack?.()) return;  /* 그 밖에는 바로 전에 보던 화면으로 (앱: 지나온 화면 기록) */
       go(id.startsWith('q-') ? 'set-' + id.slice(2) : id === 'scr-kdet' || id === 'scr-kbm' ? 'scr-dict' : id === 'scr-srs' ? 'scr-kbm' : id === 'scr-exbm' ? 'scr-exam' : 'scr-home'); return; }
     const chip = e.target.closest('.reveal .chip');
@@ -1774,27 +1778,27 @@ drawExam(false);
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast(scr, `${name} 다운로드`); };
   const importRec = scr => { const fi = document.createElement('input'); fi.type = 'file'; fi.accept = '.json,application/json';
     fi.onchange = async () => { const f = fi.files && fi.files[0]; if (!f) return;
-      let j; try { j = JSON.parse(await f.text()); } catch (e) { return toast(scr, 'JSON 파일을 읽을 수 없습니다'); }
-      if (!j || j.app !== 'kanken-jun1' || !j.data) return toast(scr, '이 앱의 학습 기록 파일이 아닙니다');
+      let j; try { j = JSON.parse(await f.text()); } catch (e) { return toast(scr, 'JSON 파일을 읽을 수 없음'); }
+      if (!j || j.app !== 'kanken-jun1' || !j.data) return toast(scr, '이 앱의 학습 기록 파일이 아님');
       const n = Object.keys(j.data).length;
-      if (!confirm(`${(j.at || '').slice(0, 10)} 백업으로 복원합니다.\n지금 이 기기의 학습 기록(북마크·푼 기록·설정)은 덮어씁니다. 계속할까요?`)) return;
+      if (!confirm(`${(j.at || '').slice(0, 10)} 백업으로 복원하기.\n현재 이 기기의 학습 기록(북마크·푼 기록·설정)을 덮어씀`)) return;
       Object.keys(localStorage).filter(k => k.startsWith('kanken-') && !BK_SKIP.test(k)).forEach(k => localStorage.removeItem(k));
       Object.entries(j.data).forEach(([k, v]) => { if (k.startsWith('kanken-')) localStorage.setItem(k, v); });
-      toast(scr, `복원 완료 (${n}개 항목) — 다시 불러옵니다`); setTimeout(() => location.reload(), 900); };
+      toast(scr, `복원 완료 (${n}개 항목) — 다시 불러오기`); setTimeout(() => location.reload(), 900); };
     fi.click(); };
   /* 학습 데이터 초기화: 과목별(푼 기록·북마크·세트 완료) 또는 전체. 설정(소리·시험일·BGM)은 남김 */
   const RST_OPTS = [...SECT.map((s, i) => [SEC[i], `(${s[0]}) ${s[1]}`]), ['kanji', '준1급 예시 문제'], ['exam', '모의시험 기록'], ['kbm', '한자 북마크·클립']];
   const resetData = (scr, what) => {
     const name = what === 'all' ? '모든 학습 데이터' : (RST_OPTS.find(o => o[0] === what) || [, what])[1];
     if (!D.full) return toast(scr, `${name} 삭제 (앱에서 동작)`);
-    if (!confirm(`${name}를 삭제합니다.\n푼 기록·북마크·세트 완료가 지워지고 되돌릴 수 없습니다. 계속할까요?`)) return;
+    if (!confirm(`${name}를 삭제.\n풀이 기록·북마크·세트의 완료 기록이 삭제됨`)) return;
     if (what === 'all') { ['rec', 'sets', 'bmq', 'kbm', 'clip', 'fclip', 'exams'].forEach(k => { try { localStorage.removeItem('kanken-' + k); } catch (e) {} }); }
     else if (what === 'exam') { store.set('exams', []); store.set('exbm', {}); }
     else if (what === 'kbm') ['kbm', 'clip', 'fclip'].forEach(k => { try { localStorage.removeItem('kanken-' + k); } catch (e) {} });
     else { const R = store.get('rec', {}); delete R[what]; store.set('rec', R);
       const B = store.get('bmq', {}); delete B[what]; store.set('bmq', B);
       store.set('sets', store.get('sets', []).filter(k => !k.startsWith(what + '|'))); }
-    toast(scr, `${name} 삭제 — 다시 불러옵니다`); setTimeout(() => location.reload(), 800); };
+    toast(scr, `${name} 삭제 — 다시 불러오기`); setTimeout(() => location.reload(), 800); };
   const openSettings = scr => {
     const bg = document.createElement('div'); bg.className = 'sheet-bg';
     const cur = home.dataset.exam || '2027-02-07';
@@ -1826,12 +1830,12 @@ bg.querySelector('[data-rst="all"]').onclick = ev => { ev.stopPropagation(); res
 const syncSnd = () => { bg.querySelectorAll('.row2.snd:not(.mute)').forEach(r => r.classList.toggle('dim', SND.mute));
   bg.querySelector('.trk').classList.toggle('dim', SND.mute || !SND.bgm); };
 bg.querySelector('.trk').onclick = ev => { ev.stopPropagation();
-  if (SND.mute || !SND.bgm) return toast(scr, SND.mute ? '「소리」를 먼저 켜세요' : 'BGM을 먼저 켜세요');
+  if (SND.mute || !SND.bgm) return toast(scr, SND.mute ? '먼저 「소리」를 켜기' : '먼저 BGM을 켜기');
   pickBgm(scr); };  /* 기기의 음악 파일 고르기 */
 bg.querySelectorAll('.row2.snd .toggle').forEach(tg => tg.onclick = ev => { ev.stopPropagation(); const k = tg.dataset.k;
-  if (k !== 'mute' && SND.mute) return toast(scr, '「소리」를 먼저 켜세요');
+  if (k !== 'mute' && SND.mute) return toast(scr, '먼저 「소리」를 켜기');
   SND[k] = !SND[k]; saveSnd(); bgmSync(); tg.classList.toggle('off', k === 'mute' ? SND.mute : !SND[k]); syncSnd(); if (k === 'mute') syncSndBtns();
-  toast(scr, {bgm: SND.bgm ? (BGM.name ? 'BGM 켜짐' : 'BGM 켜짐 · 아래에서 음악 파일을 고르세요') : 'BGM 꺼짐', ok: SND.ok ? '정답 소리 켜짐' : '정답 소리 꺼짐', ng: SND.ng ? '오답 소리 켜짐' : '오답 소리 꺼짐', mute: SND.mute ? '모든 소리 꺼짐' : '소리 다시 켜짐'}[k]);
+  toast(scr, {bgm: SND.bgm ? (BGM.name ? 'BGM 켜짐' : 'BGM 켜짐 · 아래에서 음악 파일 선택하기') : 'BGM 꺼짐', ok: SND.ok ? '정답 소리 켜짐' : '정답 소리 꺼짐', ng: SND.ng ? '오답 소리 켜짐' : '오답 소리 꺼짐', mute: SND.mute ? '모든 소리 꺼짐' : '소리 다시 켜짐'}[k]);
   if (k === 'ok' && SND.ok) playSnd(true); if (k === 'ng' && SND.ng) playSnd(false); });
 syncSnd();
     bg.querySelector('input').onchange = ev => { const v = ev.target.value; if (!v) return; setExam(v); try { localStorage.setItem('kanken-exam', v); } catch (e) {} toast(scr, '시험일 변경'); };
@@ -1903,16 +1907,16 @@ window.qDraw = el => { const st = QST[qid(el)], chip = [...el.querySelectorAll('
     <div class="body">
       <div class="score"><div class="pts"><b>80</b>/100</div>
         <div style="margin-top:8px;font-size:14px"><span class="cur" hidden>챕터 1-1</span><b class="okn">10문제 중 8개 정답</b></div></div>
-      <div class="res-tools"><span class="lead"><span class="ck all" data-t="all" title="전체 선택"></span><span class="star all" data-t="star" title="전체 북마크"></span></span><button data-t="ex">설명보기</button></div>
+      <div class="res-tools"><span class="lead"><span class="ck all" data-t="all" title="전체 선택"></span><span class="star all" data-t="star" title="전체 북마크"></span></span><button data-t="ex">설명 보기</button></div>
       <div class="card" style="padding:2px 14px;margin-top:12px">${rows10.map(([l, r], i) => { const bad = !D.full && WRONG_AT.includes(i);
         return `<div class="wr${bad ? ' bad' : ''}"><span class="ck" title="선택"></span><span class="star" title="북마크"></span><span class="k">${esc(l)}</span><span><span style="color:${bad ? 'var(--shu)' : '#4f7a3a'}">${esc(r)}</span></span><span class="mark" style="color:${bad ? 'var(--shu)' : '#4f7a3a'}">${bad ? '×' : '○'}</span></div>`; }).join('')}</div>
     </div>
     <div style="padding:12px 16px 18px;flex:none" class="btn-row res-foot"><button class="btn ghost" data-t="bm"><i class="ckm" aria-label="체크"></i>재도전</button><button class="btn ghost" data-go-set>이 챕터 재도전</button><button class="btn" data-go-q>다음 챕터로</button></div>`;
     updScore(scr);  /* 점수·「N문제 중 M개 정답」은 줄 수로 계산 */
     const capRes = id === 'kanji'
-      ? `<b>${rc.no} ${c.t} 결과</b>왼쪽 문제 화면에서 한 세트를 끝내면 나오는 화면. 세트는 엑셀 B열 한자 번호 기준 — 한자 10자에 딸린 예시 문제 전부(예: 챕터1-1 = 한자 1~10번의 예시 38문제)라서 줄 수는 세트마다 다름. 점수는 맞힌 비율을 100점 만점으로 환산. 해설(한국어 뜻·음독)은 기본으로 닫혀 있고, 줄을 누르면 그 줄 해설만 열림. 줄마다 왼쪽 체크박스로 고를 수 있고, ☆을 누르면 그 문제만 북마크 켜기/끄기(★). 점수 아래 왼쪽 체크박스 = 전체 선택/해제, 그 옆 ☆ = 켜면 이 페이지의 ☆ 모두 켜기, 끄면 모두 해제, 오른쪽 끝 「설명보기」 = 해설 전체 열기/닫기. 하단 「☑ 재도전」은 체크한 문제만, 「재도전」은 이 세트 전부를 다시 풂, 「재도전」은 이 세트 문제 전부를 처음부터 다시 풂, 「다음 챕터로」는 다음 세트(한자 1~10번 → 11~20번 = 챕터1-2)로, 챕터의 마지막 세트면 다음 챕터의 첫 세트(한자 91~100번 → 101~110번 = 챕터2-1)로. 왼쪽 위 집 아이콘 → 홈, 오른쪽 위 리스트 아이콘 → 준1급 한자 학습 설정.`
+      ? `<b>${rc.no} ${c.t} 결과</b>왼쪽 문제 화면에서 한 세트를 끝내면 나오는 화면. 세트는 엑셀 B열 한자 번호 기준 — 한자 10자에 딸린 예시 문제 전부(예: 챕터1-1 = 한자 1~10번의 예시 38문제)라서 줄 수는 세트마다 다름. 점수는 맞힌 비율을 100점 만점으로 환산. 해설(한국어 뜻·음독)은 기본으로 닫혀 있고, 줄을 누르면 그 줄 해설만 열림. 줄마다 왼쪽 체크박스로 고를 수 있고, ☆을 누르면 그 문제만 북마크 켜기/끄기(★). 점수 아래 왼쪽 체크박스 = 전체 선택/해제, 그 옆 ☆ = 켜면 이 페이지의 ☆ 모두 켜기, 끄면 모두 해제, 오른쪽 끝 「설명 보기」 = 해설 전체 열기/닫기. 하단 「☑ 재도전」은 체크한 문제만, 「재도전」은 이 세트 전부를 다시 풂, 「재도전」은 이 세트 문제 전부를 처음부터 다시 풂, 「다음 챕터로」는 다음 세트(한자 1~10번 → 11~20번 = 챕터1-2)로, 챕터의 마지막 세트면 다음 챕터의 첫 세트(한자 91~100번 → 101~110번 = 챕터2-1)로. 왼쪽 위 집 아이콘 → 홈, 오른쪽 위 리스트 아이콘 → 준1급 한자 학습 설정.`
       : null;
-    S('cap-res-' + id).innerHTML = capRes || `<b>${rc.no} ${c.t} 결과</b>왼쪽 문제 화면에서 한 세트(10문제)를 끝내면 나오는 화면. 해설(한국어 뜻·음독)은 기본으로 닫혀 있고, 줄을 누르면 그 줄 해설만 열림. 그 세트의 10문제를 맞힌 것(○)·틀린 것(×) 모두 표시하고, 줄마다 왼쪽 체크박스로 고를 수 있음. 줄마다 ☆을 누르면 그 문제만 북마크 켜기/끄기(★). 점수 아래 점수 아래 왼쪽 체크박스 = 전체 선택/해제, 그 옆 ☆ = 켜면 이 페이지의 ☆ 모두 켜기, 끄면 모두 해제, 오른쪽 끝 「설명보기」 = 켜면 해설 전체 보이기, 끄면 전체 닫기. 전체 체크박스와 전체 ☆는 서로 무관하게 동작. 하단 「☑ 재도전」은 체크한 문제만, 「재도전」은 이 세트 전부를 다시 풂, 「재도전」은 이 세트 문제 전부를 처음부터 다시 풂, 「다음 챕터로」는 다음 세트(1-1 → 1-2)로, 챕터의 마지막 세트면 다음 챕터의 첫 세트(1-10 → 2-1)로. 왼쪽 위 집 아이콘 → 홈, 오른쪽 위 리스트 아이콘 → 이 대문의 학습 설정.`;
+    S('cap-res-' + id).innerHTML = capRes || `<b>${rc.no} ${c.t} 결과</b>왼쪽 문제 화면에서 한 세트(10문제)를 끝내면 나오는 화면. 해설(한국어 뜻·음독)은 기본으로 닫혀 있고, 줄을 누르면 그 줄 해설만 열림. 그 세트의 10문제를 맞힌 것(○)·틀린 것(×) 모두 표시하고, 줄마다 왼쪽 체크박스로 고를 수 있음. 줄마다 ☆을 누르면 그 문제만 북마크 켜기/끄기(★). 점수 아래 점수 아래 왼쪽 체크박스 = 전체 선택/해제, 그 옆 ☆ = 켜면 이 페이지의 ☆ 모두 켜기, 끄면 모두 해제, 오른쪽 끝 「설명 보기」 = 켜면 해설 전체 보이기, 끄면 전체 닫기. 전체 체크박스와 전체 ☆는 서로 무관하게 동작. 하단 「☑ 재도전」은 체크한 문제만, 「재도전」은 이 세트 전부를 다시 풂, 「재도전」은 이 세트 문제 전부를 처음부터 다시 풂, 「다음 챕터로」는 다음 세트(1-1 → 1-2)로, 챕터의 마지막 세트면 다음 챕터의 첫 세트(1-10 → 2-1)로. 왼쪽 위 집 아이콘 → 홈, 오른쪽 위 리스트 아이콘 → 이 대문의 학습 설정.`;
     const openX = (w, i) => { if (!w.nextElementSibling?.classList.contains('wr-x')) w.insertAdjacentHTML('afterend', `<div class="wr-x">${esc([rows10[i][2], rows10[i][3]].filter(Boolean).join('\n'))}</div>`); };
     const closeAll = () => scr.querySelectorAll('.wr-x').forEach(x => x.remove());
     scr.querySelectorAll('.wr').forEach((w, i) => w.onclick = () => {
@@ -1938,7 +1942,7 @@ scr.querySelectorAll('.wr .star').forEach(sx => sx.addEventListener('click', () 
 scr.querySelector('[data-res-list]').onclick = () => go('set-' + id);
 scr.querySelector('[data-res-home]').onclick = () => go('scr-home');
 /* 「☑ 재도전」: 체크한 문제만 다시 풂 */
-scr.querySelector('.res-foot [data-t="bm"]').onclick = () => { const cs = checked(); if (!cs.length) return toast(scr, '먼저 체크박스로 고르세요');
+scr.querySelector('.res-foot [data-t="bm"]').onclick = () => { const cs = checked(); if (!cs.length) return toast(scr, '먼저 체크박스로 문제를 선택하기');
   const js = cs.map(ck => rowsW().indexOf(ck.closest('.wr'))).filter(j => j >= 0), L = LAST[id];
   if (D.full && L) { window.SEL = {id, items: js.map(j => L.items[j]).filter(Boolean), kind: L.kind, ch: L.ch, st: L.st}; c.start(L.kind); }
   go('q-' + id); setTimeout(() => toast(S('q-' + id), `선택한 ${js.length}문제 다시 풀기`), 400); };
@@ -1952,7 +1956,7 @@ tool('ex').onclick = () => { const on = tool('ex').classList.toggle('on'); close
 let cch = 0, cst = 0;  /* 이 결과 화면의 세트 (예시: 챕터 1-1) */
 const total = () => (c.byK ? D.kexN.length : c.counts ? c.counts[0] : c.n);
 b2.onclick = () => { const n = total(), m = Math.ceil(n / 100), k = Math.min(10, Math.ceil((n - cch * 100) / 10));
-  if (cst + 1 < k) cst++; else if (cch + 1 < m) { cch++; cst = 0; } else return toast(scr, '마지막 세트입니다');
+  if (cst + 1 < k) cst++; else if (cch + 1 < m) { cch++; cst = 0; } else return toast(scr, '마지막 세트');
   const label = `챕터 ${cch + 1}-${cst + 1}`;
   go('q-' + id); setTimeout(() => toast(S('q-' + id), `${label} 시작`), 600);
   scr.querySelector('.cur').textContent = label;  /* 초안: 다음에 이 결과 화면을 보면 방금 시작한 세트로 표시 */ };
@@ -1960,7 +1964,7 @@ b2.onclick = () => { const n = total(), m = Math.ceil(n / 100), k = Math.min(10,
 if (D.full) {
   b2.onclick = () => { const L = LAST[id] || {ch: 0, st: 0, kind: 0}, n = c.byK ? D.kexN.length : (c.counts ? c.counts[L.kind] : c.n), m = Math.ceil(n / 100);
     let ch = L.ch, st = L.st; const k = Math.min(10, Math.ceil((n - ch * 100) / 10));
-    if (L.retry) { ch = L.ch; st = L.st; } else if (st + 1 < k) st++; else if (ch + 1 < m) { ch++; st = 0; } else return toast(scr, '마지막 세트입니다');
+    if (L.retry) { ch = L.ch; st = L.st; } else if (st + 1 < k) st++; else if (ch + 1 < m) { ch++; st = 0; } else return toast(scr, '마지막 세트');
     window.SEL = {id, ch, st, kind: L.kind, rnd: false, bm: L.bm}; c.start(L.kind); go('q-' + id); setTimeout(() => toast(S('q-' + id), `챕터 ${ch + 1}-${st + 1} 시작`), 400); };
   b1.onclick = () => { const L = LAST[id]; if (!L) return;
     window.SEL = {id, items: L.items, same: true, bm: L.bm, kind: L.kind, ch: L.ch, st: L.st}; c.start(L.kind); go('q-' + id); setTimeout(() => toast(S('q-' + id), `이 세트 ${L.items.length}문제 다시 풀기`), 400); };
@@ -2054,10 +2058,10 @@ if (D.full) {
     /* 챕터 별: 이 챕터 한자를 모두 북마크 (이미 모두 북마크면 모두 해제) */
     kc.querySelectorAll('.cst').forEach(x => x.onclick = ev => { ev.stopPropagation(); const j = +x.parentNode.dataset.j, ks = kchK(j), lab = `${GRS[GI].ko} ${j * KCH + 1}~${Math.min((j + 1) * KCH, DKN())}`;
       if (!ks.length) return toast(dict, `${lab} — 초안 데이터에는 100자까지만 들어 있음 (앱에서는 북마크됨)`);
-      if (ks.every(K => KBM.has(K.k))) { if (!confirm(`${lab} 한자 ${ks.length}자의 북마크를 모두 해제할까요?`)) return; ks.forEach(K => KBM.delete(K.k)); drawList(); return toast(dict, `${lab} 북마크 모두 해제`); }
+      if (ks.every(K => KBM.has(K.k))) { if (!confirm(`${lab} 한자 ${ks.length}자의 북마크를 모두 해제하기`)) return; ks.forEach(K => KBM.delete(K.k)); drawList(); return toast(dict, `${lab} 북마크 모두 해제`); }
       const n = ks.filter(K => !KBM.has(K.k)).length; ks.forEach(K => KBM.add(K.k)); drawList(); toast(dict, `${lab} ${ks.length}자 모두 북마크 (새로 ${n}자)`); });
     let L = q ? GORD.filter(i => !GRS[i].x).flatMap(i => GRS[i].list).filter(K => [K.k, K.ko, kana(K.on || ''), K.kun, K.itai, kana(K.xon || ''), K.xkun].some(v => v && kana(v).includes(q))) : DKL.slice(kch * KCH, (kch + 1) * KCH);  /* 검색은 급수 상관없이 사전의 모든 한자에서 */
-    if (!q && !gOpen) { klist.innerHTML = '<div class="none"><span class="bl">・급수를 선택하면 해당되는 한자가 표시됨</span><span class="bl">・검색결과는 사전에 등록된 모든 한자데이터 내에서 검색하여 표시됨</span></div>'; dict.querySelector('.appbar .muted').textContent = `${ALLN().toLocaleString()}자`; drawBm(); return; }
+    if (!q && !gOpen) { klist.innerHTML = '<div class="none"><span class="bl">・급수를 선택하면 해당되는 한자가 표시됨</span><span class="bl">・검색 결과는 사전에 등록된 모든 한자 데이터 내에서 검색하여 표시됨</span></div>'; dict.querySelector('.appbar .muted').textContent = `${ALLN().toLocaleString()}자`; drawBm(); return; }
     if (!q && !L.length) { klist.innerHTML = `<div class="none">${kch * KCH + 1}~${Math.min((kch + 1) * KCH, DKN())}번 한자 — 초안 데이터에는 100자까지만 들어 있음 (앱에서는 전부 표시)</div>`; return; }
 
     klist.innerHTML = L.length ? L.map(K => `<div class="${KBM.has(K.k) ? 'bmk' : ''}${CLIPS[grOf(K.k)] === K.k ? ' clip' : ''}" data-k="${K.k}" title="${esc(K.ko)}"><span class="kst" title="북마크"></span>${K.k}${q ? `<span class="kg">${K.gr?.ko || '준1급'}</span>` : ''}</div>`).join('') : '<div class="none">검색 결과 없음</div>';
@@ -2080,7 +2084,7 @@ if (D.full) {
     bc.querySelectorAll('span').forEach(s => s.onclick = () => { const j = +s.dataset.j; bch = bch === j ? null : j; drawBm(); });
     const L = all.filter(x => Math.floor(x.i / KCH) === bch).map(x => x.K);
     dict.querySelector('.kbm-go .n').textContent = gOpen ? gn(GRS[GI]) : KBM.size; kbm.querySelector('.appbar .muted').textContent = bOpen ? `${GRS[BGI].ko} ${all.length}자` : `${KBM.size}자`; updCst();
-    kbmList.innerHTML = !bOpen ? '<div class="kbm-empty"><span class="bl">・급수를 선택하면 해당 급수에서 북마크 한 한자가 표시됨</span><span class="bl">・탭 아래의 숫자는 해당 급수의 북마크 수를 의미함</span></div>' : !all.length ? '<div class="kbm-empty">' + GRS[BGI].ko + '에 북마크한 한자가 없습니다.<br>사전 목록에서 한자 오른쪽 위 ☆을 누르면 여기에 모입니다.</div>' : bch === null ? '<div class="kbm-empty">챕터를 선택하면 그 챕터에서 북마크 한 한자가 표시됩니다.</div>' : L.length ? L.map(K => `<div class="bmk${K.k === FCLIP ? ' clip' : ''}" data-k="${K.k}" title="${esc(K.ko)}"><span class="kst" title="북마크 해제"></span>${K.k}</div>`).join('') : '<div class="kbm-empty">이 챕터에는 북마크한 한자가 없습니다.</div>';
+    kbmList.innerHTML = !bOpen ? '<div class="kbm-empty"><span class="bl">・급수를 선택하면 해당 급수에서 북마크한 한자가 표시됨</span><span class="bl">・탭 아래의 숫자는 해당 급수의 북마크 수를 의미함</span></div>' : !all.length ? '<div class="kbm-empty"><span class="bl">・해당 급수에 북마크한 한자가 없음</span><span class="bl">・한자 사전의 한자 목록에서 북마크한 한자가 표시됨</span></div>' : bch === null ? '<div class="kbm-empty">챕터를 선택하면 해당 챕터에서 북마크한 한자가 표시됨</div>' : L.length ? L.map(K => `<div class="bmk${K.k === FCLIP ? ' clip' : ''}" data-k="${K.k}" title="${esc(K.ko)}"><span class="kst" title="북마크 해제"></span>${K.k}</div>`).join('') : '<div class="kbm-empty">해당 챕터에 북마크한 한자가 없음</div>';
     placeBub(gb, bc0);
     kbmList.querySelectorAll('div[data-k]').forEach(c => { c.onclick = () => { S('flash').classList.remove('flip'); card(c.dataset.k); go('scr-srs'); };  /* 북마크 한자 → ㊳ 복습 카드 */
       c.querySelector('.kst').onclick = ev => { ev.stopPropagation(); KBM.delete(c.dataset.k); klist.querySelector(`[data-k="${c.dataset.k}"]`)?.classList.remove('bmk'); drawBm(); toast(kbm, `${c.dataset.k} 북마크 해제`); }; }); };
@@ -2089,9 +2093,9 @@ if (D.full) {
   /* 클립 칸: 클립 한자 표시, 누르면 그 한자 정보 화면 */
   const clipGo = dict.querySelector('.clip-go'); clipGo.querySelector('.s').innerHTML = CLIP_SVG;
   function drawClipGo() { const CLIP = clipG(); clipGo.classList.toggle('on', !!CLIP); clipGo.querySelector('.n').textContent = CLIP || '—'; }
-  clipGo.onclick = () => { const CLIP = clipG(); if (!CLIP) return toast(dict, gOpen ? `${GRS[GI].ko}에 클립을 건 한자가 없습니다 — 한자정보에서 클립을 누르세요` : '급수를 먼저 고르세요'); renderKdet(CLIP); go('scr-kdet'); };
+  clipGo.onclick = () => { const CLIP = clipG(); if (!CLIP) return toast(dict, gOpen ? `${GRS[GI].ko}에 클립한 한자 없음 — 한자 정보에서 클립을 선택` : '급수를 먼저 선택하기'); renderKdet(CLIP); go('scr-kdet'); };
   drawClipGo();
-  /* ㊲ 한자정보 오른쪽 위 ☆: 사전 목록·북마크 한자와 같은 북마크 */
+  /* ㊲ 한자 정보 오른쪽 위 ☆: 사전 목록·북마크 한자와 같은 북마크 */
   window.kdStarSync = k => { S('kdet').querySelector('.kd-star')?.classList.toggle('on', KBM.has(k)); S('kdet').querySelector('.kd-clip')?.classList.toggle('on', CLIPS[grOf(k)] === k); };
   S('kdet').addEventListener('click', e => { const k = S('kdet').dataset.k;
     if (e.target.closest('.kd-star')) { const on = !KBM.has(k); on ? KBM.add(k) : KBM.delete(k);
@@ -2099,7 +2103,7 @@ if (D.full) {
     if (e.target.closest('.kd-clip')) { const g = grOf(k), prev = CLIPS[g] || ''; if (prev === k) delete CLIPS[g]; else CLIPS[g] = k; saveClips(); const CLIP = CLIPS[g] || '', gk = KDM[k]?.gr?.ko || '준1급';
       window.kdStarSync(k); kch = null; drawList(); drawBm(); drawClipGo(); toast(S('scr-kdet'), CLIP ? (prev && prev !== k ? `${gk} 클립을 ${prev} → ${k}로 옮김 (여기까지 학습)` : `${gk} ${k}까지 학습 — 사전 목록에 빨간 점`) : `${gk} 클립 해제`); } });
   window.kdStarSync(S('kdet').dataset.k);
-  /* 플래쉬 카드 ☆: 사전·한자정보·북마크 한자와 같은 북마크 */
+  /* 플래쉬 카드 ☆: 사전·한자 정보·북마크 한자와 같은 북마크 */
   window.fcStarSync = () => S('flash').querySelectorAll('.fc-star').forEach(s => s.classList.toggle('on', KBM.has(S('fk').textContent)));
   window.fcStarToggle = () => { const k = S('fk').textContent, on = !KBM.has(k); on ? KBM.add(k) : KBM.delete(k); window.fcStarSync(); fcNav(k);
     klist.querySelector(`[data-k="${k}"]`)?.classList.toggle('bmk', on); window.kdStarSync(S('kdet').dataset.k); drawBm(); toast(S('scr-srs'), on ? `${k} 북마크에 추가` : `${k} 북마크 해제`); };
@@ -2125,11 +2129,11 @@ if (D.full) {
   S('exq1t').innerHTML = mark(D.s1[D.s1.length - 1].q); S('exq2t').innerHTML = mark(D.s10.filter(x => x.t === '쓰').slice(-1)[0].q);
   pad(exq2.querySelector('canvas'));
   document.querySelectorAll('[data-exsub]').forEach(b => b.onclick = () => { if (!iv) return toast(b.closest('.scr'), '먼저 ㊴에서 「시험 시작」'); submitEx(); });
-  /* 문제 화면 왼쪽 위 홈 / 「시험중지」: 시험을 그만두고(푼 답·채점은 저장 안 함) 홈 / ㊴ 모의시험으로 */
+  /* 문제 화면 왼쪽 위 홈 / 「시험 중지」: 시험을 그만두고(푼 답·채점은 저장 안 함) 홈 / ㊴ 모의시험으로 */
   let exAbort = () => { clearInterval(iv); iv = null; eb.textContent = '시험 시작'; left = full; setT(); }, exBusy = () => !!iv;
-  const exQuit = (to, msg) => { if (exBusy() && !confirm(msg + '\n지금까지 푼 답은 저장되지 않습니다.')) return; const was = exBusy(); exAbort(); go(to); if (was) setTimeout(() => toast(S(to), '시험을 중지했습니다'), 300); };
-  document.querySelectorAll('[data-exstop]').forEach(b => b.onclick = () => exQuit('scr-exam', '시험을 중지할까요?'));
-  document.querySelectorAll('[data-exq-home]').forEach(h => { h.innerHTML = HOME_SVG; h.onclick = () => exQuit('scr-home', '시험을 중지하고 홈으로 갈까요?'); });
+  const exQuit = (to, msg) => { if (exBusy() && !confirm(msg + '\n지금까지 기재한 답은 저장되지 않음')) return; const was = exBusy(); exAbort(); go(to); if (was) setTimeout(() => toast(S(to), '시험을 중지함'), 300); };
+  document.querySelectorAll('[data-exstop]').forEach(b => b.onclick = () => exQuit('scr-exam', '시험을 중지하기'));
+  document.querySelectorAll('[data-exq-home]').forEach(h => { h.innerHTML = HOME_SVG; h.onclick = () => exQuit('scr-home', '시험을 중지하고 홈으로 이동하기'); });
   exq1.querySelector('[data-exnext]').onclick = () => go('scr-exq1b');
   exq1b.querySelector('[data-exprevb]').onclick = () => go('scr-exq1');
   exq1b.querySelector('[data-exnextb]').onclick = () => { go('scr-exq2'); toast(exq2, '초안: 32~129번은 건너뛰고 마지막 문제로'); };
@@ -2137,7 +2141,7 @@ if (D.full) {
   exq2.querySelector('[data-exprev]').onclick = () => toast(exq2, '129번 문제로 (초안에는 이 화면만)');
   exq2.querySelector('[data-exnext2]').onclick = () => { if (!iv) return toast(exq2, '먼저 ㊴에서 「시험 시작」'); submitEx(); };
   /* 모드에 맞춰 문제 화면 표시(실전/간단, 전체 문제 수) */
-  const exqMode = half => { [exq1, exq1b, exq2].forEach(s => s.querySelector('.res-ch').textContent = half ? '간단모드' : '실전모드');
+  const exqMode = half => { [exq1, exq1b, exq2].forEach(s => s.querySelector('.res-ch').textContent = half ? '간단 모드' : '실전 모드');
     exq1.querySelector('.cnt').textContent = half ? '15/67' : '30/130'; exq1.querySelector('.bar i').style.width = half ? '22%' : '23%'; exq2.querySelector('.cnt').textContent = half ? '67/67' : '130/130';
     exq1.querySelector('.exq-sec span').textContent = `1점 · ${half ? '15/15' : '30/30'}`;
     exq1b.querySelector('.cnt').textContent = half ? '16/67' : '31/130'; exq1b.querySelector('.exq-sec span').textContent = `1점 · 1/${half ? 5 : 10}`; exq2.querySelector('.exq-sec span').textContent = `書き取り · 2점 · ${half ? '8/8' : '15/15'}`; };
@@ -2156,7 +2160,7 @@ if (D.full) {
     S('exrBars').innerHTML = EX.map((e, i) => { const p = EXSC[i] / EXMAX[i] * 100, n = exw[i].length;
       const row = `<div class="sbar${p < 80 ? ' low' : ''}${exF === i ? ' sel' : ''}" data-i="${i}"><span class="l">(${e[0]}) ${e[1]}</span><span class="bar"><i style="width:${p}%"></i></span><span class="v">${EXSC[i]}/${EXMAX[i]}</span><span class="wn${n ? '' : ' z'}">×${n}</span></div>`;
       if (exF !== i) return row;
-      return row + `<div class="exr-wl">${n ? exw[i].map((r, j) => `<div class="wr bad${exBm.has(i + ':' + j) ? ' bmk' : ''}" data-j="${j}"><span class="star" title="북마크"></span><span class="k">${esc(r[0])}</span><span style="color:var(--shu)">${esc(r[1])}</span><span class="mark" style="color:var(--shu)">×</span></div>`).join('') : '<div class="exr-none">이 과목은 틀린 문제가 없습니다</div>'}</div>`; }).join('');
+      return row + `<div class="exr-wl">${n ? exw[i].map((r, j) => `<div class="wr bad${exBm.has(i + ':' + j) ? ' bmk' : ''}" data-j="${j}"><span class="star" title="북마크"></span><span class="k">${esc(r[0])}</span><span style="color:var(--shu)">${esc(r[1])}</span><span class="mark" style="color:var(--shu)">×</span></div>`).join('') : '<div class="exr-none">이 과목은 틀린 문제 없음</div>'}</div>`; }).join('');
     exr.querySelectorAll('#exrBars .sbar').forEach(b => b.onclick = () => { const i = +b.dataset.i; exF = exF === i ? null : i; drawW();
       exr.querySelector('#exrBars .sbar.sel')?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); });
     exr.querySelectorAll('.exr-wl .wr').forEach(w => { const j = +w.dataset.j, r = exw[exF][j];
@@ -2171,7 +2175,7 @@ if (D.full) {
   exr.querySelector('[data-exr="menu"]').onclick = () => go('scr-exam');
   /* ===== 전체 데이터 모드: 실제 모의시험 =====
      출제: 과목마다 정해진 문항 수를, 아직 안 푼 문제 → 푼 횟수가 적은 문제 순으로(같은 횟수끼리는 랜덤) 뽑음
-     입력형은 제출하면 자동 채점, 손글씨형은 제출 후 정답을 보며 ○/× 자가채점 → 결과·이력(최근 5회) 저장 */
+     입력형은 제출하면 자동 채점, 손글씨형은 제출 후 정답을 보며 ○/× 자가 채점 → 결과·이력(최근 5회) 저장 */
   if (D.full) {
     /* [과목 번호(EX), 문제 종류, 실전 문항, 간단 문항, 배점] — (十)은 읽기·쓰기로 나눔 */
     const XS = [[0, 'read', 30, 15, 1, 'in'], [1, 'hyogai', 10, 5, 1, 'in'], [2, 'jukugo', 10, 5, 1, 'in2'], [3, 'kyotsu', 5, 3, 2, 'hw'], [4, 'write', 20, 10, 2, 'hw'],
@@ -2191,11 +2195,11 @@ if (D.full) {
     const prompt = (j, it) => ({
       in: `<div class="qinst">밑줄 친 한자의 읽기를 히라가나로${j === 1 ? ' (오쿠리가나 제외)' : ''}</div><div class="qtext">${mark(it.q)}</div>`,
       in2: `<div class="qinst">숙어의 읽기(음독)와 같은 한자의 훈독을 히라가나로</div><div class="qtext" style="text-align:center;font-size:24px"><em>${esc(it.w)}</em></div><div class="qtext" style="text-align:center;font-size:21px;margin-top:4px"><em>${esc(String(it.v || '')[0] || '')}</em>${esc(String(it.v || '').slice(1))}</div>`,
-      kyotsu: `<div class="qinst">（　）에 공통으로 들어갈 한자 1자를 쓰세요 (읽기: ${esc(it.r || '')})</div>${(it.arr || []).map((x, n) => `<div class="qtext" style="font-size:17px">${n + 1}. ${mark(x.q)}</div>`).join('')}`,
-      goji: `<div class="qinst">잘못 쓰인 한자 1자를 찾아 바른 한자를 쓰세요</div><div class="qtext" style="font-size:18px">${esc(it.q)}</div>`,
-      yoji: `<div class="qinst">읽기에 맞는 四字熟語를 한자로 쓰세요</div><div class="qtext" style="text-align:center;font-size:22px">${esc(it.r)}</div><div class="muted" style="text-align:center;margin-top:4px">${esc(it.ko4 || '')}</div>`,
-      taigi: `<div class="qinst">${esc(it.t)}를 한자로 쓰세요 (읽기: ${esc(it.r2 || '')})</div><div class="qtext" style="text-align:center;font-size:26px">${esc(it.w1)} ${it.t === '対義語' ? '⇔' : '≒'} <span style="color:var(--ink3)">？</span></div>`,
-      hw: `<div class="qinst">가타카나를 한자로 쓰세요</div><div class="qtext">${mark(it.q)}</div>` })[XS[j][5] === 'hw' ? ({3: 'kyotsu', 5: 'goji', 6: 'yoji', 7: 'taigi'}[j] || 'hw') : XS[j][5]];
+      kyotsu: `<div class="qinst">（　）에 공통으로 들어갈 한자 1자 쓰기 (읽기: ${esc(it.r || '')})</div>${(it.arr || []).map((x, n) => `<div class="qtext" style="font-size:17px">${n + 1}. ${mark(x.q)}</div>`).join('')}`,
+      goji: `<div class="qinst">잘못 쓰인 한자 1자를 찾아 바른 한자 쓰기</div><div class="qtext" style="font-size:18px">${esc(it.q)}</div>`,
+      yoji: `<div class="qinst">읽기에 맞는 四字熟語를 한자로 쓰기</div><div class="qtext" style="text-align:center;font-size:22px">${esc(it.r)}</div><div class="muted" style="text-align:center;margin-top:4px">${esc(it.ko4 || '')}</div>`,
+      taigi: `<div class="qinst">${esc(it.t)}를 한자로 쓰기 (읽기: ${esc(it.r2 || '')})</div><div class="qtext" style="text-align:center;font-size:26px">${esc(it.w1)} ${it.t === '対義語' ? '⇔' : '≒'} <span style="color:var(--ink3)">？</span></div>`,
+      hw: `<div class="qinst">가타카나를 한자로</div><div class="qtext">${mark(it.q)}</div>` })[XS[j][5] === 'hw' ? ({3: 'kyotsu', 5: 'goji', 6: 'yoji', 7: 'taigi'}[j] || 'hw') : XS[j][5]];
     const answerOf = (j, it) => j === 2 ? `${ansDisp(it.wa)} · ${ansDisp(it.va)}` : j === 3 ? it.a : j === 5 ? `${it.x} → ${it.o}` : j === 6 ? it.w : j === 7 ? it.w2 : it.a;
     /* 지금 문제의 답 저장 (입력값 / 손글씨 그림) */
     const saveCur = () => { if (!X || X.phase !== 'q') return; const i = X.i; const ins = [...xq.querySelectorAll('.body input')];
@@ -2203,7 +2207,7 @@ if (D.full) {
       if (cv && cv.dataset.drawn) { const c = document.createElement('canvas'), r = 0.5; c.width = cv.width * r; c.height = cv.height * r; c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height); X.img[i] = c.toDataURL('image/png'); } };
     const drawQ = () => { const it = X.items[X.i], j = it.j, s = XS[j], N = X.items.length, first = it.k === 0, last = it.k === it.n - 1;
       const prevIt = X.items[X.i - 1], nextIt = X.items[X.i + 1];
-      xq.querySelector('.res-ch').textContent = X.pr ? '북마크 연습' : X.half ? '간단모드' : '실전모드'; xq.querySelector('.exq-r').style.visibility = '';
+      xq.querySelector('.res-ch').textContent = X.pr ? '북마크 연습' : X.half ? '간단 모드' : '실전 모드'; xq.querySelector('.exq-r').style.visibility = '';
       const body = xq.querySelector('.body'), foot = xq.querySelector('.qfoot');
       const isIn = s[5] !== 'hw';
       body.innerHTML = `<div class="qhead"><div class="bar"><i style="width:${(X.i + 1) / N * 100}%"></i></div><span class="cnt">${X.i + 1}/${N}</span></div>
@@ -2211,7 +2215,7 @@ if (D.full) {
         <div class="qcard"${isIn ? '' : ' style="min-height:110px"'}>${prompt(j, it.it)}</div>
         ${isIn ? (s[5] === 'in2' ? '<div class="ans-in"><input placeholder="① 熟語の読み" lang="ja"></div><div class="ans-in"><input placeholder="② 一字訓の読み" lang="ja"></div>' : '<div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"></div>')
           : '<div class="canvas"><canvas></canvas><span class="clr">지우기</span></div>'}
-        <div class="muted exq-note">${isIn ? '정답·오답은 제출한 후 결과 화면에서 공개' : '書取り문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/X 채점'}</div>`;
+        <div class="muted exq-note">${isIn ? '정답·오답은 제출한 후 결과 화면에서 공개' : '書取り 문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/X 채점'}</div>`;
       const pl = !prevIt ? '이전' : prevIt.j !== j ? `‹ 이전 ${secLabel(prevIt.j)}` : '‹ 이전';
       const nl = !nextIt ? '제출하고 채점' : nextIt.j !== j ? `다음 ${secLabel(nextIt.j)} ›` : '다음 ›';
       foot.innerHTML = `<div class="btn-row"><button class="btn ghost" data-xp${prevIt ? '' : ' disabled style="opacity:.4"'}>${pl}</button><button class="btn${nextIt ? '' : ' shu'}" data-xn>${nl}</button></div>`;
@@ -2223,7 +2227,7 @@ if (D.full) {
       foot.querySelector('[data-xn]').onclick = () => { saveCur(); if (nextIt) { X.i++; drawQ(); } else submitEx(); };
       body.querySelector('input')?.addEventListener('keydown', e => { if (e.key === 'Enter') foot.querySelector('[data-xn]').click(); });
       body.scrollTop = 0; };
-    /* 손글씨 자가채점 단계 */
+    /* 손글씨 자가 채점 단계 */
     const drawG = () => { const hw = X.hw, n = X.gi, idx = hw[n], it = X.items[idx], j = it.j;
       const body = xq.querySelector('.body'), foot = xq.querySelector('.qfoot'); xq.querySelector('.exq-r').style.visibility = 'hidden';  /* 채점 중에는 시간·제출 숨김 */
       body.innerHTML = `<div class="qhead"><div class="bar"><i style="width:${(n + 1) / hw.length * 100}%"></i></div><span class="cnt">채점 ${n + 1}/${hw.length}</span></div>
@@ -2233,7 +2237,7 @@ if (D.full) {
           <div class="xg-box"><div class="muted">정답</div><div class="xg-ans">${esc(answerOf(j, it.it))}</div>${it.it.r && j !== 7 ? `<div class="muted">${esc(it.it.r)}</div>` : ''}</div></div>`;
       foot.innerHTML = `<div class="btn-row"><button class="btn shu" data-g="0">× 틀림</button><button class="btn ok" data-g="1">○ 맞음</button></div>`;
       foot.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { X.ok[idx] = b.dataset.g === '1'; if (++X.gi < hw.length) drawG(); else finish(); }); };
-    /* 제출: 자동 채점 → 손글씨가 있으면 자가채점 → 결과 */
+    /* 제출: 자동 채점 → 손글씨가 있으면 자가 채점 → 결과 */
     submitEx = function () { if (!X || X.phase !== 'q') return; saveCur(); clearInterval(iv); iv = null; eb.textContent = '시험 시작'; X.dur = Math.round((Date.now() - X.t0) / 1000); left = full; setT();
       X.ok = X.items.map((it, i) => { const s = XS[it.j], a = X.ans[i] || []; return s[5] === 'in' ? okIn(a[0], it.it.a) : s[5] === 'in2' ? okIn(a[0], it.it.wa) && okIn(a[1], it.it.va) : null; });
       X.hw = X.items.map((it, i) => XS[it.j][5] === 'hw' ? i : -1).filter(i => i >= 0);
@@ -2252,7 +2256,7 @@ if (D.full) {
       const ch = exr.querySelector('.exr-pass .chip'); ch.textContent = diff >= 0 ? '합격' : '불합격'; ch.className = `chip ${diff >= 0 ? 'exr-ok' : 'exr-ng'}`;
       exr.querySelector('.exr-pass .muted').textContent = `합격선 ${pass}점 · ${diff >= 0 ? '+' : ''}${diff}점`;
       const mm = `${String(Math.floor(X.dur / 60)).padStart(2, '0')}:${String(X.dur % 60).padStart(2, '0')}`;
-      exr.querySelector('.exr-meta').innerHTML = `<span>소요 시간 <b>${mm}</b></span>` + (R.prev ? `<span>지난 회차 ${R.prev.total} → <b style="color:var(--shu)">${R.total}</b> (${R.total - R.prev.total >= 0 ? '+' : ''}${R.total - R.prev.total})</span>` : `<span>${X.half ? '간단모드' : '실전모드'} 첫 응시</span>`);
+      exr.querySelector('.exr-meta').innerHTML = `<span>소요 시간 <b>${mm}</b></span>` + (R.prev ? `<span>지난 회차 ${R.prev.total} → <b style="color:var(--shu)">${R.total}</b> (${R.total - R.prev.total >= 0 ? '+' : ''}${R.total - R.prev.total})</span>` : `<span>${X.half ? '간단 모드' : '실전 모드'} 첫 응시</span>`);
       if (X.pr) { const n = X.items.length, ok = X.ok.filter(Boolean).length; ch.textContent = '연습'; ch.className = 'chip'; exr.querySelector('.exr-pass .muted').textContent = `${n}문제 중 ${ok}개 정답`;
         exr.querySelector('.exr-meta').innerHTML = `<span>소요 시간 <b>${mm}</b></span><span>북마크 연습 · 이력에 안 남음</span>`; }
       EXSC.splice(0, 10, ...R.got); EXMAX.splice(0, 10, ...R.max);
@@ -2268,17 +2272,17 @@ if (D.full) {
       if (pr) { let up = 0; const tt = () => document.querySelectorAll('[data-extimer]').forEach(x => x.textContent = fmtT(up)); tt(); iv = setInterval(() => { up++; tt(); }, 1000); }  /* 연습: 걸린 시간만 셈 */
       else { left = full; setT(); iv = setInterval(() => { left = Math.max(0, left - 1); setT(); if (!left) submitEx(); }, 1000); }
       eb.textContent = '시험으로 돌아가기'; drawQ(); go('scr-exq1'); toast(xq, pr ? `북마크 연습 · ${X.items.length}문제 (시간 제한 없음)` : `시험 시작 · ${full / 60}분 · ${X.items.length}문제`); };
-    /* ㊹에서 「문제풀기」: [{sub, it}] → 과목 순서로 묶어 연습 시작 */
-    window.exPractice = list => { if (iv && X && X.phase === 'q') { toast(S('scr-exbm'), '진행 중인 모의시험이 있습니다 — 먼저 제출하세요'); return; }
+    /* ㊹에서 「문제 풀기」: [{sub, it}] → 과목 순서로 묶어 연습 시작 */
+    window.exPractice = list => { if (iv && X && X.phase === 'q') { toast(S('scr-exbm'), '모의시험 응시 중 — 먼저 제출하기'); return; }
       const g = {}; list.forEach(({sub, it}) => { const j = sub === 9 ? (it.t === '쓰' ? 10 : 9) : sub; (g[j] = g[j] || []).push(it); });
       const items = Object.keys(g).map(Number).sort((p, q) => p - q).flatMap(j => g[j].map((it, k, arr) => ({j, it, k, n: arr.length})));
       if (items.length) startX({items}, true); };
     eb.onclick = () => { if (iv && X) { go('scr-exq1'); return; } startX(null); };
     exr.querySelector('[data-exr="again"]').onclick = () => { if (!X) return; const keep = {items: X.items}; ex.querySelectorAll('.exm').forEach(m => m.classList.toggle('on', (m.dataset.mode === 'half') === X.half)); full = X.half ? 1800 : 3600; drawExam(X.half); startX(keep, X.pr); };
-    document.querySelectorAll('[data-exsub]').forEach(b => b.onclick = () => { if (!iv) return toast(b.closest('.scr'), '먼저 「시험 시작」'); if (confirm('지금 제출하고 채점할까요?')) submitEx(); });
+    document.querySelectorAll('[data-exsub]').forEach(b => b.onclick = () => { if (!iv) return toast(b.closest('.scr'), '먼저 「시험 시작」'); if (confirm('지금 제출하고 채점하기')) submitEx(); });
     exBusy = () => !!iv || !!(X && X.phase === 'g');  /* 손글씨 채점 중도 시험 중 */
     exAbort = () => { clearInterval(iv); iv = null; X = null; eb.textContent = '시험 시작'; left = full; setT(); };
-    /* ㊴ 모의시험결과: 최근 5회 (왼쪽 오래된 것 → 오른쪽 최근), 간단모드는 (간) */
+    /* ㊴ 모의시험 결과: 최근 5회 (왼쪽 오래된 것 → 오른쪽 최근), 간단 모드는 (간) */
     const drawHist = () => { const H = store.get('exams', []).slice(-5), b = ex.querySelector('.exm-last b');
       b.innerHTML = H.length ? H.map((e, n) => `${n === H.length - 1 ? '<span style="color:var(--shu)">' : ''}${e.total}${e.half ? '<small class="kan">(간)</small>' : ''}${n === H.length - 1 ? '</span>' : ''}`).join(' → ') : '<span class="muted" style="font-weight:400">아직 응시 기록 없음</span>'; };
     drawHist();
@@ -2302,18 +2306,18 @@ if (D.full) {
       const H = store.get('exams', []), E = store.get('exbm', {}), o = Math.max(0, H.length - 10);
       return H.slice(o).map((e, n) => ({no: o + n + 1, at: e.at, date: new Date(e.at), half: e.half, total: e.total, max: e.max,
         rows: (E[e.at] || []).map(([sub, k]) => { const it = findIt(sub, k); return it ? {sub, r: rowOf(SEC[sub], it), key: k} : null; }).filter(Boolean)})); };
-    /* 탭: 0 = 회차별 문제풀기(회차 칸 여러 개 선택), 1 = 전체 문제풀기(모든 회차) */
+    /* 탭: 0 = 회차별 문제 풀기(회차 칸 여러 개 선택), 1 = 전체 문제 풀기(모든 회차) */
     let tab = 0, sel = null;
     const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
     const ukey = x => x.sub + '|' + (D.full ? x.key : x.r[0]);  /* 같은 문제가 여러 회차에 있으면 한 번만 풂 */
     xb.querySelectorAll('.exbm-tab span').forEach(s => s.onclick = () => { tab = +s.dataset.t; draw(); });
     const updGo = () => { const gb = S('exbmGo'), u = new Set([...xb.querySelectorAll('#exbmlist .wr.bmk')].map(w => w.dataset.u));
-      gb.disabled = !u.size; gb.textContent = u.size ? `${tab ? '전체' : '선택한 회차'} 문제풀기 · ${u.size}문제` : (tab ? '북마크한 문제 없음' : '회차를 선택하세요'); return u; };
+      gb.disabled = !u.size; gb.textContent = u.size ? `${tab ? '전체' : '선택한 회차'} 문제 풀기 · ${u.size}문제` : (tab ? '북마크한 문제 없음' : '회차를 선택하기'); return u; };
     const draw = () => { const R = rounds(), tot = R.reduce((s, r) => s + r.rows.length, 0);
       go2.querySelector('.n').textContent = tot; go2.classList.toggle('z', !tot); xb.querySelector('.appbar .muted').textContent = `${tot}문제`;
       xb.querySelectorAll('.exbm-tab span').forEach(s => s.classList.toggle('on', +s.dataset.t === tab));
       const ch = S('exbmchap'), sum = S('exbmsum'), list = S('exbmlist');
-      if (!R.length) { ch.innerHTML = ''; sum.innerHTML = ''; list.innerHTML = '<div class="kbm-empty"><span class="bl">・응시한 모의시험 없음</span><span class="bl">・모의시험 결과 페이지에서 북마크 한 문제가 표시됨</span></div>'; updGo(); return; }
+      if (!R.length) { ch.innerHTML = ''; sum.innerHTML = ''; list.innerHTML = '<div class="kbm-empty"><span class="bl">・응시한 모의시험 없음</span><span class="bl">・모의시험 결과 페이지에서 북마크한 문제가 표시됨</span></div>'; updGo(); return; }
       if (!sel) sel = new Set(); [...sel].forEach(n => { if (n >= R.length) sel.delete(n); });
       ch.hidden = tab === 1;
       ch.innerHTML = R.map((r, n) => `<span class="${sel.has(n) ? 'on' : ''}${r.rows.length ? '' : ' zero'}" data-n="${n}">${r.no}회${r.half ? '<small class="kan" style="display:inline">(간)</small>' : ''}<small>${md(r.date)} · ★${r.rows.length}</small></span>`).join('');
@@ -2322,10 +2326,10 @@ if (D.full) {
       const rows = picked.flatMap(n => R[n].rows.map(x => ({...x, ri: n})));
       if (tab) sum.innerHTML = `<span><b>전체</b> · ${R[0].no}회 ~ ${R[R.length - 1].no}회</span><span>북마크 ${rows.length}</span>`;
       else if (!picked.length) sum.innerHTML = '';
-      else if (!multi) { const r = R[picked[0]]; sum.innerHTML = `<span><b>${r.no}회</b> · ${r.date.getFullYear()}.${md(r.date).replace('/', '.')} · ${r.half ? '간단모드' : '실전모드'}</span><span><b>${r.total}</b>/${r.max}점 · 북마크 ${r.rows.length}</span>`; }
+      else if (!multi) { const r = R[picked[0]]; sum.innerHTML = `<span><b>${r.no}회</b> · ${r.date.getFullYear()}.${md(r.date).replace('/', '.')} · ${r.half ? '간단 모드' : '실전 모드'}</span><span><b>${r.total}</b>/${r.max}점 · 북마크 ${r.rows.length}</span>`; }
       else sum.innerHTML = `<span><b>${picked.length}개 회차</b> 선택 (${picked.map(n => R[n].no + '회').join('·')})</span><span>북마크 ${rows.length}</span>`;
       list.innerHTML = rows.length ? rows.map((x, j) => `<div class="wr bmk" data-j="${j}" data-u="${esc(ukey(x))}"><span class="star" title="북마크"></span>${multi ? `<span class="rn">${R[x.ri].no}회</span>` : ''}<span class="sec">(${EX[x.sub][0]})</span><span class="k">${esc(x.r[0])}</span><span>${esc(x.r[1])}</span></div>`).join('')
-        : `<div class="kbm-empty">${!picked.length ? '<span class="bl">・회차를 선택하면 해당 회차에서 북마크 한 문제가 표시됨</span><span class="bl">・여러 회차 동시 선택 가능</span>' : multi || tab ? '고른 회차에 북마크한 문제가 없습니다.' : '이 회차에는 북마크한 문제가 없습니다.'}</div>`;
+        : `<div class="kbm-empty">${!picked.length ? '<span class="bl">・회차를 선택하면 해당 회차에서 북마크한 문제가 표시됨</span><span class="bl">・여러 회차 동시 선택 가능</span>' : multi || tab ? '선택한 회차에 북마크한 문제 없음' : '이 회차에 북마크한 문제가 없음'}</div>`;
       list.querySelectorAll('.wr').forEach(w => { const x = rows[+w.dataset.j], r = R[x.ri];
         w.onclick = () => { const had = w.nextElementSibling?.classList.contains('wr-x'); list.querySelectorAll('.wr-x').forEach(y => y.remove());
           if (!had) w.insertAdjacentHTML('afterend', `<div class="wr-x">${esc([x.r[2], x.r[3]].filter(Boolean).join('\n'))}</div>`); };
@@ -2336,7 +2340,7 @@ if (D.full) {
           go2.querySelector('.n').textContent = tot + [...list.querySelectorAll('.wr')].filter(y => !y.classList.contains('bmk')).length * -1;
           updGo(); toast(xb, on ? '북마크에 추가' : '북마크 해제'); }; });
       updGo(); };
-    /* 문제풀기: ★인 문제(중복 제외)를 모의시험 화면에서 풂 — 시간 제한 없음, 응시 이력에는 남기지 않음 */
+    /* 문제 풀기: ★인 문제(중복 제외)를 모의시험 화면에서 풂 — 시간 제한 없음, 응시 이력에는 남기지 않음 */
     S('exbmGo').onclick = () => { const u = updGo(); if (!u.size) return; const R = rounds(), seen = new Set(), list = [];
       (tab ? R : R.filter((_, n) => sel.has(n))).forEach(r => r.rows.forEach(x => { const k = ukey(x); if (!u.has(k) || seen.has(k)) return; seen.add(k); list.push(x); }));
       if (!D.full) { go('scr-exq1'); return setTimeout(() => toast(S('scr-exq1'), `북마크 연습 · ${list.length}문제 (시간 제한 없음)`), 400); }
