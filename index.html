@@ -1140,7 +1140,7 @@ $('#tiles').innerHTML = `` + SECT.map((s, i) => `
   <div class="tile"><div class="t"><span class="k">(${s[0]})</span><span class="nm">${s[1]}</span></div>
   <div class="m">${fmt(D.counts[s[2]])}문항 · ${PROG[i]}%</div><div class="bar"><i style="width:${PROG[i]}%"></i></div></div>`).join('') +
   /* (十) 아래: 配当漢字(사전) | 모의시험 */
-  `<div class="plus-a"><span>+α</span></div><div class="subrow"><div class="tile sub ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg><b>준1급 한자 사전</b></div><div class="tile sub ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><b>준1급 한자 문제</b></div><div class="tile sub ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 11l2 2 4-4"/><path d="M8.5 17h7"/></svg><b>모의시험</b></div></div>`;
+  `<div class="plus-a"><span>+α</span></div><div class="subrow"><div class="tile sub ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg><b>한자 사전</b></div><div class="tile sub ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><b>준1급 예시 문제</b></div><div class="tile sub ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 11l2 2 4-4"/><path d="M8.5 17h7"/></svg><b>모의시험</b></div></div>`;
 
 /* 소리 설정: 소리(전체 켜기/끄기, mute=true면 꺼짐) / BGM / 정답 소리 / 오답 소리 */
 /* 설정은 기기에 저장(localStorage) → 앱을 껐다 켜도 유지. 처음 설치 땐 소리 꺼짐 */
@@ -1403,7 +1403,7 @@ quiz($('#q-kotowaza'), '(九) 故事・諺', D.s9, it => `
   {panel: it => ({a: it.a, r: it.r, h: it.h, ko: `${it.tr}\n→ ${it.ko}`, ja: it.ja})});
 
 /* ㉝ 配当漢字: 엑셀 B열(No.1) 한자 번호 기준 예시 문제 — 한자 1~10번 = 챕터1-1, 11~20번 = 챕터1-2 … (초안 데이터: 챕터1-1) */
-const kanjiQ = (mode) => rei(mode, $('#q-kanji'), D.kex, '配当漢字');
+const kanjiQ = (mode) => rei(mode, $('#q-kanji'), D.kex, '준1급 예시 문제');
 /* 준1급 한자 예시 문제 화면(読み / 書き取り) — ㉝ 配当漢字에서 사용 */
 const rei = (mode, el, src, name) => {
   const tab = (m, label) => `<span class="${m === mode ? 'on' : ''}" data-m="${m}">${label}</span>`;
@@ -1452,7 +1452,7 @@ const SETS = {
   taigi:    {no: '㉓', t: '(八) 対義語・類義語', n: D.counts[8], tab: ['対義語', '類義語'], how: '칸을 눌러 짝 단어의 한자 공개', wrong: 22},
   kotowaza: {no: '㉖', t: '(九) 故事・諺', n: D.counts[9], how: '가타카나를 한자로 손글씨 → ○/× 자가채점', wrong: 30},
   bunsho:   {no: '㉙', t: '(十) 文章題', n: D.counts[10], fq: true, tab: ['読み', '書き取り'], how: '読み: 히라가나 입력 · 書き取り: 손글씨 자가채점', wrong: 97},
-  kanji:    {no: '㉜', t: '配当漢字', n: D.exCount, unit: '예시', byK: true, tab: ['読み', '書き取り'], how: '読み: 밑줄 부분 읽기 입력 · 書き取り: 히라가나를 한자로 손글씨', wrong: 54},
+  kanji:    {no: '㉜', t: '준1급 예시 문제', n: D.exCount, unit: '예시', byK: true, tab: ['読み', '書き取り'], how: '読み: 밑줄 부분 읽기 입력 · 書き取り: 히라가나를 한자로 손글씨', wrong: 54},
 };
 /* 「문제 종류」에서 고른 순서(0,1,2)대로 문제 화면을 다시 그림 */
 /* 문제 종류(탭)마다 문항 수 — 장·세트 개수 계산용 */
@@ -1782,7 +1782,7 @@ drawExam(false);
       toast(scr, `복원 완료 (${n}개 항목) — 다시 불러옵니다`); setTimeout(() => location.reload(), 900); };
     fi.click(); };
   /* 학습 데이터 초기화: 과목별(푼 기록·북마크·세트 완료) 또는 전체. 설정(소리·시험일·BGM)은 남김 */
-  const RST_OPTS = [...SECT.map((s, i) => [SEC[i], `(${s[0]}) ${s[1]}`]), ['kanji', '준1급 한자 문제'], ['exam', '모의시험 기록'], ['kbm', '한자 북마크·클립']];
+  const RST_OPTS = [...SECT.map((s, i) => [SEC[i], `(${s[0]}) ${s[1]}`]), ['kanji', '준1급 예시 문제'], ['exam', '모의시험 기록'], ['kbm', '한자 북마크·클립']];
   const resetData = (scr, what) => {
     const name = what === 'all' ? '모든 학습 데이터' : (RST_OPTS.find(o => o[0] === what) || [, what])[1];
     if (!D.full) return toast(scr, `${name} 삭제 (앱에서 동작)`);
@@ -1895,9 +1895,10 @@ window.qDraw = el => { const st = QST[qid(el)], chip = [...el.querySelectorAll('
     /* 결과 화면 별: 이미 북마크한 문제는 처음부터 ★ */
     QST[id] = {wrong: new Set(D.full ? [] : WRONG_AT), bm: new Set(D.full && BMQ[id] ? (LAST[id]?.items || []).map((x, j) => BMQ[id].has(itemKey(x)) ? j : -1).filter(j => j >= 0) : []), ans: new Set()};
     const L0 = LAST[id], chLabel = D.full && L0 ? (L0.retry ? '재도전' : `${L0.bm ? '북마크 ' : ''}${L0.ch + 1}-${L0.st + 1}`) : '1-1';
+    const tabL = id === 'kanji' && c.tab && !(L0 && (L0.bm || L0.retry)) ? (c.tab[D.full && L0 ? L0.kind : 0] || '') + ' ' : '';  /* 준1급 예시 문제: 「読み 1-1」처럼 탭 이름도 */
     scr.innerHTML = `
     <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-    <div class="appbar"><span class="res-home ico" data-res-home title="홈" aria-label="홈">${HOME_SVG}</span><h3><span class="mincho">${c.t}</span> <span class="res-ch">${chLabel}</span></h3><span class="res-nav"><span class="ico" data-res-list title="학습 설정" aria-label="학습 설정">${LIST_SVG}</span></span></div>
+    <div class="appbar"><span class="res-home ico" data-res-home title="홈" aria-label="홈">${HOME_SVG}</span><h3><span class="mincho">${c.t}</span> <span class="res-ch">${tabL}${chLabel}</span></h3><span class="res-nav"><span class="ico" data-res-list title="학습 설정" aria-label="학습 설정">${LIST_SVG}</span></span></div>
     <div class="body">
       <div class="score"><div class="pts"><b>80</b>/100</div>
         <div style="margin-top:8px;font-size:14px"><span class="cur" hidden>챕터 1-1</span><b class="okn">10문제 중 8개 정답</b></div></div>
