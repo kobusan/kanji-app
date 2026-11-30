@@ -478,6 +478,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   .dict-top .kbm-go .n{margin:0;font-size:10.5px}
   #scr-dict .search{font-size:16.8px;padding:12px 14px}
   .kbm-empty{grid-column:1/-1;font-size:12px;color:var(--ink3);line-height:1.6;padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+  #exbmlist .kbm-empty{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:17.6px;font-size:13.2px}  /* 북마크 한자 플래쉬카드 안내문과 같은 모양(그 화면은 1.21배 확대 × .9091) */
   .klist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
   .klist div{aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font-family:var(--mincho);font-size:24px;position:relative}
   /* 한자마다 오른쪽 위 ☆ = 북마크 켜기/끄기 */
@@ -981,7 +982,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:11%"></i></div></div>
           <div class="flash" id="flash" onclick="this.classList.toggle('flip')"><div class="in">
-            <div class="f"><span class="fc-acts"><span class="fc-clip" title="여기까지 학습 (플래쉬 카드)"></span><span class="fc-star" title="북마크"></span></span><div class="big" id="fk"></div><div class="muted">탭해서 뒤집기 · 음/훈과 뜻을 떠올려 보세요</div></div>
+            <div class="f"><span class="fc-acts"><span class="fc-clip" title="여기까지 학습 (플래쉬 카드)"></span><span class="fc-star" title="북마크"></span></span><div class="big" id="fk"></div><div class="muted">탭해서 뒤집기 · 음/훈과 뜻을 떠올려 보기</div></div>
             <div class="b" id="fb"></div>
           </div></div>
         </div>
@@ -1019,7 +1020,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
           <div class="exq-sec"><b>(一) 読み <em class="exq-last">과목 마지막 문제</em></b><span>1점 · 30/30</span></div>
           <div class="qcard"><div class="qinst">밑줄 친 한자의 읽기를 히라가나로</div><div class="qtext" id="exq1t"></div></div>
           <div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"></div>
-          <div class="muted exq-note">답은 저장만 되고, 정답·오답은 제출한 뒤 결과 화면에서 공개</div>
+          <div class="muted exq-note">정답·오답은 제출한 후 결과 화면에서 공개</div>
         </div>
         <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprev1>이전</button><button class="btn" data-exnext>다음 (二) 表外の読み ›</button></div></div>
       </div></div>
@@ -1034,7 +1035,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
           <div class="exq-sec"><b>(二) 表外の読み <em class="exq-last">새 과목</em></b><span>1점 · 1/10</span></div>
           <div class="qcard"><div class="qinst">밑줄 친 한자의 읽기를 히라가나로 (오쿠리가나 제외)</div><div class="qtext" id="exq1bt"></div></div>
           <div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"></div>
-          <div class="muted exq-note">답은 저장만 되고, 정답·오답은 제출한 뒤 결과 화면에서 공개</div>
+          <div class="muted exq-note">정답·오답은 제출한 후 결과 화면에서 공개</div>
         </div>
         <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprevb>‹ 이전 (一) 読み</button><button class="btn" data-exnextb>다음</button></div></div>
       </div></div>
@@ -1049,7 +1050,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
           <div class="exq-sec"><b>(十) 文章題 <em class="exq-last">마지막 문제</em></b><span>書き取り · 2점 · 15/15</span></div>
           <div class="qcard" style="min-height:120px"><div class="qinst">가타카나를 한자로 쓰세요</div><div class="qtext" id="exq2t"></div></div>
           <div class="canvas"><canvas></canvas><span class="clr">지우기</span></div>
-          <div class="muted exq-note">손글씨 문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/× 채점</div>
+          <div class="muted exq-note">書取り문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/X 채점</div>
         </div>
         <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprev>이전</button><button class="btn shu" data-exnext2>제출하고 채점</button></div></div>
       </div></div>
@@ -1496,7 +1497,7 @@ Object.entries(SETS).forEach(([id, c]) => {
   <div class="appbar"><span class="res-home ico" data-qhome title="홈" aria-label="홈">${HOME_SVG}</span><h3><span class="mincho">${c.t}</span></h3><span class="sub gear" title="설정">${GEAR_SVG}</span></div>
   <div class="body su">
     ${c.tab ? `<div class="su-h">문제 종류</div><div class="kind">${c.tab.map((x, i) => `<span class="${i ? '' : 'on'}${x.startsWith('★') ? ' bmk' : ''}"><b>${x}</b><small>${fmt(c.counts ? c.counts[i] : c.n)}</small></span>`).join('')}</div>` : ''}
-    <div class="su-h">챕터 <em class="chr"></em></div>
+    <div class="su-h">챕터</div>
     <div class="chap"></div>
   </div>
   <div class="su-foot">
@@ -1507,7 +1508,7 @@ Object.entries(SETS).forEach(([id, c]) => {
   </div>`;
   document.getElementById('cap-set-' + id).innerHTML = `<b>${c.no} ${c.t} 학습 설정</b>${c.single ? '「문제 종류」(이 대문은 한 종류) → ' : '「문제 종류」(문제 화면 위쪽 탭과 같은 구분) → '}「챕터」(100문제씩)는 켜고 끄는 버튼 — 켜면 그 챕터 바로 아래에 「세트」(10문제씩)가 펼쳐지고, 다시 누르면 닫힘(닫힌 상태에선 시작 불가). 세트를 고르고, 아래에서 순서(랜덤 = 세트 안에서만 섞음 / 번호순 = 엑셀 No. 순서)를 정한 뒤 「시작하기」. 챕터 버튼의 막대와 세트의 ✓는 진도(예시 값).`;
 
-  let ch = 0, st = 0;
+  let ch = null, st = 0;  /* 챕터는 닫힌 상태가 기본 */
   const kindIdx = () => c.tab ? [...scr.querySelectorAll('.kind span')].findIndex(x => x.classList.contains('on')) : 0;
   const isBm = () => c.tab && String(c.tab[kindIdx()]).startsWith('★');
   const total = () => c.byK && !isBm() ? D.kexN.length : c.counts ? (c.counts[kindIdx()] ?? c.n) : c.n;
@@ -1515,7 +1516,7 @@ Object.entries(SETS).forEach(([id, c]) => {
   const ordRandom = () => scr.querySelector('.ord span').classList.contains('on');
   const summary = () => { const n = total(), a = ch * 100 + st * 10 + 1, b = Math.min(a + 9, n), go = scr.querySelector('[data-go]');
     go.disabled = ch === null; go.style.opacity = ch === null ? .35 : '';
-    if (ch === null) { scr.querySelector('.pick').innerHTML = `${c.tab ? esc(c.tab[kindIdx()]) + '<span class="sgap"></span>' : ''}${n ? '챕터를 고르세요' : '문제 없음'}`; scr.querySelector('.range').textContent = n ? '챕터를 누르면 아래에 세트가 펼쳐짐' : '북마크한 문제가 없습니다'; return; }
+    if (ch === null) { scr.querySelector('.pick').innerHTML = `${c.tab ? esc(c.tab[kindIdx()]) + '<span class="sgap"></span>' : ''}${n ? '챕터 선택' : '문제 없음'}`; scr.querySelector('.range').textContent = n ? '챕터를 누르면 아래에 세트가 펼쳐짐' : '북마크한 문제가 없습니다'; return; }
     scr.querySelector('.pick').innerHTML = `${c.tab ? esc(c.tab[kindIdx()]) + '<span class="sgap"></span>' : ''}챕터 ${ch + 1}-${st + 1}`;
     const qn = c.byK && !isBm() ? exIn(a, b) : b - a + 1;
     scr.querySelector('.range').innerHTML = c.byK && !isBm() ? `한자 No.${a} (${D.kC[a - 1]}) ~ ${b} (${D.kC[b - 1]})<span class="sgap"></span>${qn}문제` : `No.${fmt(a)} ~ ${fmt(b)}<span class="sgap"></span>${qn}문제`;
@@ -1527,26 +1528,26 @@ Object.entries(SETS).forEach(([id, c]) => {
     scr.querySelectorAll('.sets span').forEach((x, j) => x.onclick = () => { st = j; drawSets(); });
     summary(); };
   const drawChap = () => { const n = total(), m = Math.ceil(n / 100); if (ch !== null && ch >= m) ch = 0;
-    if (!n) { ch = null; scr.querySelector('.chap').classList.remove('many', 'lots', 'tight'); scr.querySelector('.chap').innerHTML = '<div class="chap-empty">북마크한 문제가 없습니다.<br>문제 화면 해설 오른쪽 위 ☆을 누르면 여기에 모입니다.</div>'; scr.querySelector('.chr').textContent = ''; summary(); return; }
+    if (!n) { ch = null; scr.querySelector('.chap').classList.remove('many', 'lots', 'tight'); scr.querySelector('.chap').innerHTML = '<div class="chap-empty">북마크한 문제가 없습니다.<br>문제 화면 해설 오른쪽 위 ☆을 누르면 여기에 모입니다.</div>'; summary(); return; }
     const box = scr.querySelector('.chap'); box.classList.toggle('many', m > 15); box.classList.toggle('lots', m > 30);
     box.innerHTML = Array.from({length: m}, (_, j) => { const k = Math.min(10, Math.ceil((n - j * 100) / 10));
       return `<span class="${j === ch ? 'on' : ''}">${j + 1}<small>${fmt(j * 100 + 1)}~${fmt(Math.min(j * 100 + 100, n))}</small><i style="width:${doneSets(j) / k * 100}%"></i></span>`; }).join('');
 box.querySelectorAll(':scope > span').forEach((x, j) => x.onclick = () => { ch = ch === j ? null : j; st = 0; drawChap(); });
-if (ch === null) { scr.querySelector('.chr').textContent = `${m}챕터`; summary(); return; }
+if (ch === null) { summary(); return; }
 /* 고른 챕터가 있는 줄의 끝 다음에 세트 판을 끼움 */
 const cols = getComputedStyle(box).gridTemplateColumns.split(' ').length || 5;
 const rowEnd = Math.min(m, (Math.floor(ch / cols) + 1) * cols) - 1;
 box.children[rowEnd].insertAdjacentHTML('afterend', `<div class="sets-in"><div class="sets-h"><span class="sch"></span><span class="str"></span></div><div class="sets"></div></div>`);
 { const bub = box.querySelector('.sets-in'), chip = box.children[ch]; bub.style.setProperty('--tx', (chip.offsetLeft + chip.offsetWidth / 2 - bub.offsetLeft) + 'px'); }
-    scr.querySelector('.chr').textContent = `${ch + 1} / ${m}`;
-    drawSets(); fitSet(scr); };
+
+    drawSets(); fitSet(scr); window.placeBubs?.(); };
   /* ★ 북마크 탭: 「시작하기」 왼쪽 「‹ 이전」 = 북마크 전에 고르던 문제 종류 탭으로 ((一)~(十)) */
   let prevKind = 0; const suPrev = scr.querySelector('.su-prev'), syncPrev = () => { suPrev.hidden = !(isBm() && !c.byK); };
-  scr.querySelectorAll('.kind span').forEach(x => x.onclick = () => { if (!isBm()) prevKind = kindIdx(); scr.querySelectorAll('.kind span').forEach(y => y.classList.remove('on')); x.classList.add('on'); ch = 0; st = 0; drawChap(); syncPrev(); });
+  scr.querySelectorAll('.kind span').forEach(x => x.onclick = () => { if (!isBm()) prevKind = kindIdx(); scr.querySelectorAll('.kind span').forEach(y => y.classList.remove('on')); x.classList.add('on'); ch = null; st = 0; drawChap(); syncPrev(); });
   suPrev.onclick = () => scr.querySelectorAll('.kind span')[prevKind]?.click();
   syncPrev();
   scr._reset = () => { scr.querySelectorAll('.kind span').forEach((y, i) => y.classList.toggle('on', i === 0)); prevKind = 0;
-    scr.querySelectorAll('.ord span').forEach((y, i) => y.classList.toggle('on', i === 0)); ch = 0; st = 0; drawChap(); syncPrev(); };
+    scr.querySelectorAll('.ord span').forEach((y, i) => y.classList.toggle('on', i === 0)); ch = null; st = 0; drawChap(); syncPrev(); };
   scr.querySelectorAll('.ord span').forEach(x => x.onclick = () => { scr.querySelectorAll('.ord span').forEach(y => y.classList.remove('on')); x.classList.add('on'); summary(); });
   drawChap();
   scr._redraw = () => { scr.querySelectorAll('.kind span small').forEach((sm, i) => { if (c.counts) sm.textContent = fmt(c.counts[i]); }); drawChap(); };
@@ -2015,10 +2016,13 @@ if (D.full) {
   /* 급수 탭 표시 순서: 준1급(기본) → 2급 → 준2급 → … → 10급 */
   const GORD = GRS.map((_, i) => i).reverse();
   /* 챕터 칸을 고른 급수 탭이 있는 줄 바로 아래에 넣고, 말풍선 꼬리를 그 탭 가운데로 */
-  const placeBub = (box, el) => { const sp = [...box.querySelectorAll(':scope > span')], on = box.querySelector(':scope > span.on'); if (!on) return;
-    let e = sp.indexOf(on); while (e + 1 < sp.length && sp[e + 1].offsetTop === on.offsetTop) e++; if (sp[e].nextSibling !== el) sp[e].after(el);
+  const placeBub = (box, el) => { if (!box.offsetParent) return; const sp = [...box.querySelectorAll(':scope > span')], on = box.querySelector(':scope > span.on'); if (!on) return;  /* 숨겨진 화면에서는 계산하지 않음 (보일 때 다시) */
+    const d0 = el.style.display; el.style.display = 'none';  /* 말풍선을 빼고 줄을 잼 (끼어 있는 자리 때문에 줄이 바뀌지 않게) */
+    let e = sp.indexOf(on); while (e + 1 < sp.length && sp[e + 1].offsetTop === on.offsetTop) e++; el.style.display = d0; if (sp[e].nextSibling !== el) sp[e].after(el);
     el.style.setProperty('--tx', (on.offsetLeft + on.offsetWidth / 2 - el.offsetLeft) + 'px'); };
-  window.placeBubs = () => { placeBub(S('kgr'), S('kchap')); placeBub(S('kbmgr'), S('kbmchap')); };
+  window.placeBubs = () => { placeBub(S('kgr'), S('kchap')); placeBub(S('kbmgr'), S('kbmchap'));
+    /* 학습 설정 챕터 말풍선도: 고른 챕터가 있는 줄 끝 다음으로 옮기고 꼬리를 그 챕터 가운데로 */
+    document.querySelectorAll('.chap').forEach(b => { const el = b.querySelector(':scope > .sets-in'); if (el) placeBub(b, el); }); };
   window.addEventListener('resize', () => window.placeBubs()); document.addEventListener('click', e => { if (e.target.closest('.devbar')) setTimeout(() => window.placeBubs(), 60); });
   document.fonts && document.fonts.ready.then(() => window.placeBubs());
   /* 클립(여기까지 학습)은 급수마다 하나 — {급수: 한자} */
@@ -2053,7 +2057,7 @@ if (D.full) {
       if (ks.every(K => KBM.has(K.k))) { if (!confirm(`${lab} 한자 ${ks.length}자의 북마크를 모두 해제할까요?`)) return; ks.forEach(K => KBM.delete(K.k)); drawList(); return toast(dict, `${lab} 북마크 모두 해제`); }
       const n = ks.filter(K => !KBM.has(K.k)).length; ks.forEach(K => KBM.add(K.k)); drawList(); toast(dict, `${lab} ${ks.length}자 모두 북마크 (새로 ${n}자)`); });
     let L = q ? GORD.filter(i => !GRS[i].x).flatMap(i => GRS[i].list).filter(K => [K.k, K.ko, kana(K.on || ''), K.kun, K.itai, kana(K.xon || ''), K.xkun].some(v => v && kana(v).includes(q))) : DKL.slice(kch * KCH, (kch + 1) * KCH);  /* 검색은 급수 상관없이 사전의 모든 한자에서 */
-    if (!q && !gOpen) { klist.innerHTML = '<div class="none"><span class="bl">・급수를 선택하면 해당되는 한자가 표시됩니다.</span><span class="bl">・검색결과는 사전에 등록된 모든 한자데이터 내에서 검색하여 표시됩니다.</span></div>'; dict.querySelector('.appbar .muted').textContent = `${ALLN().toLocaleString()}자`; drawBm(); return; }
+    if (!q && !gOpen) { klist.innerHTML = '<div class="none"><span class="bl">・급수를 선택하면 해당되는 한자가 표시됨</span><span class="bl">・검색결과는 사전에 등록된 모든 한자데이터 내에서 검색하여 표시됨</span></div>'; dict.querySelector('.appbar .muted').textContent = `${ALLN().toLocaleString()}자`; drawBm(); return; }
     if (!q && !L.length) { klist.innerHTML = `<div class="none">${kch * KCH + 1}~${Math.min((kch + 1) * KCH, DKN())}번 한자 — 초안 데이터에는 100자까지만 들어 있음 (앱에서는 전부 표시)</div>`; return; }
 
     klist.innerHTML = L.length ? L.map(K => `<div class="${KBM.has(K.k) ? 'bmk' : ''}${CLIPS[grOf(K.k)] === K.k ? ' clip' : ''}" data-k="${K.k}" title="${esc(K.ko)}"><span class="kst" title="북마크"></span>${K.k}${q ? `<span class="kg">${K.gr?.ko || '준1급'}</span>` : ''}</div>`).join('') : '<div class="none">검색 결과 없음</div>';
@@ -2070,14 +2074,13 @@ if (D.full) {
     const gb = S('kbmgr'), gn = G => G.list.filter(K => KBM.has(K.k)).length;
     const bc0 = S('kbmchap'); gb.innerHTML = GORD.map(i => { const G = GRS[i]; return `<span class="${i === BGI && bOpen ? 'on' : ''}${gn(G) ? '' : ' zero'}" data-i="${i}">${G.ko}<small>${gn(G)}</small></span>`; }).join(''); gb.appendChild(bc0);
     gb.querySelectorAll(':scope > span').forEach(s => s.onclick = () => { const i = +s.dataset.i; if (i === BGI && bOpen) bOpen = false; else { if (i !== BGI) bch = null; BGI = i; bOpen = true; } drawBm(); });
-    if (bch === null) bch = all.length ? Math.floor(all[0].i / KCH) : 0;
     S('kbmchap').hidden = !bOpen;
     const FCLIP = FCLIPS[GRS[BGI].g] || '', bc = S('kbmchap'), fci = BKL().findIndex(K => K.k === FCLIP);  /* 이 급수의 플래쉬 카드 클립 */
     bc.innerHTML = Array.from({length: Math.ceil(BKN() / KCH)}, (_, j) => `<span class="${j === bch ? 'on' : ''}${cnt(j) ? '' : ' zero'}${fci >= 0 && Math.floor(fci / KCH) === j && KBM.has(FCLIP) ? ' clip' : ''}" data-j="${j}">${j * KCH + 1}~${Math.min((j + 1) * KCH, BKN())}<small>${cnt(j)}자</small></span>`).join('');
-    bc.querySelectorAll('span').forEach(s => s.onclick = () => { bch = +s.dataset.j; drawBm(); });
+    bc.querySelectorAll('span').forEach(s => s.onclick = () => { const j = +s.dataset.j; bch = bch === j ? null : j; drawBm(); });
     const L = all.filter(x => Math.floor(x.i / KCH) === bch).map(x => x.K);
     dict.querySelector('.kbm-go .n').textContent = gOpen ? gn(GRS[GI]) : KBM.size; kbm.querySelector('.appbar .muted').textContent = bOpen ? `${GRS[BGI].ko} ${all.length}자` : `${KBM.size}자`; updCst();
-    kbmList.innerHTML = !bOpen ? '<div class="kbm-empty"><span class="bl">・급수를 선택하면 해당 급수에서 북마크 한 한자가 표시됩니다.</span><span class="bl">・탭 아래의 숫자는 해당 급수의 북마크 수 입니다.</span></div>' : !all.length ? '<div class="kbm-empty">' + GRS[BGI].ko + '에 북마크한 한자가 없습니다.<br>사전 목록에서 한자 오른쪽 위 ☆을 누르면 여기에 모입니다.</div>' : L.length ? L.map(K => `<div class="bmk${K.k === FCLIP ? ' clip' : ''}" data-k="${K.k}" title="${esc(K.ko)}"><span class="kst" title="북마크 해제"></span>${K.k}</div>`).join('') : '<div class="kbm-empty">이 챕터에는 북마크한 한자가 없습니다.</div>';
+    kbmList.innerHTML = !bOpen ? '<div class="kbm-empty"><span class="bl">・급수를 선택하면 해당 급수에서 북마크 한 한자가 표시됨</span><span class="bl">・탭 아래의 숫자는 해당 급수의 북마크 수를 의미함</span></div>' : !all.length ? '<div class="kbm-empty">' + GRS[BGI].ko + '에 북마크한 한자가 없습니다.<br>사전 목록에서 한자 오른쪽 위 ☆을 누르면 여기에 모입니다.</div>' : bch === null ? '<div class="kbm-empty">챕터를 선택하면 그 챕터에서 북마크 한 한자가 표시됩니다.</div>' : L.length ? L.map(K => `<div class="bmk${K.k === FCLIP ? ' clip' : ''}" data-k="${K.k}" title="${esc(K.ko)}"><span class="kst" title="북마크 해제"></span>${K.k}</div>`).join('') : '<div class="kbm-empty">이 챕터에는 북마크한 한자가 없습니다.</div>';
     placeBub(gb, bc0);
     kbmList.querySelectorAll('div[data-k]').forEach(c => { c.onclick = () => { S('flash').classList.remove('flip'); card(c.dataset.k); go('scr-srs'); };  /* 북마크 한자 → ㊳ 복습 카드 */
       c.querySelector('.kst').onclick = ev => { ev.stopPropagation(); KBM.delete(c.dataset.k); klist.querySelector(`[data-k="${c.dataset.k}"]`)?.classList.remove('bmk'); drawBm(); toast(kbm, `${c.dataset.k} 북마크 해제`); }; }); };
@@ -2208,7 +2211,7 @@ if (D.full) {
         <div class="qcard"${isIn ? '' : ' style="min-height:110px"'}>${prompt(j, it.it)}</div>
         ${isIn ? (s[5] === 'in2' ? '<div class="ans-in"><input placeholder="① 熟語の読み" lang="ja"></div><div class="ans-in"><input placeholder="② 一字訓の読み" lang="ja"></div>' : '<div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"></div>')
           : '<div class="canvas"><canvas></canvas><span class="clr">지우기</span></div>'}
-        <div class="muted exq-note">${isIn ? '답은 저장만 되고, 정답·오답은 제출한 뒤 결과 화면에서 공개' : '손글씨 문제는 제출 후 정답을 보며 직접 ○/× 채점'}</div>`;
+        <div class="muted exq-note">${isIn ? '정답·오답은 제출한 후 결과 화면에서 공개' : '書取り문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/X 채점'}</div>`;
       const pl = !prevIt ? '이전' : prevIt.j !== j ? `‹ 이전 ${secLabel(prevIt.j)}` : '‹ 이전';
       const nl = !nextIt ? '제출하고 채점' : nextIt.j !== j ? `다음 ${secLabel(nextIt.j)} ›` : '다음 ›';
       foot.innerHTML = `<div class="btn-row"><button class="btn ghost" data-xp${prevIt ? '' : ' disabled style="opacity:.4"'}>${pl}</button><button class="btn${nextIt ? '' : ' shu'}" data-xn>${nl}</button></div>`;
@@ -2310,18 +2313,18 @@ if (D.full) {
       xb.querySelectorAll('.exbm-tab span').forEach(s => s.classList.toggle('on', +s.dataset.t === tab));
       const ch = S('exbmchap'), sum = S('exbmsum'), list = S('exbmlist');
       if (!R.length) { ch.innerHTML = ''; sum.innerHTML = ''; list.innerHTML = '<div class="kbm-empty">아직 응시한 모의시험이 없습니다.<br>모의시험 결과에서 오답 ☆을 누르면 회차별로 여기에 모입니다.</div>'; updGo(); return; }
-      if (!sel) sel = new Set([R.length - 1]); [...sel].forEach(n => { if (n >= R.length) sel.delete(n); });
+      if (!sel) sel = new Set(); [...sel].forEach(n => { if (n >= R.length) sel.delete(n); });
       ch.hidden = tab === 1;
       ch.innerHTML = R.map((r, n) => `<span class="${sel.has(n) ? 'on' : ''}${r.rows.length ? '' : ' zero'}" data-n="${n}">${r.no}회${r.half ? '<small class="kan" style="display:inline">(간)</small>' : ''}<small>${md(r.date)} · ★${r.rows.length}</small></span>`).join('');
       ch.querySelectorAll('span[data-n]').forEach(s => s.onclick = () => { const n = +s.dataset.n; sel.has(n) ? sel.delete(n) : sel.add(n); draw(); });
       const picked = tab ? R.map((_, n) => n) : [...sel].sort((p, q) => p - q), multi = picked.length > 1;
       const rows = picked.flatMap(n => R[n].rows.map(x => ({...x, ri: n})));
       if (tab) sum.innerHTML = `<span><b>전체</b> · ${R[0].no}회 ~ ${R[R.length - 1].no}회</span><span>북마크 ${rows.length}</span>`;
-      else if (!picked.length) sum.innerHTML = '<span>위 회차 칸을 눌러 고르세요 (여러 개 선택 가능)</span>';
+      else if (!picked.length) sum.innerHTML = '';
       else if (!multi) { const r = R[picked[0]]; sum.innerHTML = `<span><b>${r.no}회</b> · ${r.date.getFullYear()}.${md(r.date).replace('/', '.')} · ${r.half ? '간단모드' : '실전모드'}</span><span><b>${r.total}</b>/${r.max}점 · 북마크 ${r.rows.length}</span>`; }
       else sum.innerHTML = `<span><b>${picked.length}개 회차</b> 선택 (${picked.map(n => R[n].no + '회').join('·')})</span><span>북마크 ${rows.length}</span>`;
       list.innerHTML = rows.length ? rows.map((x, j) => `<div class="wr bmk" data-j="${j}" data-u="${esc(ukey(x))}"><span class="star" title="북마크"></span>${multi ? `<span class="rn">${R[x.ri].no}회</span>` : ''}<span class="sec">(${EX[x.sub][0]})</span><span class="k">${esc(x.r[0])}</span><span>${esc(x.r[1])}</span></div>`).join('')
-        : `<div class="kbm-empty">${!picked.length ? '회차를 고르면 그 회차에서 북마크한 문제가 여기에 나옵니다.' : multi || tab ? '고른 회차에 북마크한 문제가 없습니다.' : '이 회차에는 북마크한 문제가 없습니다.'}</div>`;
+        : `<div class="kbm-empty">${!picked.length ? '<span class="bl">・회차를 선택하면 해당 회차에서 북마크 한 문제가 표시됨</span><span class="bl">・여러 회차 동시 선택 가능</span>' : multi || tab ? '고른 회차에 북마크한 문제가 없습니다.' : '이 회차에는 북마크한 문제가 없습니다.'}</div>`;
       list.querySelectorAll('.wr').forEach(w => { const x = rows[+w.dataset.j], r = R[x.ri];
         w.onclick = () => { const had = w.nextElementSibling?.classList.contains('wr-x'); list.querySelectorAll('.wr-x').forEach(y => y.remove());
           if (!had) w.insertAdjacentHTML('afterend', `<div class="wr-x">${esc([x.r[2], x.r[3]].filter(Boolean).join('\n'))}</div>`); };
