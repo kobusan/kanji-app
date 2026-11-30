@@ -186,6 +186,8 @@ body.dev-cover .tile.wide b{font-size:14px}
   .appbar{flex:none;display:flex;align-items:center;gap:10px;padding:6px 16px 10px}
   .appbar .back{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:15px;cursor:pointer}
   .appbar .back{width:36px;height:36px;font-size:18px}  /* 뒤로 버튼 20% 크게 */
+  .appbar .back{padding-bottom:.413em}  /* 「‹」 글리프가 줄 가운데보다 3.7px 아래에 그려져서 그만큼 위로 → 원 정중앙 */
+  #scr-exam .exm-foot .btn{font-size:16.5px}  /* 「시험 시작」 글씨 = 모의시험 문제 화면 버튼(110% 확대)과 같은 크기 */
   /* 모든 문제 화면(과목별·준1급 한자·모의시험 문제): 내용과 아래 버튼 10% 크게 */
   .scr[id^="q-"] > .body, .scr[id^="q-"] > .qfoot, .scr[id^="scr-exq"] > .body, .scr[id^="scr-exq"] > .qfoot{zoom:1.1}
   /* 모든 아래 버튼 높이 통일: ㉝ 「정답 확인」 버튼 높이 기준 (커버 45.4px · 그 외 49.8px, 확대 배율을 나눠서 보이는 높이를 같게) */
@@ -402,6 +404,17 @@ body.dev-cover .tile.wide b{font-size:14px}
   .qf-row{display:flex;gap:8px;align-items:stretch}
   .qf-row .qback{flex:none;width:auto;padding-left:14px;padding-right:14px}
   .su-row > [data-go]{flex:1 1 auto;width:auto;min-width:0}
+  .ar{display:inline-block;font-style:normal;font-size:1em;line-height:inherit;transform:translateY(-.223em) scale(1.35);margin:0 .31em 0 .093em}  /* 이전·다음 버튼의 ‹ ›: 글자와 같은 줄 상자(버튼이 flex여도 같이 가운데)에서 1.35배로 키우고 글자 가운데 높이로 올림(글꼴 치수로 계산) */
+  .ar.r{margin:0 .093em 0 .31em}  /* 앞뒤 띄움은 여백으로(flex 버튼은 빈칸이 사라짐), .093em = 1.35배로 커진 만큼 */
+  .kd-foot .ar, .kd-foot .ar.r{margin:0 .093em}  /* 한자 정보·플래쉬 카드 버튼은 gap 6px로 띄움 */
+  .btn:has(> .ar){position:relative}
+  .btn:has(> .ar:not(.r)){padding-left:2.1em !important}  .btn:has(> .ar.r){padding-right:2.1em !important}  /* 화살표 자리만큼 글자를 비켜 둠 */
+  .btn:has(> .ar.c){padding-left:2.1em !important;padding-right:2.1em !important}  /* 글자가 「이전」「다음」뿐이면 양쪽 같은 여백 → 버튼 정중앙 */
+  .btn .xl{font-size:.78em;font-weight:500;opacity:.85;margin-left:.4em}  /* 이전·다음 뒤에 붙는 과목 이름은 작게 → 「이전」「다음」 위주로 균형 */
+  .kd-foot .btn:has(> .ar:not(.r)){padding-left:18px !important}  .kd-foot .btn:has(> .ar.r){padding-right:18px !important}
+  .btn > .ar{position:absolute;left:.75em;margin:0}  /* 이전 ‹ 는 버튼 왼쪽 끝, 다음 › 는 오른쪽 끝에 붙이고 글자는 가운데 그대로 */
+  .btn > .ar.r{left:auto;right:.75em}
+  .kd-foot .btn > .ar{position:static;margin:0 .093em}  /* 한자 정보·플래쉬 카드 버튼은 폭이 글자에 맞춰져 있어 원래대로 */
   .su-row .su-prev[hidden]{display:none !important}  /* 학습 설정 「‹ 이전」: ★ 북마크 탭에서만 */
   .qf-row .ctl{flex:1;min-width:0}
   .canvas .cv-tools{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:2}
@@ -975,7 +988,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
         <div class="appbar"><div class="back">‹</div><h3>한자 정보</h3></div>
         <div class="body kdet" id="kdet"></div>
-        <div class="kd-foot"><button class="btn ghost kd-prev" id="kdPrev">‹ 이전</button><button class="btn kd-next" id="kdNext">다음 ›</button></div>
+        <div class="kd-foot"><button class="btn ghost kd-prev" id="kdPrev"><i class="ar c">‹</i>이전</button><button class="btn kd-next" id="kdNext">다음<i class="ar r c">›</i></button></div>
       </div></div>
       <figcaption><b>㊲ 한자 정보</b>한자 줄 맨 오른쪽 ☆ = 북마크(★, 사전 목록의 별·㊱ 북마크 한자와 같이 바뀜), 그 왼쪽 클립 = 「여기까지 학습」 표시 — 한 자에만 걸 수 있고(다른 한자에 걸면 옮겨감), 사전 목록의 그 한자와 그 챕터에 빨간 점. 한국어 훈음, 음독·훈독, 이체자, 예시 단어(읽기+뜻). 아래 왼쪽 「‹ 이전」·오른쪽 「다음 ›」으로 앞뒤 번호 한자로 이동(버튼에 그 한자와 번호 표시, 첫/마지막 한자에서는 흐리게).</figcaption>
     </figure>
@@ -990,7 +1003,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
             <div class="b" id="fb"></div>
           </div></div>
         </div>
-        <div class="kd-foot"><button class="btn ghost" id="fcPrev">‹ 이전</button><button class="btn" id="fcNext">다음 ›</button></div>
+        <div class="kd-foot"><button class="btn ghost" id="fcPrev"><i class="ar c">‹</i>이전</button><button class="btn" id="fcNext">다음<i class="ar r c">›</i></button></div>
       </div></div>
       <figcaption><b>㊳ 플래쉬 카드</b>카드 오른쪽 위 클립 = 플래쉬 카드 안에서만 쓰는 「여기까지 학습」 표시(한 장만, 사전 클립과 별개), 그 오른쪽 ☆ = 북마크(사전·한자 정보·북마크 한자와 같은 북마크). 오답과 준1급 한자를 같은 큐에서 복습. 카드를 누르면 뒤집혀 음·훈과 뜻을 확인. 아래 「‹ 이전」「다음 ›」으로 카드 이동(북마크 한자에서 열면 북마크한 한자끼리, 위 숫자는 몇 번째 카드인지).</figcaption>
     </figure>
@@ -1026,7 +1039,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
           <div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"></div>
           <div class="muted exq-note">정답·오답은 제출한 후 결과 화면에서 공개</div>
         </div>
-        <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprev1>이전</button><button class="btn" data-exnext>다음 (二) 表外の読み ›</button></div></div>
+        <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprev1><i class="ar c">‹</i>이전</button><button class="btn" data-exnext>다음<small class="xl">(二) 表外の読み</small><i class="ar r c">›</i></button></div></div>
       </div></div>
       <figcaption><b>㊵ 모의시험 문제 ① — 입력형 · 과목 마지막 문제</b>왼쪽 위 집 = 홈, 오른쪽 위 흰 「시험 중지」 = 시험을 그만두고 ㊴ 모의시험으로(둘 다 시험 중이면 확인 창 — 푼 답·채점은 저장 안 함, 응시 이력에도 안 남음). (一) 読み의 마지막 문제(30/130 · 과목 안 30/30). 과목 이름 옆에 「과목 마지막 문제」 표시, 「다음」 버튼은 「다음 (二) 表外の読み ›」로 바뀜. 위쪽에 남은 시간과 「제출」, 진행 막대와 전체 문제 번호, 그 아래 지금 과목과 배점·과목 안 번호. 입력형은 확인 버튼 없이 입력한 답이 바로 저장되고 채점 결과는 끝난 뒤에 공개. 「이전/다음」으로 이동, 언제든 「제출」로 끝낼 수 있음.</figcaption>
     </figure>
@@ -1041,7 +1054,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
           <div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"></div>
           <div class="muted exq-note">정답·오답은 제출한 후 결과 화면에서 공개</div>
         </div>
-        <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprevb>‹ 이전 (一) 読み</button><button class="btn" data-exnextb>다음</button></div></div>
+        <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprevb><i class="ar c">‹</i>이전<small class="xl">(一) 読み</small></button><button class="btn" data-exnextb>다음<i class="ar r c">›</i></button></div></div>
       </div></div>
       <figcaption><b>㊶ 모의시험 문제 ② — 입력형 · 새 과목 첫 문제</b>㊵에서 「다음 (二) 表外の読み ›」을 누르면 나오는 (二) 表外の読み의 첫 문제(31/130 · 과목 안 1/10). 과목 이름 옆에 「새 과목」 표시, 지시문도 과목에 맞게 바뀜. 「이전」은 「‹ 이전 (一) 読み」로 바뀌어 앞 과목 마지막 문제로 돌아감.</figcaption>
     </figure>
@@ -1056,7 +1069,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
           <div class="canvas"><canvas></canvas><span class="clr">지우기</span></div>
           <div class="muted exq-note">書取り 문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/X 채점</div>
         </div>
-        <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprev>이전</button><button class="btn shu" data-exnext2>제출하고 채점</button></div></div>
+        <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprev><i class="ar c">‹</i>이전</button><button class="btn shu" data-exnext2>제출하고 채점</button></div></div>
       </div></div>
       <figcaption><b>㊷ 모의시험 문제 ③ — (十) 文章題 · 시험 마지막 문제</b>시험의 마지막 문제(130/130, (十) 文章題 書き取り 2점 · 과목 안 15/15). 「마지막 문제」 표시가 붙고, 「다음」 자리에 빨간 「제출하고 채점」 버튼이 나와 누르면 ㊸ 결과로. 손글씨 칸에 써 두며, 이 문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/×로 채점. 「1획만 삭제」「지우기」 사용 가능.</figcaption>
     </figure>
@@ -1239,7 +1252,7 @@ function quiz(el, title, items, render, opts = {}) {
     el.innerHTML = frame(title, `${i + 1} / ${items.length}`, `
       ${opts.head || ''}<div class="qhead"><div class="bar"><i style="width:${(i + 1) / items.length * 100}%"></i></div><span class="cnt">${i + 1}/${items.length}</span></div><div class="qtimes">${qTimes(el, i)}회 학습</div>
       ${render(it)}
-      <div class="reveal">${opts.panelHtml ? opts.panelHtml(it) : panel(opts.panel ? opts.panel(it) : it)}</div>`, qChip(el)) + `<div class="qfoot"><div class="qf-row"><button class="btn ghost qback" data-qback>‹ 이전</button><div class="ctl"></div></div></div>`;
+      <div class="reveal">${opts.panelHtml ? opts.panelHtml(it) : panel(opts.panel ? opts.panel(it) : it)}</div>`, qChip(el)) + `<div class="qfoot"><div class="qf-row"><button class="btn ghost qback" data-qback><i class="ar c">‹</i>이전</button><div class="ctl"></div></div></div>`;
     const rev = el.querySelector('.reveal'), ctl = el.querySelector('.ctl'), res = el.querySelector('.res');
     /* 세트의 마지막 문제 다음 = 그 과목의 결과 화면 */
     const last = i === items.length - 1;
@@ -1254,7 +1267,7 @@ function quiz(el, title, items, render, opts = {}) {
       else res.textContent = '';  /* 자가 채점형: 줄은 비워 두고 별은 정답 단어 줄 오른쪽 */
       ctl.innerHTML = ok === null
         ? `<div class="btn-row"><button class="btn shu" data-n>× 틀림</button><button class="btn ok" data-n>○ 맞음</button></div>`
-        : `<button class="btn" data-n>${last ? '결과 보기' : '다음 문제'}</button>`;
+        : `<button class="btn" data-n>${last ? '결과 보기' : '다음 문제<i class="ar r">›</i>'}</button>`;
       ctl.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { if (b.classList.contains('ok') || b.classList.contains('shu')) sv.g = b.classList.contains('ok') ? 'ok' : 'ng'; if (b.classList.contains('ok')) { playSnd(true); window.qMark?.(el, true); qStudied(el); } else if (b.classList.contains('shu')) { playSnd(false); window.qMark?.(el, false); qStudied(el); } next(); });
       el.querySelector('.body').scrollTop = 0;
     };
@@ -1280,7 +1293,7 @@ function quiz(el, title, items, render, opts = {}) {
     /* 돌아온 문제: 입력값·손글씨·정답 공개 상태 복원 (기록·소리는 다시 내지 않음) */
     const sv = saved[i]; if (sv) { (sv.ins || []).forEach((v, n) => { const ip = el.querySelectorAll('.body input')[n]; if (ip) ip.value = v; });
       const cv = el.querySelector('.body canvas'); if (cv && sv.img) { const im = new Image(); im.onload = () => { cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); cv.dataset.drawn = '1'; }; im.src = sv.img; }
-      if (sv.rev) { show(sv.ok, true); if (sv.g) { ctl.innerHTML = `<button class="btn" data-n>${last ? '결과 보기' : '다음 문제'}</button>`; ctl.querySelector('[data-n]').onclick = next; } } }
+      if (sv.rev) { show(sv.ok, true); if (sv.g) { ctl.innerHTML = `<button class="btn" data-n>${last ? '결과 보기' : '다음 문제<i class="ar r">›</i>'}</button>`; ctl.querySelector('[data-n]').onclick = next; } } }
   };
   /* 위쪽 ‹ : 두 번째 문제부터는 이전 문제로 (첫 문제에서는 학습 설정으로) */
   el._prev = () => { if (i > 0) { keep(); i--; draw(); return true; } return false; };
@@ -1508,7 +1521,7 @@ Object.entries(SETS).forEach(([id, c]) => {
     <div class="su-sum"><div><b class="pick"></b><div class="muted range"></div></div>
       <div class="seg ord"><span class="on">랜덤</span><span>번호순</span></div></div>
     <div class="muted ordh">선택된 챕터 내 10문제 안에서만 랜덤 출제</div>
-    <div class="qf-row su-row"><button class="btn ghost qback su-prev" hidden>‹ 이전</button><button class="btn" data-go="${id}">시작하기</button></div>
+    <div class="qf-row su-row"><button class="btn ghost qback su-prev" hidden><i class="ar c">‹</i>이전</button><button class="btn" data-go="${id}">시작하기</button></div>
   </div>`;
   document.getElementById('cap-set-' + id).innerHTML = `<b>${c.no} ${c.t} 학습 설정</b>${c.single ? '「문제 종류」(이 대문은 한 종류) → ' : '「문제 종류」(문제 화면 위쪽 탭과 같은 구분) → '}「챕터」(100문제씩)는 켜고 끄는 버튼 — 켜면 그 챕터 바로 아래에 「세트」(10문제씩)가 펼쳐지고, 다시 누르면 닫힘(닫힌 상태에선 시작 불가). 세트를 고르고, 아래에서 순서(랜덤 = 세트 안에서만 섞음 / 번호순 = 엑셀 No. 순서)를 정한 뒤 「시작하기」. 챕터 버튼의 막대와 세트의 ✓는 진도(예시 값).`;
 
@@ -1720,8 +1733,8 @@ drawExam(false);
     window.kdStarSync?.(k);
     /* 다음 번호 한자: 버튼에 미리 표시 */
     const LL = kl(k), i = LL.findIndex(x => x.k === k), nx = LL[i + 1], b = S('kdNext'); S('kdet').dataset.k = k;
-    b.disabled = !nx; b.innerHTML = nx ? `다음 <b>${nx.k}</b> <span>No.${i + 2}</span> ›` : '마지막 한자';
-    const pv = LL[i - 1], pb = S('kdPrev'); pb.disabled = !pv; pb.innerHTML = pv ? `‹ 이전 <b>${pv.k}</b> <span>No.${i}</span>` : '첫 한자'; };
+    b.disabled = !nx; b.innerHTML = nx ? `다음 <b>${nx.k}</b> <span>No.${i + 2}</span><i class="ar r">›</i>` : '마지막 한자';
+    const pv = LL[i - 1], pb = S('kdPrev'); pb.disabled = !pv; pb.innerHTML = pv ? `<i class="ar">‹</i>이전 <b>${pv.k}</b> <span>No.${i}</span>` : '첫 한자'; };
   S('kdPrev').onclick = () => { const k = S('kdet').dataset.k, LL = kl(k), i = LL.findIndex(x => x.k === k); if (LL[i - 1]) renderKdet(LL[i - 1].k); };
   S('kdNext').onclick = () => { const k = S('kdet').dataset.k, LL = kl(k), i = LL.findIndex(x => x.k === k); if (LL[i + 1]) renderKdet(LL[i + 1].k); };
   /* 문제 화면 「관련 한자 보기」: 페이지 이동 없이 플로팅 창으로 한자 정보 */
@@ -1911,7 +1924,7 @@ window.qDraw = el => { const st = QST[qid(el)], chip = [...el.querySelectorAll('
       <div class="card" style="padding:2px 14px;margin-top:12px">${rows10.map(([l, r], i) => { const bad = !D.full && WRONG_AT.includes(i);
         return `<div class="wr${bad ? ' bad' : ''}"><span class="ck" title="선택"></span><span class="star" title="북마크"></span><span class="k">${esc(l)}</span><span><span style="color:${bad ? 'var(--shu)' : '#4f7a3a'}">${esc(r)}</span></span><span class="mark" style="color:${bad ? 'var(--shu)' : '#4f7a3a'}">${bad ? '×' : '○'}</span></div>`; }).join('')}</div>
     </div>
-    <div style="padding:12px 16px 18px;flex:none" class="btn-row res-foot"><button class="btn ghost" data-t="bm"><i class="ckm" aria-label="체크"></i>재도전</button><button class="btn ghost" data-go-set>이 챕터 재도전</button><button class="btn" data-go-q>다음 챕터로</button></div>`;
+    <div style="padding:12px 16px 18px;flex:none" class="btn-row res-foot"><button class="btn ghost" data-t="bm"><i class="ckm" aria-label="체크"></i>재도전</button><button class="btn ghost" data-go-set>이 챕터 재도전</button><button class="btn" data-go-q>다음 챕터로<i class="ar r">›</i></button></div>`;
     updScore(scr);  /* 점수·「N문제 중 M개 정답」은 줄 수로 계산 */
     const capRes = id === 'kanji'
       ? `<b>${rc.no} ${c.t} 결과</b>왼쪽 문제 화면에서 한 세트를 끝내면 나오는 화면. 세트는 엑셀 B열 한자 번호 기준 — 한자 10자에 딸린 예시 문제 전부(예: 챕터1-1 = 한자 1~10번의 예시 38문제)라서 줄 수는 세트마다 다름. 점수는 맞힌 비율을 100점 만점으로 환산. 해설(한국어 뜻·음독)은 기본으로 닫혀 있고, 줄을 누르면 그 줄 해설만 열림. 줄마다 왼쪽 체크박스로 고를 수 있고, ☆을 누르면 그 문제만 북마크 켜기/끄기(★). 점수 아래 왼쪽 체크박스 = 전체 선택/해제, 그 옆 ☆ = 켜면 이 페이지의 ☆ 모두 켜기, 끄면 모두 해제, 오른쪽 끝 「설명 보기」 = 해설 전체 열기/닫기. 하단 「☑ 재도전」은 체크한 문제만, 「재도전」은 이 세트 전부를 다시 풂, 「재도전」은 이 세트 문제 전부를 처음부터 다시 풂, 「다음 챕터로」는 다음 세트(한자 1~10번 → 11~20번 = 챕터1-2)로, 챕터의 마지막 세트면 다음 챕터의 첫 세트(한자 91~100번 → 101~110번 = 챕터2-1)로. 왼쪽 위 집 아이콘 → 홈, 오른쪽 위 리스트 아이콘 → 준1급 한자 학습 설정.`
@@ -1982,7 +1995,7 @@ if (D.full) {
   const fcNav = k => { const L = fcList(k), i = L.indexOf(k), srs = S('scr-srs'), pv = L[i - 1], nx = L[i + 1];
     srs.querySelector('.appbar .sub').textContent = `${i + 1} / ${L.length}`; srs.querySelector('.qhead .bar i').style.width = `${(i + 1) / L.length * 100}%`;
     const pb = S('fcPrev'), nb = S('fcNext'); pb.disabled = !pv; nb.disabled = !nx;
-    pb.innerHTML = pv ? `‹ 이전 <b>${pv}</b>` : '처음 카드'; nb.innerHTML = nx ? `다음 <b>${nx}</b> ›` : '마지막 카드';
+    pb.innerHTML = pv ? `<i class="ar">‹</i>이전 <b>${pv}</b>` : '처음 카드'; nb.innerHTML = nx ? `다음 <b>${nx}</b><i class="ar r">›</i>` : '마지막 카드';
     pb.onclick = () => { if (pv) { S('flash').classList.remove('flip'); card(pv); } }; nb.onclick = () => { if (nx) { S('flash').classList.remove('flip'); card(nx); } }; };
   /* 플래쉬 카드 클립: 카드 오른쪽 위, 플래쉬 카드 안에서만 쓰는 「여기까지 학습」 (사전 클립과 별개, 한 장만) */
   /* 플래쉬 카드 클립도 급수마다 하나 — {급수: 한자} (예전 한 자짜리 저장값은 그 한자의 급수로 옮김) */
@@ -2216,8 +2229,8 @@ if (D.full) {
         ${isIn ? (s[5] === 'in2' ? '<div class="ans-in"><input placeholder="① 熟語の読み" lang="ja"></div><div class="ans-in"><input placeholder="② 一字訓の読み" lang="ja"></div>' : '<div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"></div>')
           : '<div class="canvas"><canvas></canvas><span class="clr">지우기</span></div>'}
         <div class="muted exq-note">${isIn ? '정답·오답은 제출한 후 결과 화면에서 공개' : '書取り 문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/X 채점'}</div>`;
-      const pl = !prevIt ? '이전' : prevIt.j !== j ? `‹ 이전 ${secLabel(prevIt.j)}` : '‹ 이전';
-      const nl = !nextIt ? '제출하고 채점' : nextIt.j !== j ? `다음 ${secLabel(nextIt.j)} ›` : '다음 ›';
+      const pl = !prevIt ? '<i class="ar c">‹</i>이전' : prevIt.j !== j ? `<i class="ar c">‹</i>이전<small class="xl">${secLabel(prevIt.j)}</small>` : '<i class="ar c">‹</i>이전';
+      const nl = !nextIt ? '제출하고 채점' : nextIt.j !== j ? `다음<small class="xl">${secLabel(nextIt.j)}</small><i class="ar r c">›</i>` : '다음<i class="ar r c">›</i>';
       foot.innerHTML = `<div class="btn-row"><button class="btn ghost" data-xp${prevIt ? '' : ' disabled style="opacity:.4"'}>${pl}</button><button class="btn${nextIt ? '' : ' shu'}" data-xn>${nl}</button></div>`;
       (X.ans[X.i] || []).forEach((v, n) => { const ip = body.querySelectorAll('input')[n]; if (ip) ip.value = v; });
       const cv = body.querySelector('canvas');
