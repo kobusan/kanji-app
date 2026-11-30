@@ -215,7 +215,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   body.dev-cover .scr[id^="set-"] .sets{gap:4px}
   body.dev-cover .scr[id^="set-"] .chap{gap:4px}
   #q-taigi .pair{zoom:1.2}  /* (八) 읽기 칸 영역 20% 크게 */
-  .appbar h3{margin:0;font-size:17.6px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}  /* 모든 화면 제목 10% 크게 (16 → 17.6px) */
+  .appbar h3{margin:0;font-size:20.9px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}  /* 모든 화면 제목 = 홈 제목 크기 (16 → 17.6 → 20.9px) */
   .appbar .sub{font-size:12px;color:var(--ink3)}
   .appbar .sndbtn{margin-left:auto;color:var(--ink2);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;cursor:pointer}
   .appbar .sndbtn.off{color:var(--ink3)}
@@ -648,9 +648,9 @@ body.dev-cover .tile.wide b{font-size:14px}
   .exq-r{margin-left:auto;display:flex;align-items:center;gap:10px}
   .exq-sub{border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;cursor:pointer;white-space:nowrap}
   .exq-stop{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}  /* 시험중지: 흰 버튼 */
-  .exq-r .exq-stop{margin-right:-4px}
-  body.dev-cover .exq-r{gap:6px}
-  body.dev-cover .exq-sub{padding:6px 9px}
+  .exq-r .exq-stop{margin-right:-1px}  /* 오른쪽 마진 +3px (-4 → -1) */
+  body.dev-cover .exq-r{gap:4px}
+  body.dev-cover .exq-sub{padding:6px 7px}
   [id^=scr-exq] .appbar h3{white-space:nowrap;min-width:0}
   .exq-sec{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin:0 2px 8px}
   .exq-sec span{font-size:12px;color:var(--ink3)}
