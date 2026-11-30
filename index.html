@@ -364,6 +364,10 @@ body.dev-cover .tile.wide b{font-size:14px}
   .ans-in{margin-top:14px;display:flex;gap:8px}
   .ans-in input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:17px;font-family:var(--mincho);background:var(--card);outline:none}
   .ans-in input:focus{border-color:var(--ink)}
+  /* 버튼 글자는 절대 줄바꿈 안 함(폰에서 「확/인」처럼 세로로 쪼개지던 문제): 입력칸이 줄어들고 버튼은 글자 폭을 유지 */
+  button, .btn, .exq-sub, .chip{white-space:nowrap}
+  .ans-in input{min-width:0}
+  .ans-in button{flex:none}
   .ans-in button{border:0;border-radius:12px;background:var(--ink);color:#fff;padding:0 23.5px;font-weight:700;font-family:inherit;cursor:pointer}  /* 확인 버튼: 가로 5px + 10px 넓게 */
   .reveal{margin-top:12px;border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--line);display:none}
   .reveal.show{display:block}
