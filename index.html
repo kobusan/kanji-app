@@ -1738,7 +1738,7 @@ drawExam(false);
   S('kdPrev').onclick = () => { const k = S('kdet').dataset.k, LL = kl(k), i = LL.findIndex(x => x.k === k); if (LL[i - 1]) renderKdet(LL[i - 1].k); };
   S('kdNext').onclick = () => { const k = S('kdet').dataset.k, LL = kl(k), i = LL.findIndex(x => x.k === k); if (LL[i + 1]) renderKdet(LL[i + 1].k); };
   /* 문제 화면 「관련 한자 보기」: 페이지 이동 없이 플로팅 창으로 한자 정보 */
-  const kdetPop = (scr, k) => { if (!KDM[k]) { toast(scr, `${k} — 초안에는 앞 100자만 들어 있음 (앱에서는 한자 정보 표시)`); return; } scr.querySelector('.kpop-bg')?.remove(); const bg = document.createElement('div'); bg.className = 'kpop-bg';
+  const kdetPop = (scr, k) => { if (!KDM[k]) { toast(scr, `${k} \u00a0초안에는 앞 100자만 들어 있음 (앱에서는 한자 정보 표시)`); return; } scr.querySelector('.kpop-bg')?.remove(); const bg = document.createElement('div'); bg.className = 'kpop-bg';
     bg.innerHTML = `<div class="kpop"><div class="kpop-h"><b>한자 정보</b><span class="kpop-x">✕</span></div><div class="kpop-b kdet">${kdetHtml(k)}</div></div>`;
     bg.onclick = ev => { if (ev.target === bg || ev.target.closest('.kpop-x')) bg.remove(); }; scr.appendChild(bg); };
   renderKdet(D.kd[0].k);
@@ -1797,7 +1797,7 @@ drawExam(false);
       if (!confirm(`${(j.at || '').slice(0, 10)} 백업으로 복원하기.\n현재 이 기기의 학습 기록(북마크·푼 기록·설정)을 덮어씀`)) return;
       Object.keys(localStorage).filter(k => k.startsWith('kanken-') && !BK_SKIP.test(k)).forEach(k => localStorage.removeItem(k));
       Object.entries(j.data).forEach(([k, v]) => { if (k.startsWith('kanken-')) localStorage.setItem(k, v); });
-      toast(scr, `복원 완료 (${n}개 항목) — 다시 불러오기`); setTimeout(() => location.reload(), 900); };
+      toast(scr, `복원 완료 (${n}개 항목) \u00a0다시 불러오기`); setTimeout(() => location.reload(), 900); };
     fi.click(); };
   /* 학습 데이터 초기화: 과목별(푼 기록·북마크·세트 완료) 또는 전체. 설정(소리·시험일·BGM)은 남김 */
   const RST_OPTS = [...SECT.map((s, i) => [SEC[i], `(${s[0]}) ${s[1]}`]), ['kanji', '준1급 예시 문제'], ['exam', '모의시험 기록'], ['kbm', '한자 북마크·클립']];
@@ -1811,7 +1811,7 @@ drawExam(false);
     else { const R = store.get('rec', {}); delete R[what]; store.set('rec', R);
       const B = store.get('bmq', {}); delete B[what]; store.set('bmq', B);
       store.set('sets', store.get('sets', []).filter(k => !k.startsWith(what + '|'))); }
-    toast(scr, `${name} 삭제 — 다시 불러오기`); setTimeout(() => location.reload(), 800); };
+    toast(scr, `${name} 삭제 \u00a0다시 불러오기`); setTimeout(() => location.reload(), 800); };
   const openSettings = scr => {
     const bg = document.createElement('div'); bg.className = 'sheet-bg';
     const cur = home.dataset.exam || '2027-02-07';
@@ -1848,7 +1848,7 @@ bg.querySelector('.trk').onclick = ev => { ev.stopPropagation();
 bg.querySelectorAll('.row2.snd .toggle').forEach(tg => tg.onclick = ev => { ev.stopPropagation(); const k = tg.dataset.k;
   if (k !== 'mute' && SND.mute) return toast(scr, '먼저 「소리」를 켜기');
   SND[k] = !SND[k]; saveSnd(); bgmSync(); tg.classList.toggle('off', k === 'mute' ? SND.mute : !SND[k]); syncSnd(); if (k === 'mute') syncSndBtns();
-  toast(scr, {bgm: SND.bgm ? (BGM.name ? 'BGM 켜짐' : 'BGM 켜짐 · 아래에서 음악 파일 선택하기') : 'BGM 꺼짐', ok: SND.ok ? '정답 소리 켜짐' : '정답 소리 꺼짐', ng: SND.ng ? '오답 소리 켜짐' : '오답 소리 꺼짐', mute: SND.mute ? '모든 소리 꺼짐' : '소리 다시 켜짐'}[k]);
+  toast(scr, {bgm: SND.bgm ? (BGM.name ? 'BGM 켜짐' : 'BGM 켜짐 · 음악 파일 선택하기') : 'BGM 꺼짐', ok: SND.ok ? '정답 소리 켜짐' : '정답 소리 꺼짐', ng: SND.ng ? '오답 소리 켜짐' : '오답 소리 꺼짐', mute: SND.mute ? '모든 소리 꺼짐' : '소리 다시 켜짐'}[k]);
   if (k === 'ok' && SND.ok) playSnd(true); if (k === 'ng' && SND.ng) playSnd(false); });
 syncSnd();
     bg.querySelector('input').onchange = ev => { const v = ev.target.value; if (!v) return; setExam(v); try { localStorage.setItem('kanken-exam', v); } catch (e) {} toast(scr, '시험일 변경'); };
@@ -2070,12 +2070,12 @@ if (D.full) {
     kc.querySelectorAll('span').forEach(s => s.onclick = () => { kch = +s.dataset.j; drawList(); });
     /* 챕터 별: 이 챕터 한자를 모두 북마크 (이미 모두 북마크면 모두 해제) */
     kc.querySelectorAll('.cst').forEach(x => x.onclick = ev => { ev.stopPropagation(); const j = +x.parentNode.dataset.j, ks = kchK(j), lab = `${GRS[GI].ko} ${j * KCH + 1}~${Math.min((j + 1) * KCH, DKN())}`;
-      if (!ks.length) return toast(dict, `${lab} — 초안 데이터에는 100자까지만 들어 있음 (앱에서는 북마크됨)`);
+      if (!ks.length) return toast(dict, `${lab} \u00a0초안 데이터에는 100자까지만 들어 있음 (앱에서는 북마크됨)`);
       if (ks.every(K => KBM.has(K.k))) { if (!confirm(`${lab} 한자 ${ks.length}자의 북마크를 모두 해제하기`)) return; ks.forEach(K => KBM.delete(K.k)); drawList(); return toast(dict, `${lab} 북마크 모두 해제`); }
       const n = ks.filter(K => !KBM.has(K.k)).length; ks.forEach(K => KBM.add(K.k)); drawList(); toast(dict, `${lab} ${ks.length}자 모두 북마크 (새로 ${n}자)`); });
     let L = q ? GORD.filter(i => !GRS[i].x).flatMap(i => GRS[i].list).filter(K => [K.k, K.ko, kana(K.on || ''), K.kun, K.itai, kana(K.xon || ''), K.xkun].some(v => v && kana(v).includes(q))) : DKL.slice(kch * KCH, (kch + 1) * KCH);  /* 검색은 급수 상관없이 사전의 모든 한자에서 */
     if (!q && !gOpen) { klist.innerHTML = '<div class="none"><span class="bl">・급수를 선택하면 해당되는 한자가 표시됨</span><span class="bl">・검색 결과는 사전에 등록된 모든 한자 데이터 내에서 검색하여 표시됨</span></div>'; dict.querySelector('.appbar .muted').textContent = `${ALLN().toLocaleString()}자`; drawBm(); return; }
-    if (!q && !L.length) { klist.innerHTML = `<div class="none">${kch * KCH + 1}~${Math.min((kch + 1) * KCH, DKN())}번 한자 — 초안 데이터에는 100자까지만 들어 있음 (앱에서는 전부 표시)</div>`; return; }
+    if (!q && !L.length) { klist.innerHTML = `<div class="none">${kch * KCH + 1}~${Math.min((kch + 1) * KCH, DKN())}번 한자 \u00a0초안 데이터에는 100자까지만 들어 있음 (앱에서는 전부 표시)</div>`; return; }
 
     klist.innerHTML = L.length ? L.map(K => `<div class="${KBM.has(K.k) ? 'bmk' : ''}${CLIPS[grOf(K.k)] === K.k ? ' clip' : ''}" data-k="${K.k}" title="${esc(K.ko)}"><span class="kst" title="북마크"></span>${K.k}${q ? `<span class="kg">${K.gr?.ko || '준1급'}</span>` : ''}</div>`).join('') : '<div class="none">검색 결과 없음</div>';
     dict.querySelector('.appbar .muted') && (dict.querySelector('.appbar .muted').textContent = `${(q ? L.length : DKN()).toLocaleString()}자`);  /* 검색 전에는 858자 (초안 데이터는 100자뿐) */
@@ -2106,7 +2106,7 @@ if (D.full) {
   /* 클립 칸: 클립 한자 표시, 누르면 그 한자 정보 화면 */
   const clipGo = dict.querySelector('.clip-go'); clipGo.querySelector('.s').innerHTML = CLIP_SVG;
   function drawClipGo() { const CLIP = clipG(); clipGo.classList.toggle('on', !!CLIP); clipGo.querySelector('.n').textContent = CLIP || '—'; }
-  clipGo.onclick = () => { const CLIP = clipG(); if (!CLIP) return toast(dict, gOpen ? `${GRS[GI].ko}에 클립한 한자 없음 — 한자 정보에서 클립을 선택` : '급수를 먼저 선택하기'); renderKdet(CLIP); go('scr-kdet'); };
+  clipGo.onclick = () => { const CLIP = clipG(); if (!CLIP) return toast(dict, gOpen ? `${GRS[GI].ko}에 클립한 한자 없음 \u00a0한자 정보에서 클립을 선택` : '급수를 먼저 선택하기'); renderKdet(CLIP); go('scr-kdet'); };
   drawClipGo();
   /* ㊲ 한자 정보 오른쪽 위 ☆: 사전 목록·북마크 한자와 같은 북마크 */
   window.kdStarSync = k => { S('kdet').querySelector('.kd-star')?.classList.toggle('on', KBM.has(k)); S('kdet').querySelector('.kd-clip')?.classList.toggle('on', CLIPS[grOf(k)] === k); };
@@ -2114,7 +2114,7 @@ if (D.full) {
     if (e.target.closest('.kd-star')) { const on = !KBM.has(k); on ? KBM.add(k) : KBM.delete(k);
       window.kdStarSync(k); klist.querySelector(`[data-k="${k}"]`)?.classList.toggle('bmk', on); drawBm(); toast(S('scr-kdet'), on ? `${k} 북마크에 추가` : `${k} 북마크 해제`); }
     if (e.target.closest('.kd-clip')) { const g = grOf(k), prev = CLIPS[g] || ''; if (prev === k) delete CLIPS[g]; else CLIPS[g] = k; saveClips(); const CLIP = CLIPS[g] || '', gk = KDM[k]?.gr?.ko || '준1급';
-      window.kdStarSync(k); kch = null; drawList(); drawBm(); drawClipGo(); toast(S('scr-kdet'), CLIP ? (prev && prev !== k ? `${gk} 클립을 ${prev} → ${k}로 옮김 (여기까지 학습)` : `${gk} ${k}까지 학습 — 사전 목록에 빨간 점`) : `${gk} 클립 해제`); } });
+      window.kdStarSync(k); kch = null; drawList(); drawBm(); drawClipGo(); toast(S('scr-kdet'), CLIP ? (prev && prev !== k ? `${gk} 클립을 ${prev} → ${k}로 옮김 (여기까지 학습)` : `${gk} ${k}까지 학습 \u00a0사전 목록에 빨간 점`) : `${gk} 클립 해제`); } });
   window.kdStarSync(S('kdet').dataset.k);
   /* 플래쉬 카드 ☆: 사전·한자 정보·북마크 한자와 같은 북마크 */
   window.fcStarSync = () => S('flash').querySelectorAll('.fc-star').forEach(s => s.classList.toggle('on', KBM.has(S('fk').textContent)));
@@ -2286,7 +2286,7 @@ if (D.full) {
       else { left = full; setT(); iv = setInterval(() => { left = Math.max(0, left - 1); setT(); if (!left) submitEx(); }, 1000); }
       eb.textContent = '시험으로 돌아가기'; drawQ(); go('scr-exq1'); toast(xq, pr ? `북마크 연습 · ${X.items.length}문제 (시간 제한 없음)` : `시험 시작 · ${full / 60}분 · ${X.items.length}문제`); };
     /* ㊹에서 「문제 풀기」: [{sub, it}] → 과목 순서로 묶어 연습 시작 */
-    window.exPractice = list => { if (iv && X && X.phase === 'q') { toast(S('scr-exbm'), '모의시험 응시 중 — 먼저 제출하기'); return; }
+    window.exPractice = list => { if (iv && X && X.phase === 'q') { toast(S('scr-exbm'), '모의시험 응시 중 \u00a0먼저 제출하기'); return; }
       const g = {}; list.forEach(({sub, it}) => { const j = sub === 9 ? (it.t === '쓰' ? 10 : 9) : sub; (g[j] = g[j] || []).push(it); });
       const items = Object.keys(g).map(Number).sort((p, q) => p - q).flatMap(j => g[j].map((it, k, arr) => ({j, it, k, n: arr.length})));
       if (items.length) startX({items}, true); };
