@@ -1848,7 +1848,7 @@ bg.querySelector('.trk').onclick = ev => { ev.stopPropagation();
 bg.querySelectorAll('.row2.snd .toggle').forEach(tg => tg.onclick = ev => { ev.stopPropagation(); const k = tg.dataset.k;
   if (k !== 'mute' && SND.mute) return toast(scr, '먼저 「소리」를 켜기');
   SND[k] = !SND[k]; saveSnd(); bgmSync(); tg.classList.toggle('off', k === 'mute' ? SND.mute : !SND[k]); syncSnd(); if (k === 'mute') syncSndBtns();
-  toast(scr, {bgm: SND.bgm ? (BGM.name ? 'BGM 켜짐' : 'BGM 켜짐 · 음악 파일 선택하기') : 'BGM 꺼짐', ok: SND.ok ? '정답 소리 켜짐' : '정답 소리 꺼짐', ng: SND.ng ? '오답 소리 켜짐' : '오답 소리 꺼짐', mute: SND.mute ? '모든 소리 꺼짐' : '소리 다시 켜짐'}[k]);
+  toast(scr, {bgm: SND.bgm ? (BGM.name ? 'BGM 켜짐' : 'BGM 켜짐 · 음악 파일 선택') : 'BGM 꺼짐', ok: SND.ok ? '정답 소리 켜짐' : '정답 소리 꺼짐', ng: SND.ng ? '오답 소리 켜짐' : '오답 소리 꺼짐', mute: SND.mute ? '모든 소리 꺼짐' : '소리 다시 켜짐'}[k]);
   if (k === 'ok' && SND.ok) playSnd(true); if (k === 'ng' && SND.ng) playSnd(false); });
 syncSnd();
     bg.querySelector('input').onchange = ev => { const v = ev.target.value; if (!v) return; setExam(v); try { localStorage.setItem('kanken-exam', v); } catch (e) {} toast(scr, '시험일 변경'); };
