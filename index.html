@@ -131,8 +131,8 @@ body.dev-cover .su-foot{padding:8px 16px 12px}
   /* 문제 화면: 손글씨 칸이 남는 높이를 채우고, 화면이 작으면 줄어듦 (정답 보기 버튼은 하단 고정) */
   .scr > .body:has(> .qhead){display:flex;flex-direction:column}
   .scr > .body:has(> .qhead) > *{flex:none}
-  .scr > .body:has(> .qhead) > .canvas{flex:1 1 auto;height:auto !important;min-height:96px;max-height:380px}
-  .scr > .body:has(> .qhead) > .canvas{margin-bottom:calc(10px / 1.1)}  /* 모든 쓰기 영역 세로 10px 짧게 (문제 화면은 110% 확대라 나눠 줌) */
+  .scr > .body:has(> .qhead) > .canvas{flex:1 1 auto;height:auto !important;min-height:96px;max-height:calc(380px - 15px / 1.1)}
+  .scr > .body:has(> .qhead) > .canvas{margin-bottom:calc(25px / 1.1)}  /* 모든 쓰기 영역 세로 10px + 15px 짧게 (문제 화면은 110% 확대라 나눠 줌) */
   .scr > .body:has(> .qhead) > .reveal.show{flex:none}
 /* 폴드8 커버: 홈이 스크롤 없이 한 화면에 들어가도록 */
 body.dev-cover .hero{padding:11px 14px;border-radius:16px}
@@ -391,7 +391,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   .reveal .qbm.bm{color:#c9a227}
   .reveal .qbm.bm::before{content:"★"}
   .reveal .meta{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-  .canvas{margin-top:12px;height:150px;border-radius:16px;border:1.5px dashed #cfc5b2;background:
+  .canvas{margin-top:12px;height:135px;border-radius:16px;border:1.5px dashed #cfc5b2;background:
      linear-gradient(var(--card),var(--card)) padding-box;position:relative;touch-action:none}
   .canvas canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:16px}
   .canvas .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:12px;pointer-events:none}
@@ -634,7 +634,12 @@ body.dev-cover .tile.wide b{font-size:14px}
   body.dev-cover .exm-foot{padding:8px 16px 12px}
   /* ㊵㊶㊷ 모의시험 문제 */
   .exq-r{margin-left:auto;display:flex;align-items:center;gap:10px}
-  .exq-sub{border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;cursor:pointer}
+  .exq-sub{border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;cursor:pointer;white-space:nowrap}
+  .exq-stop{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}  /* 시험중지: 흰 버튼 */
+  .exq-r .exq-stop{margin-right:-4px}
+  body.dev-cover .exq-r{gap:6px}
+  body.dev-cover .exq-sub{padding:6px 9px}
+  [id^=scr-exq] .appbar h3{white-space:nowrap;min-width:0}
   .exq-sec{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin:0 2px 8px}
   .exq-sec span{font-size:12px;color:var(--ink3)}
   .exq-last{font-style:normal;font-size:11px;font-weight:700;color:var(--shu);background:var(--shu-soft);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
@@ -973,7 +978,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-exq1">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub" data-exsub>제출</button></span></div>
+        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:23%"></i></div><span class="cnt">30/130</span></div>
           <div class="exq-sec"><b>(一) 読み <em class="exq-last">과목 마지막 문제</em></b><span>1점 · 30/30</span></div>
@@ -983,12 +988,12 @@ html.app *{-webkit-tap-highlight-color:transparent}
         </div>
         <div class="qfoot"><div class="btn-row"><button class="btn ghost" data-exprev1>이전</button><button class="btn" data-exnext>다음 (二) 表外の読み ›</button></div></div>
       </div></div>
-      <figcaption><b>㊵ 모의시험 문제 ① — 입력형 · 과목 마지막 문제</b>(一) 読み의 마지막 문제(30/130 · 과목 안 30/30). 과목 이름 옆에 「과목 마지막 문제」 표시, 「다음」 버튼은 「다음 (二) 表外の読み ›」로 바뀜. 위쪽에 남은 시간과 「제출」, 진행 막대와 전체 문제 번호, 그 아래 지금 과목과 배점·과목 안 번호. 입력형은 확인 버튼 없이 입력한 답이 바로 저장되고 채점 결과는 끝난 뒤에 공개. 「이전/다음」으로 이동, 언제든 「제출」로 끝낼 수 있음.</figcaption>
+      <figcaption><b>㊵ 모의시험 문제 ① — 입력형 · 과목 마지막 문제</b>왼쪽 위 집 = 홈, 오른쪽 위 흰 「시험중지」 = 시험을 그만두고 ㊴ 모의시험으로(둘 다 시험 중이면 확인 창 — 푼 답·채점은 저장 안 함, 응시 이력에도 안 남음). (一) 読み의 마지막 문제(30/130 · 과목 안 30/30). 과목 이름 옆에 「과목 마지막 문제」 표시, 「다음」 버튼은 「다음 (二) 表外の読み ›」로 바뀜. 위쪽에 남은 시간과 「제출」, 진행 막대와 전체 문제 번호, 그 아래 지금 과목과 배점·과목 안 번호. 입력형은 확인 버튼 없이 입력한 답이 바로 저장되고 채점 결과는 끝난 뒤에 공개. 「이전/다음」으로 이동, 언제든 「제출」로 끝낼 수 있음.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="scr-exq1b">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub" data-exsub>제출</button></span></div>
+        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:24%"></i></div><span class="cnt">31/130</span></div>
           <div class="exq-sec"><b>(二) 表外の読み <em class="exq-last">새 과목</em></b><span>1점 · 1/10</span></div>
@@ -1003,7 +1008,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-exq2">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub" data-exsub>제출</button></span></div>
+        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:100%"></i></div><span class="cnt">130/130</span></div>
           <div class="exq-sec"><b>(十) 文章題 <em class="exq-last">마지막 문제</em></b><span>書き取り · 2점 · 15/15</span></div>
@@ -1280,7 +1285,7 @@ quiz($('#q-goji'), '(六) 誤字訂正', D.s6, it => `
   <div class="qcard"><div class="qinst">잘못 쓰인 한자 1자를 탭하세요</div>
   <div class="qtext" style="font-size:18px">${[...it.q].map(c => `<span class="tap">${esc(c)}</span>`).join('')}</div></div>
   <div class="muted" style="margin-top:8px" id="gsel">선택한 글자: —</div>
-  <div class="canvas" style="height:120px"><canvas></canvas><span class="clr">지우기</span></div>`,
+  <div class="canvas" style="height:105px"><canvas></canvas><span class="clr">지우기</span></div>`,
   {panel: it => ({...it, a: `${it.x} → ${it.o}`, r: `${it.a}（${it.r}）`, h: `오: ${it.x}   정: ${it.o}\n${it.hk}`}),
    after: (el) => el.querySelectorAll('.tap').forEach(t => t.onclick = () => {
      const on = t.classList.contains('sel');
@@ -1300,7 +1305,7 @@ const yoji = () => {
     return `<div class="qcard"><div class="qinst">칸마다 읽기가 적혀 있습니다. 한자를 떠올린 뒤 칸을 누르면 앞 2자 / 뒤 2자가 공개됩니다</div>
       <div class="yonji">${[...it.w].map((k, j) => `<div class="blank yj" data-h="${j < 2 ? 0 : 1}" data-k="${esc(k)}" data-r="${esc(rd[j])}">${esc(rd[j])}</div>`).join('')}</div>
       <div class="muted" style="text-align:center;margin-top:8px">${esc(it.r1)} ｜ ${esc(it.r2)}</div></div>
-      <div class="canvas" style="height:120px"><canvas></canvas><span class="clr">지우기</span></div>`;
+      <div class="canvas" style="height:105px"><canvas></canvas><span class="clr">지우기</span></div>`;
   }, {panel: it => ({a: it.w, r: `${it.r} · ${it.ko4}`, h: it.h, ko: it.ko, ja: it.ja, f: it.f}),
     after: (el) => { el.querySelectorAll('.yj').forEach(b => b.onclick = () => {
       const half = el.querySelectorAll(`.yj[data-h="${b.dataset.h}"]`), open = !b.classList.contains('open');
@@ -1344,7 +1349,7 @@ quiz($('#q-jukugo'), '(三) 熟語と一字訓', D.s3, it => `
 
 quiz($('#q-kotowaza'), '(九) 故事・諺', D.s9, it => `
   <div class="qcard"><div class="qinst">가타카나를 한자로 쓰세요</div><div class="qtext">${mark(it.q)}</div></div>
-  <div class="canvas" style="height:130px"><canvas></canvas><span class="clr">지우기</span></div>`,
+  <div class="canvas" style="height:115px"><canvas></canvas><span class="clr">지우기</span></div>`,
   {panel: it => ({a: it.a, r: it.r, h: it.h, ko: `${it.tr}\n→ ${it.ko}`, ja: it.ja})});
 
 /* ㉝ 配当漢字: 엑셀 B열(No.1) 한자 번호 기준 예시 문제 — 한자 1~10번 = 챕터1-1, 11~20번 = 챕터1-2 … (초안 데이터: 챕터1-1) */
@@ -1377,7 +1382,7 @@ const rei = (mode, el, src, name) => {
     : `<div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"><button>확인</button></div>`}
   <div class="muted demo-ans" style="margin-top:6px">예시 정답: ${esc(it.a || it.r)} (초안 확인용 표시)</div>` : `
   <div class="qcard" style="min-height:140px"><div class="qinst">밑줄 친 히라가나를 한자로 쓰세요</div><div class="qtext">${hira(it)}</div></div>
-  <div class="canvas" style="height:130px"><canvas></canvas><span class="clr">지우기</span></div>`,
+  <div class="canvas" style="height:115px"><canvas></canvas><span class="clr">지우기</span></div>`,
   {input: mode === '읽', head,
    panelHtml: it => panel({a: it.w, r: it.a ? `${it.a}　（전체: ${it.r}）` : it.r, h: `${it.hk ? it.hk + '\n' : ''}音 ${it.on || '—'}  ·  訓 ${it.kun || '—'}`, ko: it.m}).replace(`<div class="a">${esc(it.w)}</div>`, `<div class="a qtext" style="font-size:26px">${ul(it)}</div>`),
    check: (it, v) => { const n = s => String(s ?? '').replace(/[\s　]/g, '');
@@ -1510,7 +1515,7 @@ const bunsho = (mode) => {
   quiz($('#q-bunsho'), mode === '읽' ? '(十) 文章題 · 読み' : '(十) 文章題 · 書き取り', items, it => `
   <div class="qcard" style="min-height:140px"><div class="qinst">${it.t === '쓰' ? '가타카나를 한자로 쓰세요' : '밑줄 친 한자의 읽기를 히라가나로'}</div><div class="qtext">${mark(it.q)}</div></div>
   ${it.t === '쓰'
-    ? `<div class="canvas" style="height:130px"><canvas></canvas><span class="clr">지우기</span></div>`
+    ? `<div class="canvas" style="height:115px"><canvas></canvas><span class="clr">지우기</span></div>`
     : `<div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"><button>확인</button></div><div class="muted demo-ans" style="margin-top:6px">예시 정답: ${esc(it.a)} (초안 확인용 표시)</div>`}`,
   {input: mode === '읽', head,
 });
@@ -1524,7 +1529,7 @@ quiz($('#q-kyotsu'), '(四) 共通の漢字', kItems, it => `
   <div class="qcard" style="min-height:160px"><div class="qinst">두 문장의 （　）에 공통으로 들어갈 한자를 보기의 읽기에서 고르세요</div>
   ${it.arr.map((x, j) => `<div class="qtext" style="font-size:18px">${j + 1}. ${mark(x.q)}</div>`).join('')}</div>
   <div class="choices">${opts4.map(o => `<span>${o}</span>`).join('')}</div>
-  <div class="canvas" style="height:120px"><canvas></canvas><span class="clr">지우기</span></div>`,
+  <div class="canvas" style="height:105px"><canvas></canvas><span class="clr">지우기</span></div>`,
   {after: (el) => el.querySelectorAll('.choices span').forEach(s => s.onclick = () => {
      const on = s.classList.contains('on');
      el.querySelectorAll('.choices span').forEach(x => x.classList.remove('on'));
@@ -1542,7 +1547,7 @@ quiz($('#q-taigi'), '(八) 対義語・類義語', D.s8, it => `
     <div class="pair">${yjBoxes(it.w1, it.r1, 'L', it.rs1)}
     <div class="arrow">${it.t === '対義語' ? '⇔' : '≒'}</div>
     ${yjBoxes(it.w2, it.r2, 'R', it.rs2)}</div></div>
-  <div class="canvas" style="height:120px"><canvas></canvas><span class="clr">지우기</span></div>`,
+  <div class="canvas" style="height:105px"><canvas></canvas><span class="clr">지우기</span></div>`,
   {panelHtml: it => {
     const blk = (w, r, h, k, j) => `<div class="tg"><div class="a">${esc(w)}</div><div class="muted" style="color:var(--ai)">${esc(r)}</div>
       <div class="mean">${esc(k)}</div><div class="muted" style="margin-top:4px">${esc(j)}</div>${hunHtml(h)}</div>`;
@@ -1997,6 +2002,11 @@ if (D.full) {
   S('exq1t').innerHTML = mark(D.s1[D.s1.length - 1].q); S('exq2t').innerHTML = mark(D.s10.filter(x => x.t === '쓰').slice(-1)[0].q);
   pad(exq2.querySelector('canvas'));
   document.querySelectorAll('[data-exsub]').forEach(b => b.onclick = () => { if (!iv) return toast(b.closest('.scr'), '먼저 ㊴에서 「시험 시작」'); submitEx(); });
+  /* 문제 화면 왼쪽 위 홈 / 「시험중지」: 시험을 그만두고(푼 답·채점은 저장 안 함) 홈 / ㊴ 모의시험으로 */
+  let exAbort = () => { clearInterval(iv); iv = null; eb.textContent = '시험 시작'; left = full; setT(); }, exBusy = () => !!iv;
+  const exQuit = (to, msg) => { if (exBusy() && !confirm(msg + '\n지금까지 푼 답은 저장되지 않습니다.')) return; const was = exBusy(); exAbort(); go(to); if (was) setTimeout(() => toast(S(to), '시험을 중지했습니다'), 300); };
+  document.querySelectorAll('[data-exstop]').forEach(b => b.onclick = () => exQuit('scr-exam', '시험을 중지할까요?'));
+  document.querySelectorAll('[data-exq-home]').forEach(h => { h.innerHTML = HOME_SVG; h.onclick = () => exQuit('scr-home', '시험을 중지하고 홈으로 갈까요?'); });
   exq1.querySelector('[data-exnext]').onclick = () => go('scr-exq1b');
   exq1b.querySelector('[data-exprevb]').onclick = () => go('scr-exq1');
   exq1b.querySelector('[data-exnextb]').onclick = () => { go('scr-exq2'); toast(exq2, '초안: 32~129번은 건너뛰고 마지막 문제로'); };
@@ -2143,6 +2153,8 @@ if (D.full) {
     eb.onclick = () => { if (iv && X) { go('scr-exq1'); return; } startX(null); };
     exr.querySelector('[data-exr="again"]').onclick = () => { if (!X) return; const keep = {items: X.items}; ex.querySelectorAll('.exm').forEach(m => m.classList.toggle('on', (m.dataset.mode === 'half') === X.half)); full = X.half ? 1800 : 3600; drawExam(X.half); startX(keep, X.pr); };
     document.querySelectorAll('[data-exsub]').forEach(b => b.onclick = () => { if (!iv) return toast(b.closest('.scr'), '먼저 「시험 시작」'); if (confirm('지금 제출하고 채점할까요?')) submitEx(); });
+    exBusy = () => !!iv || !!(X && X.phase === 'g');  /* 손글씨 채점 중도 시험 중 */
+    exAbort = () => { clearInterval(iv); iv = null; X = null; eb.textContent = '시험 시작'; left = full; setT(); };
     /* ㊴ 모의시험결과: 최근 5회 (왼쪽 오래된 것 → 오른쪽 최근), 간단모드는 (간) */
     const drawHist = () => { const H = store.get('exams', []).slice(-5), b = ex.querySelector('.exm-last b');
       b.innerHTML = H.length ? H.map((e, n) => `${n === H.length - 1 ? '<span style="color:var(--shu)">' : ''}${e.total}${e.half ? '<small class="kan">(간)</small>' : ''}${n === H.length - 1 ? '</span>' : ''}`).join(' → ') : '<span class="muted" style="font-weight:400">아직 응시 기록 없음</span>'; };
