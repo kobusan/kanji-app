@@ -58,12 +58,11 @@
 .su-h em{font-style:normal;font-weight:500;font-size:11px;color:var(--ink3)}
 .su-h .cmul{align-self:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;line-height:1.5}  /* 북마크 페이지: 「전체선택」과 같은 모양 */
 .su-h .cmul.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.chap > span:has(> .cb), .sets span:has(> .cb){padding-left:20px !important}
-.sets span:has(> .cb){padding-left:22px !important;text-align:left}
+/* 체크박스는 칸 왼쪽에 겹쳐 표시만 — 숫자는 체크박스가 없을 때와 같은 가운데 자리 그대로 */
 .chap > span > .sno, .sets span .sno{font:inherit;display:inline-block;line-height:1;vertical-align:middle;position:relative;top:1px}  /* 세트 번호(북마크 페이지): ★수와 겹치지 않는 한 최대한 크게(fitSetNo) — 칸 높이는 그대로 */
 .scr[id^="bm-"] .sets span{white-space:nowrap}
 .scr[id^="bm-"] .sets span em.sbn, .scr[id^="bm-"] .chap > span > em.sbn{top:2px;right:2px}  /* ★수 = 칸 오른쪽 위 모서리에서 2px */
-.sets span > i.cb{left:5px}
+
   /* 세트 칸은 좁아서 번호를 체크박스 바로 옆에(오른쪽 위 ★수와 안 겹치게) */  /* 여러 챕터 선택: 칸 왼쪽 체크박스, 번호는 나머지 칸 가운데 */
 .chap > span > .cb, .sets span > .cb{position:absolute;top:50%;left:6px;margin-top:-6.5px;box-sizing:border-box;width:13px;height:13px;border:1.4px solid var(--ink3);border-radius:3px;background:var(--card)}  /* 모의시험 북마크 회차 체크박스와 같은 13px */
 .chap > span.on > .cb, .sets span.on > .cb{border-color:#fff;background:#fff}
@@ -480,6 +479,8 @@ body.dev-cover .tile.wide b{font-size:14px}
   .flash .b{transform:rotateY(180deg);overflow:auto}
   /* 플래쉬 카드 클립 (오른쪽 위) */
   .fc-acts{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:2px;z-index:2}
+  .flash .f,.flash .b{-webkit-backface-visibility:hidden}
+  .flash:not(.flip) .b .fc-acts, .flash.flip .f .fc-acts{visibility:hidden}  /* 아이패드(Safari): 뒷면 버튼이 좌우 반전돼 왼쪽에 비쳐 보이지 않게 */
   .fc-clip{padding:6px;color:var(--ink3);cursor:pointer;display:grid;place-items:center}
   .fc-star{font-size:28px;line-height:1;color:var(--ink3);cursor:pointer;padding:4px 6px}
   .fc-star::before{content:"☆"}
