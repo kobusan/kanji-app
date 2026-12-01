@@ -1758,6 +1758,13 @@ drawExam(false);
 
   /* 화면 공통: 하단 탭, 뒤로, 해설의 북마크·관련 한자 */
   const NAV = {'홈': 'scr-home', '사전': 'scr-dict', '모의시험': 'scr-exam'};
+  /* 뒤로: 화면 왼쪽 위 ‹ 와 기기의 뒤로 가기(안드로이드 뒤로 키·제스처, 아이패드 뒤로 스와이프)가 같은 동작 */
+  window.screenBack = scr => { const id = scr.id;
+    if (id.startsWith('scr-exq')) { const p = scr.querySelector('[data-xp]:not([disabled])'); if (p) p.click(); return; }  /* 모의시험 문제: 이전 문제로 (첫 문제면 그대로) */
+    if (id.startsWith('q-') && scr._prev && scr._prev()) return;  /* 문제 화면: 이전 문제가 있으면 그 문제로 */
+    if (id === 'scr-exbm' && window.exbmBack?.()) return;  /* ㊹ 전체 문제 풀기 탭: 회차별 탭으로 */
+    if (window.appBack?.()) return;  /* 그 밖에는 바로 전에 보던 화면으로 (앱: 지나온 화면 기록) */
+    if (scr.querySelector('.appbar .back') || id.startsWith('q-')) go(id.startsWith('q-') ? 'set-' + id.slice(2) : id === 'scr-kdet' || id === 'scr-kbm' ? 'scr-dict' : id === 'scr-srs' ? 'scr-kbm' : id === 'scr-exbm' ? 'scr-exam' : 'scr-home'); };
   document.addEventListener('click', e => {
     const n = e.target.closest('.nav > div');
     if (n) { const to = NAV[n.textContent.slice(1).trim()], here = n.closest('.scr');
@@ -1766,11 +1773,7 @@ drawExam(false);
     { const ql = e.target.closest('[data-qlist]'); if (ql) { go('set-' + ql.closest('.scr').id.slice(2)); return; } }  /* 문제 화면 오른쪽 위 리스트 → 이 과목 학습 설정 */  /* 학습 설정·문제 화면의 홈 버튼 */
     const qb = e.target.closest('[data-qback]'); if (qb) { const s = qb.closest('.scr'); if (!(s._prev && s._prev()) && !window.appBack?.()) go('set-' + s.id.slice(2)); return; }  /* 문제 화면 아래 ‹ */
     const back = e.target.closest('.appbar .back');
-    if (back) { const scr = back.closest('.scr'), id = scr.id;
-      if (id.startsWith('q-') && scr._prev && scr._prev()) return;  /* 문제 화면: 이전 문제가 있으면 그 문제로 */
-      if (id === 'scr-exbm' && window.exbmBack?.()) return;  /* ㊹ 전체 문제 풀기 탭: 회차별 탭으로 */
-      if (window.appBack?.()) return;  /* 그 밖에는 바로 전에 보던 화면으로 (앱: 지나온 화면 기록) */
-      go(id.startsWith('q-') ? 'set-' + id.slice(2) : id === 'scr-kdet' || id === 'scr-kbm' ? 'scr-dict' : id === 'scr-srs' ? 'scr-kbm' : id === 'scr-exbm' ? 'scr-exam' : 'scr-home'); return; }
+    if (back) { window.screenBack(back.closest('.scr')); return; }
     const chip = e.target.closest('.reveal .chip');
     if (chip && chip.textContent.includes('북마크')) { const on = chip.classList.toggle('bm'); window.qBm?.(chip.closest('.scr'), on); chip.textContent = on ? '★ 북마크됨' : '☆ 북마크'; toast(chip.closest('.scr'), on ? '북마크에 추가' : '북마크 해제'); return; }
     if (chip && chip.dataset.rk) { kdetPop(chip.closest('.scr'), chip.dataset.rk); return; }
@@ -2551,14 +2554,15 @@ if (D.full) {
     const z0 = parseFloat(getComputedStyle(b).zoom) || 1;  /* CSS로 이미 키운 화면(문제 화면 110%)은 그 배율에서 시작 */
     for (let k = 0; k < 3; k++) { const z = parseFloat(b.style.zoom) || z0, o = b.scrollHeight - b.clientHeight; if (o <= 0) break; b.style.zoom = Math.max(.72, z * b.clientHeight / b.scrollHeight - .005).toFixed(3); } };
   const show = id => { const s = document.getElementById(id); if (!s) return; window.onScr?.(id); cur?.classList.remove('on'); s.classList.add('on'); cur = s; window.placeBubs?.(); s.querySelector('.body')?.scrollTo(0, 0); autoFit(s); };
-  /* 지나온 화면 목록: 이미 지나온 화면으로 가면(뒤로·홈) 기록을 되감아서, 기기의 뒤로 가기와 앱 안 버튼이 같은 순서로 움직이게 */
+  /* 지나온 화면 목록(앱이 직접 관리): 이미 지나온 화면으로 가면(홈 등) 거기까지 되감음 */
   const stack = ['scr-home'];
-  window.appGo = id => { if (cur?.id === id) return; const k = stack.lastIndexOf(id);
-    if (k >= 0) { history.go(k - (stack.length - 1)); return; }
-    stack.push(id); history.pushState({id, i: stack.length - 1}, '', '#' + id); show(id); };
-  window.appBack = () => { if (stack.length < 2) return false; history.back(); return true; };  /* 이전(‹) = 바로 전에 보던 화면 */
-  addEventListener('popstate', e => { const i = e.state?.i ?? 0; stack.length = i + 1; show(e.state?.id || 'scr-home'); });  /* 안드로이드 뒤로 가기·iOS 뒤로 스와이프 */
-  history.replaceState({id: 'scr-home', i: 0}, '', '#scr-home'); show('scr-home');
+  window.appGo = id => { if (cur?.id === id) return; const k = stack.lastIndexOf(id); if (k >= 0) stack.length = k + 1; else stack.push(id); show(id); };
+  window.appBack = () => { if (stack.length < 2) return false; stack.pop(); show(stack[stack.length - 1]); return true; };  /* 이전(‹) = 바로 전에 보던 화면 */
+  /* 기기의 뒤로 가기(안드로이드 뒤로 키·제스처, 아이패드 뒤로 스와이프): 브라우저 기록 한 칸을 늘 덮어 두고,
+     뒤로 가기가 오면 다시 덮은 뒤 화면 왼쪽 위 ‹ 와 같은 동작(문제 화면은 이전 문제, 그 밖은 바로 전 화면)을 함 → 앱이 꺼지거나 엉뚱한 화면으로 가지 않음 */
+  history.replaceState({g: 0}, '', location.pathname + location.search); history.pushState({g: 1}, '');
+  addEventListener('popstate', () => { history.pushState({g: 1}, ''); if (cur) (window.screenBack || (() => window.appBack()))(cur); });
+  show('scr-home');
   /* 글꼴·안전 영역이 늦게 잡히는 기기 대비: 다 뜬 뒤에 한 번 더 맞춤 */
   const refit = () => requestAnimationFrame(() => autoFit(cur));
   addEventListener('load', refit); document.fonts?.ready.then(refit); setTimeout(refit, 600); addEventListener('orientationchange', () => setTimeout(() => { fitMode(); refit(); }, 300));
