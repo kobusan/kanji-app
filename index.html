@@ -73,6 +73,10 @@
 .chap .sets-in::before,.chap .sets-in::after{content:"";position:absolute;left:var(--tx,30px);transform:translateX(-50%);border:9px solid transparent;border-top:0}
 .chap .sets-in::before{top:-10px;border-bottom-color:var(--ink)}
 .chap .sets-in::after{top:-7.5px;border-bottom-color:var(--card)}
+.chap .sets-in .sets-h .sall{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;line-height:1.5}  /* 챕터 칸과 같은 모서리 */
+.chap .sets-in .sets-h:has(.sall), body.dev-cover .chap .sets-in .sets-h:has(.sall){margin-bottom:10px}  /* 「전체선택」 아래 10px */
+.chap .sets-in .sets-h .sall.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chap .sets-in .sets-h{align-items:center}
 .chap .sets-in .sets-h{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin:0 2px 6px;font-weight:600}
 .chap .sets-in .sets span{padding:6px 0;background:var(--paper)}
 .chap .sets-in .sets span.on{background:var(--ink)}
@@ -1630,7 +1634,10 @@ const buildSet = (id, c, P = {}) => {
 
   let ch = null, st = 0;  /* 챕터는 닫힌 상태가 기본 */
   const MS = new Set();  /* 북마크 페이지: 고른 세트(「챕터-세트」) 여러 개 — 여러 챕터에 걸쳐 한 번에 풂 */
-  const msList = () => [...MS].map(s => s.split('-').map(Number)).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const CS = new Set();  /* 북마크 페이지: 고른 챕터 — 2개 이상이면 그 챕터들의 세트 전부(세트 칸은 안 보임), 1개면 세트 칸에서 고른 세트 */
+  const setsOf = j => Math.max(0, Math.min(10, Math.ceil((total() - j * 100) / 10)));
+  const msList = () => CS.size > 1 ? [...CS].sort((p, q) => p - q).flatMap(j => Array.from({length: setsOf(j)}, (_, s) => [j, s]))
+    : CS.size === 1 ? [...MS].map(s => s.split('-').map(Number)).filter(([a]) => CS.has(a)).sort((p, q) => p[1] - q[1]) : [];
   const msN = () => { const n = total(); return msList().reduce((s, [a, b]) => s + Math.max(0, Math.min(10, n - a * 100 - b * 10)), 0); };
   const kindIdx = () => c.tab ? [...scr.querySelectorAll('.kind span')].findIndex(x => x.classList.contains('on')) : 0;
   const isBm = () => c.tab && String(c.tab[kindIdx()]).startsWith('★');
@@ -1642,7 +1649,7 @@ const buildSet = (id, c, P = {}) => {
     go.textContent = bmP() ? '북마크 문제 보기' : '시작하기';
     if (bmP()) { go.disabled = !n; go.style.opacity = n ? '' : .35; scr.querySelector('.pick').innerHTML = `★ 북마크<span class="sgap"></span>${fmt(n)}문제`; scr.querySelector('.range').textContent = n ? '다음 페이지에서 문제 종류·챕터·세트를 골라 풂' : '북마크한 문제 없음'; scr.querySelector('.ordh').textContent = ''; return; }
     if (P.sid) { const L = msList(), q = msN(); go.disabled = !L.length; go.style.opacity = L.length ? '' : .35;
-      scr.querySelector('.pick').innerHTML = `${c.tab ? esc(c.tab[kindIdx()]) + '<span class="sgap"></span>' : ''}${!n ? '문제 없음' : L.length ? (L.length === 1 ? `챕터 ${L[0][0] + 1}-${L[0][1] + 1}` : `${L.length}세트 선택`) : '챕터 선택'}`;
+      scr.querySelector('.pick').innerHTML = `${c.tab ? esc(c.tab[kindIdx()]) + '<span class="sgap"></span>' : ''}${!n ? '문제 없음' : CS.size > 1 ? `${CS.size}챕터 선택` : L.length ? (L.length === 1 ? `챕터 ${L[0][0] + 1}-${L[0][1] + 1}` : `${L.length}세트 선택`) : '챕터 선택'}`;
       scr.querySelector('.range').innerHTML = !n ? '북마크한 문제 없음' : L.length ? `${q}문제` : '챕터를 누르면 아래에 세트가 펼쳐짐';
       scr.querySelector('.ordh').textContent = ordRandom() ? '선택된 챕터 내에서 랜덤 출제' : '선택된 챕터 내에서 챕터, 번호 순 출제'; return; }
     go.disabled = ch === null; go.style.opacity = ch === null ? .35 : '';
@@ -1654,18 +1661,24 @@ const buildSet = (id, c, P = {}) => {
   const drawSets = () => { const n = total(), base = ch * 100, k = Math.min(10, Math.ceil((n - base) / 10)), dn = doneSets(ch);
     scr.querySelector('.sets').innerHTML = Array.from({length: k}, (_, j) => { const a = base + j * 10 + 1, b = Math.min(a + 9, n);
       return `<span class="${(P.sid ? MS.has(ch + '-' + j) : j === st) ? 'on' : ''}${(D.full ? isDone(ch, j) : j < dn) ? ' done' : ''}">${j + 1}<small>${a}~${b}</small>${P.sid ? `<em class="sbn">★${b - a + 1}</em>` : ''}</span>`; }).join('');
-    scr.querySelector('.sch').textContent = `챕터 ${ch + 1}`; scr.querySelector('.str').textContent = `${dn} / ${k} 완료`;
+    scr.querySelector('.sch').textContent = `챕터 ${ch + 1}`; 
+    if (P.sid) { const all = Array.from({length: k}, (_, j) => ch + '-' + j), full = all.every(x => MS.has(x)), sb = scr.querySelector('.str');  /* 북마크 페이지: 완료 수 대신 「전체선택」(이 챕터 세트 전부, 다 골랐으면 「전체해제」) */
+      sb.innerHTML = `<button class="sall${full ? ' on' : ''}">${full ? '전체해제' : '전체선택'}</button>`;
+      sb.querySelector('button').onclick = () => { all.forEach(x => full ? MS.delete(x) : MS.add(x)); drawChapMs(); drawSets(); }; }
+    else scr.querySelector('.str').textContent = `${dn} / ${k} 완료`;
     scr.querySelectorAll('.sets span').forEach((x, j) => x.onclick = () => { if (P.sid) { const k = ch + '-' + j; MS.has(k) ? MS.delete(k) : MS.add(k); drawChapMs(); } st = j; drawSets(); });
     summary(); };
-  const drawChapMs = () => scr.querySelectorAll('.chap > span').forEach((x, j) => x.classList.toggle('msel', [...MS].some(s => s.startsWith(j + '-'))));
+  const drawChapMs = () => {};
   const drawChap = () => { const n = total(), m = Math.ceil(n / 100); if (ch !== null && ch >= m) ch = 0;
     if (bmP()) { const box = scr.querySelector('.chap'); box.classList.remove('many', 'lots', 'tight');
       box.innerHTML = `<div class="chap-empty">${n ? `<span class="bl">・「북마크 문제 보기」 → 다음 페이지에서 ${c.tab.slice(0, -1).map(esc).join(' / ')}${c.tab.length > 2 ? '을 나눠서' : ''} 챕터·세트를 골라 풂</span><span class="bl">・학습 설정과 같은 방식(챕터 100문제 · 세트 10문제)</span>` : '<span class="bl">・북마크한 문제 없음</span><span class="bl">・문제 풀이 결과 페이지에서 북마크한 문제가 표시됨</span>'}</div>`; summary(); return; }
     if (!n) { ch = null; scr.querySelector('.chap').classList.remove('many', 'lots', 'tight'); scr.querySelector('.chap').innerHTML = '<div class="chap-empty"><span class="bl">・북마크한 문제 없음</span><span class="bl">・문제 풀이 결과 페이지에서 북마크한 문제가 표시됨</span></div>'; summary(); return; }
     const box = scr.querySelector('.chap'); box.classList.toggle('many', m > 15); box.classList.toggle('lots', m > 30);
     box.innerHTML = Array.from({length: m}, (_, j) => { const k = Math.min(10, Math.ceil((n - j * 100) / 10));
-      return `<span class="${j === ch ? 'on' : ''}${P.sid && [...MS].some(s => s.startsWith(j + '-')) ? ' msel' : ''}">${j + 1}<small>${fmt(j * 100 + 1)}~${fmt(Math.min(j * 100 + 100, n))}</small><i style="width:${doneSets(j) / k * 100}%"></i></span>`; }).join('');
-box.querySelectorAll(':scope > span').forEach((x, j) => x.onclick = () => { ch = ch === j ? null : j; st = 0; if (P.sid && ch !== null && !MS.size) MS.add(ch + '-0'); drawChap(); });
+      return `<span class="${(P.sid ? CS.has(j) : j === ch) ? 'on' : ''}">${j + 1}<small>${fmt(j * 100 + 1)}~${fmt(Math.min(j * 100 + 100, n))}</small><i style="width:${doneSets(j) / k * 100}%"></i></span>`; }).join('');
+box.querySelectorAll(':scope > span').forEach((x, j) => x.onclick = () => { st = 0;
+  if (P.sid) { CS.has(j) ? CS.delete(j) : CS.add(j); ch = CS.size === 1 ? [...CS][0] : null; if (ch !== null && ![...MS].some(s => s.startsWith(ch + '-'))) MS.add(ch + '-0'); }  /* 챕터 여러 개 = 세트 칸 없이 그 챕터 전부 */
+  else ch = ch === j ? null : j; drawChap(); });
 if (ch === null) { summary(); return; }
 /* 고른 챕터가 있는 줄의 끝 다음에 세트 판을 끼움 */
 const cols = getComputedStyle(box).gridTemplateColumns.split(' ').length || 5;
@@ -1677,18 +1690,18 @@ box.children[rowEnd].insertAdjacentHTML('afterend', `<div class="sets-in"><div c
   /* ★ 북마크 탭: 「시작하기」 왼쪽 「‹ 이전」 = 북마크 전에 고르던 문제 종류 탭으로 ((一)~(十)) */
   let prevKind = 0; const suPrev = scr.querySelector('.su-prev'), syncPrev = () => { suPrev.hidden = !(isBm() && !c.byK); };
   scr.querySelectorAll('.kind span:not(.ghost)').forEach(x => x.onclick = () => { if (!P.sid && window.BMPAGE[id] && x.classList.contains('bmk')) return window.bmPageOpen?.(id);  /* 북마크 페이지가 있는 대문: ★ = 바로 북마크 페이지로 */
-    if (!isBm()) prevKind = kindIdx(); scr.querySelectorAll('.kind span').forEach(y => y.classList.remove('on')); x.classList.add('on'); ch = null; st = 0; MS.clear(); drawChap(); syncPrev(); });
+    if (!isBm()) prevKind = kindIdx(); scr.querySelectorAll('.kind span').forEach(y => y.classList.remove('on')); x.classList.add('on'); ch = null; st = 0; MS.clear(); CS.clear(); drawChap(); syncPrev(); });
   suPrev.onclick = () => scr.querySelectorAll('.kind span')[prevKind]?.click();
   syncPrev();
   scr._reset = () => { const LS = P.sid ? null : store.get('lastset', {})[id], ks = scr.querySelectorAll('.kind span'), k0 = P.sid ? Math.max(0, (c.counts || []).findIndex(n => n > 0)) : LS && ks[LS.kind] && !String(c.tab?.[LS.kind] || '').startsWith('★') ? LS.kind : 0;  /* 북마크 페이지: 북마크가 있는 첫 종류 */
     ks.forEach((y, i) => y.classList.toggle('on', i === k0)); prevKind = k0;
-    scr.querySelectorAll('.ord span').forEach((y, i) => y.classList.toggle('on', i === 0)); ch = LS ? LS.ch : null; st = LS ? LS.st : 0; MS.clear(); drawChap(); syncPrev(); };
+    scr.querySelectorAll('.ord span').forEach((y, i) => y.classList.toggle('on', i === 0)); ch = LS ? LS.ch : null; st = LS ? LS.st : 0; MS.clear(); CS.clear(); drawChap(); syncPrev(); };
   scr.querySelectorAll('.ord span').forEach(x => x.onclick = () => { scr.querySelectorAll('.ord span').forEach(y => y.classList.remove('on')); x.classList.add('on'); summary(); });
   drawChap();
   scr._redraw = () => { scr.querySelectorAll('.kind span small').forEach((sm, i) => { if (c.counts) sm.textContent = fmt(c.counts[i]); }); drawChap(); };
 
   scr.querySelector('[data-go]').onclick = () => { if (bmP()) return window.bmPageOpen?.(id); const ph = document.getElementById('q-' + id).closest('.phone');
-    if (P.go) { if (P.sid) { if (!MS.size) return; P.go(kindIdx(), msList(), ordRandom()); } else P.go(kindIdx(), ch, st, ordRandom()); } else {
+    if (P.go) { if (P.sid) { if (!msList().length) return; P.go(kindIdx(), msList(), ordRandom()); } else P.go(kindIdx(), ch, st, ordRandom()); } else {
     window.SEL = {id, ch, st, rnd: ordRandom(), bm: isBm(), kind: kindIdx()};  /* 전체 데이터 모드: 고른 세트 */
     if (!isBm()) saveLastSet(id, kindIdx(), ch, st);
     if (c.tab && c.start) c.start(kindIdx()); }
