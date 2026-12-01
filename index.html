@@ -56,16 +56,28 @@
 .su-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;margin:12px 2px 7px}
 .su-h:first-child{margin-top:2px}
 .su-h em{font-style:normal;font-weight:500;font-size:11px;color:var(--ink3)}
+.su-h .cmul{align-self:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;line-height:1.5}  /* 북마크 페이지: 「전체선택」과 같은 모양 */
+.su-h .cmul.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chap > span:has(> .cb), .sets span:has(> .cb){padding-left:20px !important}
+.sets span:has(> .cb){padding-left:22px !important;text-align:left}
+.chap > span > .sno, .sets span .sno{font:inherit;display:inline-block;line-height:1;vertical-align:middle;position:relative;top:1px}  /* 세트 번호(북마크 페이지): ★수와 겹치지 않는 한 최대한 크게(fitSetNo) — 칸 높이는 그대로 */
+.scr[id^="bm-"] .sets span{white-space:nowrap}
+.scr[id^="bm-"] .sets span em.sbn, .scr[id^="bm-"] .chap > span > em.sbn{top:2px;right:2px}  /* ★수 = 칸 오른쪽 위 모서리에서 2px */
+.sets span > i.cb{left:5px}
+  /* 세트 칸은 좁아서 번호를 체크박스 바로 옆에(오른쪽 위 ★수와 안 겹치게) */  /* 여러 챕터 선택: 칸 왼쪽 체크박스, 번호는 나머지 칸 가운데 */
+.chap > span > .cb, .sets span > .cb{position:absolute;top:50%;left:6px;margin-top:-6.5px;box-sizing:border-box;width:13px;height:13px;border:1.4px solid var(--ink3);border-radius:3px;background:var(--card)}  /* 모의시험 북마크 회차 체크박스와 같은 13px */
+.chap > span.on > .cb, .sets span.on > .cb{border-color:#fff;background:#fff}
+.chap > span.on > .cb::after, .sets span.on > .cb::after{content:"";position:absolute;left:3.2px;top:.4px;width:3.6px;height:7.2px;border:solid var(--ink);border-width:0 1.9px 1.9px 0;transform:rotate(45deg)}
 .kind{display:flex;gap:6px}
 .kind span{flex:1;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:6px 2px;cursor:pointer;color:var(--ink2)}
 .kind span b{display:block;font-family:var(--mincho);font-size:13px}
 .kind span small{font-size:10px;color:var(--ink3)}
 .kind span.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
-/* 북마크가 있는 문제 종류: 3개면 45·45·10, 2개면 90·10 */
-.kind:has(.bmk) span{flex:0 0 calc((100% - 12px) * .45);min-width:0;box-sizing:border-box}
-.kind:has(.bmk) span.bmk{flex:0 0 calc((100% - 12px) * .1)}
-.kind:has(> .bmk:nth-child(2)) span:not(.bmk){flex:0 0 calc((100% - 6px) * .9)}
-.kind:has(> .bmk:nth-child(2)) span.bmk{flex:0 0 calc((100% - 6px) * .1)}
+/* 북마크가 있는 문제 종류: ★ 칸은 10%(북마크 수가 길면 줄바꿈 없이 넓어짐), 나머지 칸이 남은 폭을 똑같이 나눔 */
+.kind:has(.bmk) span{flex:1 1 0;min-width:0;box-sizing:border-box}
+.kind:has(.bmk) span.bmk{flex:0 0 auto;min-width:calc((100% - 12px) * .1);white-space:nowrap;padding-left:5px;padding-right:5px}
+.kind:has(> .bmk:nth-child(2)) span.bmk{min-width:calc((100% - 6px) * .1)}
+.kind span.bmk.ghost{min-width:0 !important;padding-left:0 !important;padding-right:0 !important}  /* 북마크 페이지의 높이 맞춤용 빈 칸은 폭 0 */
 .kind span.on small{color:#cfc8bb}
 .chap > span{position:relative;overflow:hidden}
 .chap-empty{grid-column:1/-1;font-size:12px;color:var(--ink3);line-height:1.6;padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
@@ -135,8 +147,8 @@ body.dev-cover .su-foot{padding:8px 16px 12px}
   /* 문제 화면: 손글씨 칸이 남는 높이를 채우고, 화면이 작으면 줄어듦 (정답 보기 버튼은 하단 고정) */
   .scr > .body:has(> .qhead){display:flex;flex-direction:column}
   .scr > .body:has(> .qhead) > *{flex:none}
-  .scr > .body:has(> .qhead) > .canvas{flex:1 1 auto;height:auto !important;min-height:96px;max-height:calc(380px - 15px / 1.1)}
-  .scr > .body:has(> .qhead) > .canvas{margin-bottom:calc(25px / 1.1)}  /* 모든 쓰기 영역 세로 10px + 15px 짧게 (문제 화면은 110% 확대라 나눠 줌) */
+  .scr > .body:has(> .qhead) > .canvas{flex:1 1 auto;height:auto !important;min-height:96px;max-height:calc(380px - 25px / 1.1)}
+  .scr > .body:has(> .qhead) > .canvas{margin-bottom:calc(35px / 1.1)}  /* 모든 쓰기 영역 세로 10px + 15px + 10px 짧게 (문제 화면은 110% 확대라 나눠 줌) */
   .scr > .body:has(> .qhead) > .reveal.show{flex:none}
 /* 폴드8 커버: 홈이 스크롤 없이 한 화면에 들어가도록 */
 body.dev-cover .hero{padding:11px 14px;border-radius:16px}
@@ -215,6 +227,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   .kpop-b{zoom:1.2}  /* 문제 화면의 한자 정보 창도 20% 크게 */
   #scr-kbm > .body{zoom:1.21}  /* 북마크 한자는 한 번 더 10% (110% → 121%) */
   #scr-srs > .body{zoom:1.32}  /* 플래쉬 카드: 110% → 20% 더 크게 */
+  #scr-srs > .body > .qhead{zoom:.8333}  /* 진행 막대·숫자는 문제 화면(110%)과 같은 크기 */
   #scr-srs > .kd-foot{zoom:1.089}  /* 플래쉬 카드 이전/다음 버튼: 121%에서 10% 줄임 */
   .scr[id^="set-"] > .body, .scr[id^="set-"] > .su-foot, .scr[id^="bm-"] > .body, .scr[id^="bm-"] > .su-foot, .scr[id^="res-"] > .body, .scr[id^="res-"] > .res-foot, #scr-exres > .body, #scr-exres > .res-foot{zoom:1.1}
   /* 커버: 10% 키운 만큼 학습 설정의 챕터·세트 칸 위아래 여백만 줄여 한 화면에 */
@@ -340,6 +353,9 @@ body.dev-cover .tile.wide b{font-size:14px}
   .kind span:not(.bmk) b{font-size:16.9px}
   .kind span:not(.bmk) small{display:none}
   .kind span.bmk b{color:#c9a227}  /* 학습 설정 ★: 사전 목록 별과 같은 금색 */
+  /* 북마크 수 숫자: 회색 대신 별과 같은 노란색(학습 설정 ★ 칸 · 사전 ★ 칸 · 모의시험 메뉴 ★ 칸) */
+  .kind span.bmk small, .kbm-go:not(.exbm-go):not(.z) .n{color:#c9a227}  /* 제목 옆 문제 수는 회색 그대로 */
+  .kind span.bmk.on small{color:#e6c65a}
   /* 모든 학습 설정: 챕터·세트 칸은 범위 없이 번호만 30% 크게 */
   .chap span small{display:none}
   .chap > span, .chap .sets span{font-size:16.9px}
@@ -574,6 +590,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   .kv dd{margin:0;font-family:var(--mincho)}
   .kv dd:has(.kst){color:var(--ink2)}  /* 훈독: 오쿠리가나는 살짝 흐리게, 한자 부분은 굵게(Klee One 굵기 차이가 작아 테두리로 보강) */
   .kv dd .kst, dd b.kst{font-weight:700;color:var(--shu);-webkit-text-stroke:.45px currentColor}
+  .kdet .kv dd .kst, .kdet dd b.kst, .flash .kv dd .kst, .flash dd b.kst{font-weight:400;-webkit-text-stroke:0}  /* 한자 정보: 빨간 글씨는 굵게 하지 않음 */
   .ex{padding:10px 0;border-bottom:1px solid var(--line)}
   .ex:last-child{border-bottom:0}
   .ex .w{font-family:var(--mincho);font-size:16px;font-weight:600}
@@ -614,7 +631,7 @@ body.dev-cover .tile.wide b{font-size:14px}
   .res-tools .star::before, .wr .star::before{content:"☆"}
   .res-tools .star.on, .wr.bmk .star{color:#c9a227}
   .res-tools .star.on::before, .wr.bmk .star::before{content:"★"}
-  .res-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:12px 0 0;padding:0 14px}
+  .res-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:12px 0 0;padding:0 0 0 14px}  /* 오른쪽(안내·전체보기) = 아래 목록 칸의 오른쪽 끝과 같은 줄 */
   .res-tools .exh{margin-left:auto;margin-right:-4px;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}  /* 설명 보기 왼쪽 안내 */
   .res-tools button.on{background:var(--ink);border-color:var(--ink);color:#fff}
   .res-tools button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 12px;font:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer}
@@ -638,11 +655,18 @@ body.dev-cover .tile.wide b{font-size:14px}
   .exr-sec{margin-top:12px;padding:10px 14px}
   .exr-h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
   .exr-h .muted{font-size:11px}
+  .exr-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:6px 0 4px}  /* 「과목별 득점」 아래 줄 오른쪽: 안내 · 전체보기 */
+  .exr-tools .muted{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .exr-tools .exr-all{flex:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 12px;font:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer}  /* 다른 결과 화면 「전체보기」와 같은 모양 */
+  .exr-tools .exr-all.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .exr-sec .sbar .v b{font-weight:700}
+  .exr-sec .sbar .v b.ok, .exbm-hist .hr .sc b.ok{color:var(--matcha-ok, #4f7a3a)}
+  .exr-sec .sbar .v b.ng, .exbm-hist .hr .sc b.ng{color:var(--shu)}
   .exr-sec .sbar{margin:6px 0}
   .exr-sec .sbar .l{width:auto;flex:none;min-width:112px}
   .exr-sec .sbar .v{width:52px}
   .exr-sec .sbar.low .bar i{background:var(--shu)}
-  .exr-sec .sbar.low .v{color:var(--shu);font-weight:700}
+  .exr-sec .sbar .v, .exr-sec .sbar.low .v{color:var(--ink);font-weight:400}  /* 득점만 색(80% 이상 녹색 · 미만 빨간색), 만점은 검은색 */
   .exr-sec .sbar:not(.low) .bar i{background:var(--matcha-ok, #4f7a3a)}
   .exr-sec .sbar{cursor:pointer;border-radius:8px;padding:2px 4px;margin-left:-4px;margin-right:-4px}
   .exr-sec .sbar.sel{background:var(--paper);outline:1.5px solid var(--ink)}
@@ -671,10 +695,18 @@ body.dev-cover .tile.wide b{font-size:14px}
   .exm-top .exm-last{flex:9 1 0;min-width:0;margin:0}
   .exm-top .exbm-go{flex:1 1 0;min-width:44px;margin:0;padding:4px 2px;flex-direction:column;justify-content:center;gap:1px;border-radius:12px}
   .exm-top .exbm-go .s{font-size:17px}
-  .exm-top .exbm-go .n{margin:0;font-size:11px;font-weight:700;color:var(--ink)}
+  .exm-top .exbm-go .n{margin:0;font-size:11px;font-weight:700;color:#c9a227}  /* 북마크 수 = 노란색 */
   .exm-top .exbm-go.z .n{color:var(--ink3);font-weight:400}
   #exbmchap span small{white-space:nowrap}
-  #exbmchap[hidden]{display:none}
+  #exbmchap[hidden], .exbm-mrow[hidden]{display:none}
+  .exbm-mrow{display:flex;justify-content:flex-end;margin-top:25px}
+  .exbm-mrow + #exbmchap{margin-top:8px}
+  .exbm-mul{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;line-height:1.5}  /* 북마크 페이지 「전체선택」과 같은 모양 */
+  .exbm-mul.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  #exbmchap span{white-space:nowrap}
+  #exbmchap span .cb{position:relative;display:inline-block;vertical-align:-1.5px;margin-right:3px;box-sizing:border-box;width:13px;height:13px;border:1.4px solid var(--ink3);border-radius:3px;background:var(--card)}  /* 여러 회차 선택: 회차 왼쪽 체크박스(칸 크기는 그대로) */
+  #exbmchap span.on .cb{border-color:#fff;background:#fff}
+  #exbmchap span.on .cb::after{content:"";position:absolute;left:3.2px;top:.4px;width:3.6px;height:7.2px;border:solid var(--ink);border-width:0 1.9px 1.9px 0;transform:rotate(45deg)}
   .exbm-tab span{white-space:nowrap}
   .kind.exbm-tab{zoom:1.1;margin-bottom:8px;height:48.8px;flex-shrink:0}
   body.dev-cover .kind.exbm-tab{height:44.8px}
@@ -684,11 +716,13 @@ body.dev-cover .tile.wide b{font-size:14px}
   #exbmlist .wr .rn{flex:none;font-size:10.5px;font-weight:700;color:var(--ai);background:#e8eef8;border-radius:6px;padding:1px 5px}
   #exbmGo:disabled, .bmgo:disabled{opacity:.35}
   .kind span.ghost{visibility:hidden;pointer-events:none;flex:0 0 0 !important;padding-left:0;padding-right:0;border-width:1px 0;margin-left:-6px;overflow:hidden}  /* 북마크 페이지: 학습 설정 ★ 칸과 같은 줄 높이만 */
-  .scr[id^="bm-"] .kind span:not(.ghost){flex:1 1 0 !important}
+  .scr[id^="bm-"] .kind span:not(.ghost){flex:1 1 0 !important;position:relative}
+  .scr[id^="bm-"] .kind span em.sbn{position:absolute;top:4px;right:7px;font-style:normal;font-size:10px;font-weight:700;line-height:1;color:#c9a227}  /* 북마크 페이지 문제 종류: 오른쪽 위에 그 종류의 북마크 수 */
+  .scr[id^="bm-"] .kind span.on em.sbn{color:#e6c65a}
   .scr[id^="bm-"] .sets span{position:relative}
   .scr[id^="bm-"] .chap > span.msel:not(.on){border-color:#c9a227;box-shadow:inset 0 0 0 1px #c9a227}  /* 북마크 페이지: 세트를 고른 챕터 = 금색 테두리 */
-  .sets span em.sbn{position:absolute;top:2px;right:4px;font-style:normal;font-size:9.5px;font-weight:700;line-height:1;color:#c9a227}  /* 북마크 페이지 세트 칸: 그 세트의 북마크 문제 수 */
-  .sets span.on em.sbn{color:#e6c65a}
+  .sets span em.sbn, .chap > span > em.sbn{position:absolute;top:2px;right:4px;font-style:normal;font-size:9.5px;font-weight:700;line-height:1;color:#c9a227}  /* 북마크 페이지 세트 칸: 그 세트의 북마크 문제 수 */
+  .sets span.on em.sbn, .chap > span.on > em.sbn{color:#e6c65a}  /* 챕터 칸(북마크 페이지)도 그 챕터의 북마크 수 */
   .scr[id^="bm-"] .appbar .back{margin:1px 0;flex:none}  /* ‹(36px) 위아래 1px → 학습 설정 홈 버튼(38px)과 같은 제목줄 높이 */
   .appbar .bmt{font-size:.72em;color:#c9a227;font-weight:700;margin-left:4px;white-space:nowrap}  /* 북마크 페이지 제목 뒤 ★ 북마크 */
   .bmchap span small{white-space:nowrap}
@@ -697,10 +731,26 @@ body.dev-cover .tile.wide b{font-size:14px}
   .bmlist .wr .rn{flex:none;font-size:10.5px;font-weight:700;color:var(--ai);background:#e8eef8;border-radius:6px;padding:1px 5px}
   .bmlist .wr .k{font-size:16px;min-width:0;flex:0 1 auto;overflow-wrap:anywhere}
   .bmlist .wr > span:not([class]){margin-left:auto;text-align:right;min-width:0;overflow-wrap:anywhere;white-space:normal}
+  #exbmchap span.zero{cursor:default}
+  #exbmchap span small{opacity:1;color:var(--ink3)}  /* 날짜는 흐린 글자색(줄 전체를 흐리게 하지 않아 ★는 선명하게) */
+  #exbmchap span.on small{color:rgba(255,255,255,.65)}
+  #exbmchap span small em.bn{font-style:normal;font-weight:700;color:#c9a227}  /* ★북마크 수 = 다른 북마크 표시와 같은 노란색 */
+  #exbmchap span.on small em.bn{color:#e6c65a}
   #exbmchap span .kan{font-size:10px;color:var(--ai);margin-left:1px}
   #exbmchap span.on .kan{color:#bcd3ff}
   .exbm-sum{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin:12px 2px 4px}
   .exbm-sum b{color:var(--ink)}
+  .su-h.exbm-hh{zoom:1.1;margin:calc(36px / 1.1) 2px calc(6px / 1.1)}  /* 학습 설정 「챕터」와 같은 크기(그 화면은 110%) · 위 여백 +20px */
+  body.dev-cover .su-h.exbm-hh{margin:calc(25px / 1.1) 2px calc(4px / 1.1)}
+  .exbm-hh[hidden], .exbm-hist:empty{display:none}
+  .exbm-hist{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:2px 10px;font-size:12px;font-variant-numeric:tabular-nums}  /* 모의시험 응시이력: 고른 회차와 상관없이 모든 회차 */
+  .exbm-hist .hr{display:grid;grid-template-columns:3.6em 1fr auto 5.4em 2.6em;align-items:center;gap:6px;padding:6px 2px;border-top:1px solid var(--line);color:var(--ink2)}
+  .exbm-hist .hr:first-child{border-top:0}
+  .exbm-hist .hr b{color:var(--ink);font-weight:700;white-space:nowrap}
+  .exbm-hist .hr .kan{font-size:10px;color:var(--ai);margin-left:1px}
+  .exbm-hist .hr .sc{text-align:right;color:var(--ink)}  /* 점수만 색(80% 이상 녹색 · 미만 빨간색), 만점은 검은색 */
+  .exbm-hist .hr .sc b{font-weight:700}
+  .exbm-hist .hr .bm{text-align:right;color:#c9a227;font-weight:700}
   #exbmlist .wr .k{font-size:16px;min-width:0}
   #exbmlist .wr > span:not([class]){margin-left:auto;text-align:right;min-width:0;overflow-wrap:anywhere;white-space:normal}
   #exbmlist .wr .k{flex:0 1 auto;overflow-wrap:anywhere}
@@ -1040,7 +1090,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-dict">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><span class="res-home ico" data-dict-home title="홈" aria-label="홈"></span><h3>준1급 한자 사전 <span class="muted" data-c4="배당"></span></h3></div>
+        <div class="appbar"><span class="res-home ico" data-dict-home title="홈" aria-label="홈"></span><h3>준1급 한자 사전 <span class="muted" data-c4="배당"></span></h3><span class="sub gear" title="설정" aria-label="설정"></span></div>
         <div class="body">
           <div class="dict-top"><div class="search"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><span>한자 · 음독 · 훈독 · 한국어 훈 검색</span></div><div class="clip-go" title="클립 한자로 이동"><span class="s"></span><span class="n"></span></div><div class="kbm-go" title="북마크 한자"><span class="s">★</span><span class="n"></span></div></div>
           <div class="kgr" id="kgr"></div>
@@ -1053,7 +1103,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-kbm">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><div class="back">‹</div><h3>북마크 한자 플래쉬 카드 <span class="muted"></span></h3></div>
+        <div class="appbar"><div class="back">‹</div><h3>북마크 한자 플래쉬 카드 <span class="muted"></span></h3><span class="sub gear" title="설정" aria-label="설정"></span></div>
         <div class="body">
           <div class="kgr" id="kbmgr"></div>
           <div class="kchap" id="kbmchap"></div>
@@ -1065,7 +1115,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-kdet">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><div class="back">‹</div><h3>한자 정보</h3></div>
+        <div class="appbar"><div class="back">‹</div><h3>한자 정보</h3><span class="sub gear" title="설정" aria-label="설정"></span></div>
         <div class="body kdet" id="kdet"></div>
         <div class="kd-foot"><button class="btn ghost kd-prev" id="kdPrev"><i class="ar c">‹</i>이전</button><button class="btn kd-next" id="kdNext">다음<i class="ar r c">›</i></button></div>
       </div></div>
@@ -1074,17 +1124,17 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-srs">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><div class="back">‹</div><h3>플래쉬 카드</h3><span class="sub">7 / 64</span></div>
+        <div class="appbar"><div class="back">‹</div><h3>플래쉬 카드</h3><span class="sub gear" title="설정" aria-label="설정"></span></div>
         <div class="body">
-          <div class="qhead"><div class="bar"><i style="width:11%"></i></div></div>
+          <div class="qhead"><div class="bar"><i style="width:11%"></i></div><span class="cnt">7/64</span></div>
           <div class="flash" id="flash" onclick="this.classList.toggle('flip')"><div class="in">
-            <div class="f"><span class="fc-acts"><span class="fc-clip" title="여기까지 학습 (플래쉬 카드)"></span><span class="fc-star" title="북마크"></span></span><div class="big" id="fk"></div><div class="muted">탭해서 뒤집기 · 음/훈과 뜻을 떠올려 보기</div></div>
+            <div class="f"><span class="fc-acts"><span class="fc-clip" title="여기까지 학습 (플래쉬 카드)"></span><span class="fc-star" title="북마크"></span></span><div class="big" id="fk"></div><div class="muted">탭해서 뒤집기 · 음/훈과 의미를 떠올려 보기</div></div>
             <div class="b" id="fb"></div>
           </div></div>
         </div>
         <div class="kd-foot"><button class="btn ghost" id="fcPrev"><i class="ar c">‹</i>이전</button><button class="btn" id="fcNext">다음<i class="ar r c">›</i></button></div>
       </div></div>
-      <figcaption><b>㊳ 플래쉬 카드</b>카드 오른쪽 위 클립 = 플래쉬 카드 안에서만 쓰는 「여기까지 학습」 표시(한 장만, 사전 클립과 별개), 그 오른쪽 ☆ = 북마크(사전·한자 정보·북마크 한자와 같은 북마크). 오답과 준1급 한자를 같은 큐에서 복습. 카드를 누르면 뒤집혀 음·훈과 뜻을 확인. 아래 「‹ 이전」「다음 ›」으로 카드 이동(북마크 한자에서 열면 북마크한 한자끼리, 위 숫자는 몇 번째 카드인지).</figcaption>
+      <figcaption><b>㊳ 플래쉬 카드</b>카드 오른쪽 위 클립 = 플래쉬 카드 안에서만 쓰는 「여기까지 학습」 표시(한 장만, 사전 클립과 별개), 그 오른쪽 ☆ = 북마크(사전·한자 정보·북마크 한자와 같은 북마크). 오답과 준1급 한자를 같은 큐에서 복습. 카드를 누르면 뒤집혀 음·훈과 의미를 확인. 아래 「‹ 이전」「다음 ›」으로 카드 이동(북마크 한자에서 열면 북마크한 한자끼리, 위 숫자는 몇 번째 카드인지).</figcaption>
     </figure>
   </div>
 </section>
@@ -1099,18 +1149,18 @@ html.app *{-webkit-tap-highlight-color:transparent}
         <div class="appbar"><span class="res-home ico" data-exam-home title="홈" aria-label="홈"></span><h3>모의시험</h3><span class="timer">60:00</span></div>
         <div class="body">
           <div class="exm-top"><div class="card exm-last"><span class="exm-lt">모의시험 결과</span><b>143 → 158 → 85<small class="kan">(간)</small> → 166 → <span style="color:var(--shu)">171</span></b></div><div class="kbm-go exbm-go" title="모의시험 북마크 문제"><span class="s">★</span><span class="n">10</span></div></div>
-          <div class="exm-modes"><div class="exm on" data-mode="full"><b>실전 모드</b><div class="muted">200점 · 60분 · 130문제<br>합격선 약 160점</div></div><div class="exm" data-mode="half"><b>간단 모드</b><div class="muted">104점 · 30분 · 67문제<br>대문별 문제 수 50%(홀수는 올림) · 합격선 약 83점</div></div></div>
+          <div class="exm-modes"><div class="exm on" data-mode="full"><b>실전모드</b><div class="muted">200점 · 60분 · 130문제<br>합격선 약 160점</div></div><div class="exm" data-mode="half"><b>간단모드</b><div class="muted">104점 · 30분 · 67문제<br>대문별 문제 수 50%(홀수는 올림) · 합격선 약 83점</div></div></div>
           <div class="exm-gap"></div>
           <div id="exam"></div>
         </div>
         <div class="exm-foot"><button class="btn shu">시험 시작</button></div>
       </div></div>
-      <figcaption><b>㊴ 모의시험</b>왼쪽 위 집 = 홈(시험 중에는 제출 후 이동). 「실전 모드」는 본시험과 같은 문항 수·배점(200점·60분), 「간단 모드」는 대문마다 문제 수를 절반으로 줄인 짧은 시험 — 홀수면 50%로 나눌 수 없으므로 한 문제 더(10→5, 5→3, 15→8) → 67문제·104점·30분, 합격선은 80%인 약 83점. 두 모드 모두 과목마다 <b>아직 학습하지 않은 문제를 먼저</b>, 모자라면 <b>학습 횟수가 적은 문제</b>에서 랜덤으로 뽑음(이미 많이 푼 문제는 뒤로). 모드를 고르면 아래 대문 아이콘의 「배점×문항 수」와 타이머가 바뀜. 맨 위 「모의시험 결과」는 지난 회차 점수 흐름 — 최대 5건, 가장 최근에 응시한 회차부터 거슬러 5건을 왼쪽(오래된 것) → 오른쪽(최근) 순으로 표시(맨 오른쪽 빨간 숫자 = 최근).  간단 모드(104점 만점) 회차는 「85(간)」처럼 (간)을 붙여 구분. 「시험 시작」을 누르면 타이머가 돌기 시작하고 ㊵ 첫 문제로 이동. 시험 중에 이 화면으로 돌아오면 버튼이 「시험으로 돌아가기」로 바뀜.</figcaption>
+      <figcaption><b>㊴ 모의시험</b>왼쪽 위 집 = 홈(시험 중에는 제출 후 이동). 「실전모드」는 본시험과 같은 문항 수·배점(200점·60분), 「간단모드」는 대문마다 문제 수를 절반으로 줄인 짧은 시험 — 홀수면 50%로 나눌 수 없으므로 한 문제 더(10→5, 5→3, 15→8) → 67문제·104점·30분, 합격선은 80%인 약 83점. 두 모드 모두 과목마다 <b>아직 학습하지 않은 문제를 먼저</b>, 모자라면 <b>학습 횟수가 적은 문제</b>에서 랜덤으로 뽑음(이미 많이 푼 문제는 뒤로). 모드를 고르면 아래 대문 아이콘의 「배점×문항 수」와 타이머가 바뀜. 맨 위 「모의시험 결과」는 지난 회차 점수 흐름 — 최대 5건, 가장 최근에 응시한 회차부터 거슬러 5건을 왼쪽(오래된 것) → 오른쪽(최근) 순으로 표시(맨 오른쪽 빨간 숫자 = 최근).  간단모드(104점 만점) 회차는 「85(간)」처럼 (간)을 붙여 구분. 「시험 시작」을 누르면 타이머가 돌기 시작하고 ㊵ 첫 문제로 이동. 시험 중에 이 화면으로 돌아오면 버튼이 「시험으로 돌아가기」로 바뀜.</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="scr-exq1">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전 모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험 중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
+        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험 중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:23%"></i></div><span class="cnt">30/130</span></div>
           <div class="exq-sec"><b>(一) 読み <em class="exq-last">과목 마지막 문제</em></b><span>1점 · 30/30</span></div>
@@ -1125,7 +1175,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-exq1b">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전 모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험 중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
+        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험 중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:24%"></i></div><span class="cnt">31/130</span></div>
           <div class="exq-sec"><b>(二) 表外の読み <em class="exq-last">새 과목</em></b><span>1점 · 1/10</span></div>
@@ -1140,7 +1190,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-exq2">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전 모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험 중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
+        <div class="appbar"><span class="res-home ico" data-exq-home title="홈" aria-label="홈"></span><h3>모의시험 <span class="res-ch">실전모드</span></h3><span class="exq-r"><span class="timer" data-extimer>60:00</span><button class="exq-sub exq-stop" data-exstop>시험 중지</button><button class="exq-sub" data-exsub>제출</button></span></div>
         <div class="body">
           <div class="qhead"><div class="bar"><i style="width:100%"></i></div><span class="cnt">130/130</span></div>
           <div class="exq-sec"><b>(十) 文章題 <em class="exq-last">마지막 문제</em></b><span>書き取り · 2점 · 15/15</span></div>
@@ -1155,31 +1205,33 @@ html.app *{-webkit-tap-highlight-color:transparent}
     <figure>
       <div class="phone"><div class="scr" id="scr-exres">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><span class="res-home ico" data-exres-home title="홈" aria-label="홈"></span><h3>모의시험 결과</h3><span class="res-nav"><span class="ico" data-exres-list title="모의시험" aria-label="모의시험"></span></span></div>
+        <div class="appbar"><span class="res-home ico" data-exres-home title="홈" aria-label="홈"></span><h3>모의시험 결과</h3><span class="res-nav"><span class="ico sndbtn" title="소리 켜기/끄기" aria-label="소리 켜기/끄기"></span><span class="ico" data-exres-list title="모의시험" aria-label="모의시험"></span></span></div>
         <div class="body">
           <div class="score"><div class="pts"><b>171</b>/200</div>
             <div class="exr-pass"><span class="chip exr-ok">합격</span><span class="muted">합격선 160점 · +11점</span></div>
             <div class="exr-meta"><span>소요 시간 <b>52:14</b></span><span>지난 회차 166 → <b style="color:var(--matcha)">171</b> (+5)</span></div></div>
-          <div class="card exr-sec"><div class="exr-h"><b>과목별 득점</b><span class="muted">각 과목을 선택해서 틀린 문제 확인</span></div><div id="exrBars"></div></div>
+          <div class="card exr-sec"><div class="exr-h"><b>과목별 득점</b></div><div class="exr-tools"><span class="muted">각 과목을 탭하면 틀린 문제가 표시됨</span><button class="exr-all">전체보기</button></div><div id="exrBars"></div></div>
         </div>
         <div style="padding:12px 16px 18px;flex:none" class="btn-row res-foot"><button class="btn ghost" data-exr="bm">오답 모두 북마크</button><button class="btn ghost" data-exr="again">이번 회차 재도전</button><button class="btn" data-exr="menu">모의시험 메뉴로</button></div>
       </div></div>
-      <figcaption><b>㊸ 모의시험 결과</b>문제 화면(㊵㊶㊷)에서 「제출」을 누르면 나오는 화면. 총점(200점 만점)과 합격 여부(합격선 160점), 소요 시간, 지난 회차와 비교. 과목별 득점 막대는 80% 미만이면 빨간색, 오른쪽 ×N은 틀린 문제 수. 과목 줄을 누르면 그 바로 아래에 그 과목의 틀린 문제가 펼쳐짐(다시 누르면 접힘) — 문제 줄을 누르면 해설이 열리고, ☆로 하나씩 북마크하거나 「오답 모두 북마크」로 한 번에 북마크. 「이번 회차 재도전」은 이번 회차와 같은 문제로 바로 다시 시작, 「모의시험 메뉴로」는 ㊴ 모의시험으로 이동. 왼쪽 위 집 = 홈, 오른쪽 위 목록 = ㊴ 모의시험. (초안의 틀린 문제 수는 대문별 잃은 점수 ÷ 배점으로 만든 예시)</figcaption>
+      <figcaption><b>㊸ 모의시험 결과</b>문제 화면(㊵㊶㊷)에서 「제출」을 누르면 나오는 화면. 총점(200점 만점)과 합격 여부(합격선 160점), 소요 시간, 지난 회차와 비교. 과목별 득점 막대와 득점 숫자는 80% 이상이면 녹색, 미만이면 빨간색(만점 숫자는 검은색). 과목 줄을 누르면 그 바로 아래에 그 과목의 틀린 문제가 펼쳐짐(다시 누르면 접힘, 여러 과목을 함께 펼칠 수 있음) · 「과목별 득점」 오른쪽 「전체보기」 = 모든 과목의 틀린 문제를 한꺼번에 펼침(다시 누르면 모두 접힘) — 문제 줄을 누르면 해설이 열리고, ☆로 하나씩 북마크하거나 「오답 모두 북마크」로 한 번에 북마크. 「이번 회차 재도전」은 이번 회차와 같은 문제로 바로 다시 시작, 「모의시험 메뉴로」는 ㊴ 모의시험으로 이동. 왼쪽 위 집 = 홈, 오른쪽 위 목록 = ㊴ 모의시험. (초안의 틀린 문제 수는 대문별 잃은 점수 ÷ 배점으로 만든 예시)</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="scr" id="scr-exbm">
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-        <div class="appbar"><div class="back">‹</div><h3>모의시험 북마크 <span class="muted"></span></h3></div>
+        <div class="appbar"><div class="back">‹</div><h3>모의시험 북마크 <span class="muted"></span></h3><span class="sub gear" title="설정" aria-label="설정"></span></div>
         <div class="body">
           <div class="su-h exbm-h">문제 풀기 방법</div>
           <div class="kind exbm-tab"><span class="on" data-t="0"><b>회차별 문제 풀기</b></span><span data-t="1"><b>전체 문제 풀기</b></span></div>
+          <div class="exbm-mrow" id="exbmmrow"><button class="exbm-mul">여러 회차 선택하기</button></div>
           <div class="kchap" id="exbmchap"></div>
-          <div class="exbm-sum" id="exbmsum"></div>
+          <div class="su-h exbm-hh" id="exbmhh">모의시험 응시이력</div>
+          <div class="exbm-hist" id="exbmhist"></div>
           <div id="exbmlist"></div>
         </div>
         <div class="exm-foot"><button class="btn shu" id="exbmGo">문제 풀기</button></div>
       </div></div>
-      <figcaption><b>㊹ 모의시험 북마크 문제</b>㊴ 모의시험 메뉴의 「모의시험 결과」 오른쪽 ★ 칸(숫자 = 모든 회차의 북마크 문제 수)으로 들어오는 화면. ㊸ 결과 화면에서 오답 ☆(또는 「오답 모두 북마크」)으로 북마크한 문제가 응시 회차별로 모임. 맨 위 탭 「회차별 문제 풀기」 = 회차 칸을 눌러 여러 회차를 골라(다시 누르면 해제) 그 회차들의 북마크만, 「전체 문제 풀기」 = 모든 회차의 북마크(회차 칸 숨김). 아래 「문제 풀기 · N문제」 = ★인 문제(여러 회차에 같은 문제가 있으면 한 번만)를 모의시험 문제 화면에서 과목 순서로 풂 — 시간 제한 없이 걸린 시간만 표시, 채점·결과는 모의시험과 같고 응시 이력(모의시험 결과·회차)에는 남지 않음. 여러 회차를 고르면 줄 앞에 회차 표시. 위쪽 칸 = 최근 10회까지의 회차(번호는 응시 순서, 간단 모드는 (간)) — 5칸씩 2줄, 칸 아래 숫자는 그 회차의 북마크 수(없으면 흐리게). 처음엔 가장 최근 회차가 열림. 줄 = [☆ · 과목 · 문제에서 본 것 · 정답], 줄을 누르면 해설이 펼쳐짐. ☆을 끄면 그 회차 목록과 과목 문제 북마크에서 함께 빠짐(화면을 다시 열 때까지는 ☆로 남아 있어 바로 되돌릴 수 있음). 왼쪽 위 ‹ = 「전체 문제 풀기」 탭에서는 「회차별 문제 풀기」 탭(회차별 북마크 목록)으로, 「회차별 문제 풀기」 탭에서는 모의시험 메뉴로</figcaption>
+      <figcaption><b>㊹ 모의시험 북마크 문제</b>㊴ 모의시험 메뉴의 「모의시험 결과」 오른쪽 ★ 칸(숫자 = 모든 회차의 북마크 문제 수)으로 들어오는 화면. ㊸ 결과 화면에서 오답 ☆(또는 「오답 모두 북마크」)으로 북마크한 문제가 응시 회차별로 모임. 맨 위 탭 「회차별 문제 풀기」 = 회차 칸을 눌러 한 회차씩 골라 그 회차의 북마크만(회차 칸 위 「여러 회차 선택하기」를 켜면 회차 칸에 체크박스가 나오고 여러 회차를 골라 그 회차들의 북마크만, 다시 누르면 해제), 「전체 문제 풀기」 = 모든 회차를 선택(회차 칸에 모두 체크 · 하나를 빼면 「회차별 문제 풀기」 탭으로 돌아감). 아래 「문제 풀기 · N문제」 = ★인 문제(여러 회차에 같은 문제가 있으면 한 번만)를 모의시험 문제 화면에서 과목 순서로 풂 — 시간 제한 없이 걸린 시간만 표시, 채점·결과는 모의시험과 같고 응시 이력(모의시험 결과·회차)에는 남지 않음. 위쪽 칸 = 최근 10회까지의 회차(번호는 응시 순서, 간단모드는 (간)) — 5칸씩 2줄, 칸 아래 숫자는 그 회차의 북마크 수(없으면 흐리게). 처음엔 가장 최근 회차가 선택됨. 회차 칸 아래 「모의시험 응시이력」 = 고른 회차와 상관없이 모든 회차의 [회차 · 날짜 · 모드 · 점수(80% 미만 빨간색) · ★북마크 수]를 최신 회차부터 한꺼번에 표시. 회차를 골라도 북마크 문제 목록은 보여 주지 않고, 왼쪽 위 ‹ = 모의시험 메뉴로</figcaption>
     </figure>
   </div>
 </section>
@@ -1215,6 +1267,20 @@ window.fitWr = root => root && root.querySelectorAll('.wr').forEach(w => { const
   ps.forEach(p => p.style.fontSize = ''); ps.forEach(p => { if (!p.clientWidth || p.scrollWidth <= p.clientWidth + .5) return;
     const f = parseFloat(getComputedStyle(p).fontSize); p.style.fontSize = Math.max(8, f * p.clientWidth / p.scrollWidth - .3).toFixed(2) + 'px'; }); });
 /* 북마크 페이지 제목: 길면 글씨를 줄여 한 줄에 다 보이게 */
+/* 북마크 페이지 세트 칸: 오른쪽 위 ★수(최대 ★999)와 번호가 겹치면 번호 글씨를 줄임(최소 8px) */
+window.fitSetNo = s => { if (!s) return; ['.chap > span', '.sets span'].forEach(q => fitNoIn([...s.querySelectorAll(q)].filter(x => x.querySelector(':scope > em.sbn') && x.querySelector(':scope > .sno')))); };
+window.fitNoIn = X => {
+  X.forEach(x => x.querySelector('.sno').style.fontSize = ''); if (!X.length || !X[0].offsetWidth) return;
+  /* 칸마다 ★수와 겹치지 않고 칸 안(높이 그대로)에 들어가는 가장 큰 번호 크기를 구한 뒤, 모든 세트 번호를 그중 가장 작은 크기로 맞춤 */
+  const ok = (x, b, em, h0, z) => { const r = b.getBoundingClientRect(), e = em.getBoundingClientRect(), c = x.getBoundingClientRect(), g = 1.5 * z;
+    const rt = r.top + r.height * .18;  /* 숫자 윗부분(글자 상자 위쪽 빈 공간 제외) */
+    const hit = r.right > e.left - g && r.left < e.right + g && rt < e.bottom + g && r.bottom > e.top - g;
+    return !hit && r.right <= c.right - 2 * z && r.left >= c.left + 2 * z && c.height <= h0 + .5 && r.top >= c.top + z && r.bottom <= c.bottom - z; };
+  let best = Infinity;
+  X.forEach(x => { const b = x.querySelector('.sno'), em = x.querySelector('em.sbn'), z = em.getBoundingClientRect().width / Math.max(em.offsetWidth, 1) || 1, h0 = x.getBoundingClientRect().height;
+    let lo = 8, hi = parseFloat(getComputedStyle(x).fontSize) + .25; while (hi - lo > .25) { const m = (lo + hi) / 2; b.style.fontSize = m + 'px'; ok(x, b, em, h0, z) ? lo = m : hi = m; }
+    b.style.fontSize = ''; best = Math.min(best, lo); });
+  const fs = Math.floor(best * 2) / 2, base = parseFloat(getComputedStyle(X[0]).fontSize); X.forEach(x => x.querySelector('.sno').style.fontSize = fs < base ? fs + 'px' : ''); };  /* 원래 크기(챕터 번호와 같은 크기)가 상한 */
 window.fitH3 = s => { const h = s && s.querySelector('.appbar h3'); if (!h) return; h.style.fontSize = ''; if (!h.clientWidth || h.scrollWidth <= h.clientWidth + .5) return;
   h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * h.clientWidth / h.scrollWidth - .3).toFixed(2) + 'px'; };
 /* 한자 정보 뜻 글씨: 오른쪽 위 클립과 겹치면 글씨를 줄여 클립과 8px 띄움 (최소 10px) */
@@ -1222,7 +1288,7 @@ window.fitKnm = () => { const t = document.querySelector('#kdet .top'), nm = t &
   nm.style.fontSize = '18px'; nm.style.whiteSpace = 'nowrap'; nm.style.maxWidth = ''; const sc = t.getBoundingClientRect().width / t.offsetWidth, rg = document.createRange(); rg.selectNodeContents(nm);
   let fs = 18; while (fs > 10 && rg.getBoundingClientRect().right > a.getBoundingClientRect().left - 8 * sc) { fs -= .5; nm.style.fontSize = fs + 'px'; }
   if (rg.getBoundingClientRect().right > a.getBoundingClientRect().left - 8 * sc) { nm.style.whiteSpace = 'normal'; nm.style.maxWidth = Math.max(40, (a.getBoundingClientRect().left - 8 * sc - nm.getBoundingClientRect().left) / sc) + 'px'; } };  /* 아주 좁은 화면: 최소 크기로도 넘치면 클립 앞에서 줄바꿈 */
-const fitAllRes = () => { window.fitKnm?.(); document.querySelectorAll('[id^=res-], #scr-exres').forEach(s => window.fitWr(s)); document.querySelectorAll('[id^=bm-]').forEach(s => window.fitH3(s)); };
+const fitAllRes = () => { window.fitKnm?.(); document.querySelectorAll('[id^=res-], #scr-exres').forEach(s => window.fitWr(s)); document.querySelectorAll('[id^=bm-], [id^=q-]').forEach(s => window.fitH3(s)); };
 window.addEventListener('load', () => setTimeout(fitAllRes, 50)); document.fonts && document.fonts.ready.then(() => setTimeout(fitAllRes, 50)); window.addEventListener('resize', () => setTimeout(fitAllRes, 50));
 document.addEventListener('click', e => { if (e.target.closest('.devbar')) setTimeout(fitAllRes, 80); });
 const exW = e => { if (!e.s) return esc(e.w); const c = [...e.s], [a, b] = e.sp; return esc(c.slice(0, a).join('')) + `<u class="exu">${esc(c.slice(a, b).join(''))}</u>` + esc(c.slice(b).join('')); };
@@ -1337,14 +1403,15 @@ const pickSet = (el, items) => { const id = el.id.slice(2), s = window.SEL && wi
     : items.slice(ch * 100 + st * 10, ch * 100 + st * 10 + 10);
   if (s && s.rnd) L = [...L].sort(() => Math.random() - .5);
   if (!L.length) L = items.slice(0, 1);
-  LAST[id] = {ch, st, kind, bm: !!(s && s.bm), bmp: !!(s && s.bmp), lab: (s && s.lab) || '', retry: !!(s && s.items && !s.same), items: L};
+  LAST[id] = {ch, st, kind, bm: !!(s && s.bm), bmp: !!(s && s.bmp), lab: (s && s.lab) || '', retry: !!(s && s.items && !s.same), items: L, dbm: !D.full};
   if (!(s && (s.bm || s.items))) saveLastSet(id, kind, ch, st);
   window.resBuild?.(id); return L; };
 /* 문제 화면 제목 뒤 챕터명 (1-1 · 북마크 · 재도전) */
-const qChip = el => { const id = el.id.slice(2), L = D.full ? LAST[id] : null; const s = !D.full ? (/북마크/.test(el._quizBase?.title || '') ? '' : '1-1') : !L ? '' : L.retry ? '재도전' : L.bmp ? (L.lab || `북마크 ${L.ch + 1}-${L.st + 1}`) : `${L.ch + 1}-${L.st + 1}`; return s ? ` <span class="res-ch">${s}</span>` : ''; };
+const qChip = el => { const id = el.id.slice(2), L = D.full || LAST[id]?.dbm ? LAST[id] : null; const s = !L && !D.full ? (/북마크/.test(el._quizBase?.title || '') ? '' : '1-1') : !L ? '' : L.retry ? '재도전' : L.bmp ? (L.lab || `북마크 ${L.ch + 1}-${L.st + 1}`) : `${L.ch + 1}-${L.st + 1}`; return s ? ` <span class="res-ch">${s}</span>` : ''; };
 function quiz(el, title, items, render, opts = {}) {
   if (!el._quizBase) el._quizBase = {title, items, render, opts};
-  if (D.full) items = pickSet(el, items);  /* 전체 데이터: 고른 챕터·세트의 문제만 */
+  if (D.full || window.SEL?.bmp) items = pickSet(el, items);  /* 전체 데이터: 고른 챕터·세트의 문제만 (초안도 북마크 페이지에서 시작하면 고른 북마크 문제) */
+  else if (LAST[el.id.slice(2)]?.dbm) delete LAST[el.id.slice(2)];
   let i = 0;
   /* 문제별로 입력한 답·손글씨·채점 상태를 기억 → 이전 문제로 돌아가도 그대로 */
   const saved = {};
@@ -1357,6 +1424,7 @@ function quiz(el, title, items, render, opts = {}) {
       ${render(it)}
       <div class="reveal">${opts.panelHtml ? opts.panelHtml(it) : panel(opts.panel ? opts.panel(it) : it)}</div>`, qChip(el)) + `<div class="qfoot"><div class="qf-row"><button class="btn ghost qback" data-qback><i class="ar c">‹</i>이전</button><div class="ctl"></div></div></div>`;
     const rev = el.querySelector('.reveal'), ctl = el.querySelector('.ctl'), res = el.querySelector('.res');
+    window.fitH3(el); requestAnimationFrame(() => window.fitH3(el));  /* 제목이 길면(북마크 챕터 등) 글씨를 줄여 한 줄에 */
     /* 세트의 마지막 문제 다음 = 그 과목의 결과 화면 */
     const last = i === items.length - 1;
     const next = () => { keep(); if (last && window.qGo) { window.setDone?.(el.id.slice(2)); i = 0; draw(); window.qGo('res-' + el.id.slice(2)); return; } i = (i + 1) % items.length; draw(); };
@@ -1437,7 +1505,8 @@ if (D.full) { const sv = store.get('bmq', {}), save = () => store.set('bmq', Obj
   Object.keys(BMQ).forEach(k => { BMQ[k] = savedSet(new Set(sv[k] || []), save); }); if (mig) { save(); store.set('rec', REC); } }  /* 문제 북마크: 기기에 저장 */
 /* 초안 예시: 샘플 문제 2개씩 북마크 + 샘플에 없는 북마크 수 (합계 = 화면의 ★ 숫자) */
 const BM_EXTRA = D.full ? {} : {hyogai: 30, jukugo: 30, kyotsu: 30, write: 30, goji: 30, yoji: 30, taigi: 30, kotowaza: 30, bunsho: 30, kanji: 30};  /* 샘플 2 + 30 = 모두 32개 */
-const bmTotal = id => BMQ[id].size + (BM_EXTRA[id] || 0);
+const BM_SHOW = D.full ? {} : {read: 1202, hyogai: 535};  /* 초안: 학습 설정 ★ 칸에 4자리(1,234)·3자리(567) 북마크 수 예시 */
+const bmTotal = id => BMQ[id].size + (BM_EXTRA[id] || 0) + (BM_SHOW[id] || 0);
 const yomi = (mode) => {
   const tab = (m, label) => `<span class="${m === mode || mode === '全' ? 'on' : ''}" data-m="${m}">${label} <small>${D.c1[m].toLocaleString()}</small></span>`;
   const head = `<div class="seg s10 lock" style="margin-bottom:12px">${tab('音', '音読み')}${tab('訓', '訓読み')}</div>`;
@@ -1580,7 +1649,7 @@ const SETS = {
 window.BMPAGE = {read: 1, hyogai: 1, jukugo: 1, kyotsu: 1, write: 1, goji: 1, kotowaza: 1, yoji: 1, taigi: 1, bunsho: 1, kanji: 1};
 /* 「문제 종류」에서 고른 순서(0,1,2)대로 문제 화면을 다시 그림 */
 /* 문제 종류(탭)마다 문항 수 — 장·세트 개수 계산용 */
-SETS.read.counts = [D.c1['音'], D.c1['訓'], BMQ.read.size];
+SETS.read.counts = [D.c1['音'], D.c1['訓'], bmTotal('read')];
 SETS.yoji.counts = [D.c7, D.c7m];
 SETS.taigi.counts = [D.c8['対義語'], D.c8['類義語']];
 SETS.bunsho.counts = [D.c10['읽'], D.c10['쓰']];
@@ -1620,8 +1689,8 @@ const buildSet = (id, c, P = {}) => {
   <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
   <div class="appbar">${P.sid ? '<div class="back" title="뒤로" aria-label="뒤로">‹</div>' : `<span class="res-home ico" data-qhome title="홈" aria-label="홈">${HOME_SVG}</span>`}<h3><span class="mincho">${c.t}</span>${P.sid ? ' 북마크 <span class="muted bmn"></span>' : ''}</h3><span class="sub gear" title="설정">${GEAR_SVG}</span></div>
   <div class="body su">
-    ${c.tab ? `<div class="su-h">문제 종류</div><div class="kind">${c.tab.map((x, i) => `<span class="${i ? '' : 'on'}${x.startsWith('★') ? ' bmk' : ''}"><b>${x}</b><small>${fmt(c.counts ? c.counts[i] : c.n)}</small></span>`).join('')}${P.sid ? '<span class="bmk ghost" aria-hidden="true"><b>★</b><small>0</small></span>' : ''}</div>` : ''}
-    <div class="su-h">챕터${P.sid ? '<em>복수의 챕터 선택 가능</em>' : ''}</div>
+    ${c.tab ? `<div class="su-h">문제 종류</div><div class="kind">${c.tab.map((x, i) => `<span class="${i ? '' : 'on'}${x.startsWith('★') ? ' bmk' : ''}"><b>${x}</b><small>${fmt(c.counts ? c.counts[i] : c.n)}</small>${P.sid ? `<em class="sbn">★${fmt(c.counts ? c.counts[i] : c.n)}</em>` : ''}</span>`).join('')}${P.sid ? '<span class="bmk ghost" aria-hidden="true"><b>★</b><small>0</small></span>' : ''}</div>` : ''}
+    <div class="su-h">챕터${P.sid ? '<button class="cmul">여러 챕터 선택하기</button>' : ''}</div>
     <div class="chap"></div>
   </div>
   <div class="su-foot">
@@ -1634,6 +1703,7 @@ const buildSet = (id, c, P = {}) => {
 
   let ch = null, st = 0;  /* 챕터는 닫힌 상태가 기본 */
   const MS = new Set();  /* 북마크 페이지: 고른 세트(「챕터-세트」) 여러 개 — 여러 챕터에 걸쳐 한 번에 풂 */
+  let CM = false, lastC = null;  /* 북마크 페이지: CM = 「여러 챕터 선택하기」 켬(챕터 칸에 체크박스, 여러 개 선택) · 끄면 챕터 하나씩만 */
   const CS = new Set();  /* 북마크 페이지: 고른 챕터 — 2개 이상이면 그 챕터들의 세트 전부(세트 칸은 안 보임), 1개면 세트 칸에서 고른 세트 */
   const setsOf = j => Math.max(0, Math.min(10, Math.ceil((total() - j * 100) / 10)));
   const msList = () => CS.size > 1 ? [...CS].sort((p, q) => p - q).flatMap(j => Array.from({length: setsOf(j)}, (_, s) => [j, s]))
@@ -1660,13 +1730,16 @@ const buildSet = (id, c, P = {}) => {
     scr.querySelector('.ordh').textContent = ordRandom() ? `선택된 챕터 내 ${qn}문제 내에서 랜덤 출제` : `선택된 챕터 내 ${qn}문제 내에서 번호 순 출제`; };
   const drawSets = () => { const n = total(), base = ch * 100, k = Math.min(10, Math.ceil((n - base) / 10)), dn = doneSets(ch);
     scr.querySelector('.sets').innerHTML = Array.from({length: k}, (_, j) => { const a = base + j * 10 + 1, b = Math.min(a + 9, n);
-      return `<span class="${(P.sid ? MS.has(ch + '-' + j) : j === st) ? 'on' : ''}${(D.full ? isDone(ch, j) : j < dn) ? ' done' : ''}">${j + 1}<small>${a}~${b}</small>${P.sid ? `<em class="sbn">★${b - a + 1}</em>` : ''}</span>`; }).join('');
+      return `<span class="${(P.sid ? MS.has(ch + '-' + j) : j === st) ? 'on' : ''}${(D.full ? isDone(ch, j) : j < dn) ? ' done' : ''}">${P.sid && CM ? '<i class="cb"></i>' : ''}${P.sid ? `<b class="sno">${j + 1}</b><em class="sbn">★${b - a + 1}</em>` : j + 1}<small>${a}~${b}</small></span>`; }).join('');
     scr.querySelector('.sch').textContent = `챕터 ${ch + 1}`; 
     if (P.sid) { const all = Array.from({length: k}, (_, j) => ch + '-' + j), full = all.every(x => MS.has(x)), sb = scr.querySelector('.str');  /* 북마크 페이지: 완료 수 대신 「전체선택」(이 챕터 세트 전부, 다 골랐으면 「전체해제」) */
       sb.innerHTML = `<button class="sall${full ? ' on' : ''}">${full ? '전체해제' : '전체선택'}</button>`;
       sb.querySelector('button').onclick = () => { all.forEach(x => full ? MS.delete(x) : MS.add(x)); drawChapMs(); drawSets(); }; }
     else scr.querySelector('.str').textContent = `${dn} / ${k} 완료`;
-    scr.querySelectorAll('.sets span').forEach((x, j) => x.onclick = () => { if (P.sid) { const k = ch + '-' + j; MS.has(k) ? MS.delete(k) : MS.add(k); drawChapMs(); } st = j; drawSets(); });
+    if (P.sid) fitSetNo(scr);
+    scr.querySelectorAll('.sets span').forEach((x, j) => x.onclick = () => { if (P.sid) { const k = ch + '-' + j;  /* 세트: 「여러 챕터 선택하기」를 켰을 때만 여러 개, 끄면 하나씩(같은 세트만 고른 상태에서 다시 누르면 해제) */
+      if (CM) MS.has(k) ? MS.delete(k) : MS.add(k); else { const only = MS.has(k) && [...MS].filter(s => s.startsWith(ch + '-')).length === 1; MS.clear(); if (!only) MS.add(k); }
+      drawChapMs(); } st = j; drawSets(); });
     summary(); };
   const drawChapMs = () => {};
   const drawChap = () => { const n = total(), m = Math.ceil(n / 100); if (ch !== null && ch >= m) ch = 0;
@@ -1675,11 +1748,11 @@ const buildSet = (id, c, P = {}) => {
     if (!n) { ch = null; scr.querySelector('.chap').classList.remove('many', 'lots', 'tight'); scr.querySelector('.chap').innerHTML = '<div class="chap-empty"><span class="bl">・북마크한 문제 없음</span><span class="bl">・문제 풀이 결과 페이지에서 북마크한 문제가 표시됨</span></div>'; summary(); return; }
     const box = scr.querySelector('.chap'); box.classList.toggle('many', m > 15); box.classList.toggle('lots', m > 30);
     box.innerHTML = Array.from({length: m}, (_, j) => { const k = Math.min(10, Math.ceil((n - j * 100) / 10));
-      return `<span class="${(P.sid ? CS.has(j) : j === ch) ? 'on' : ''}">${j + 1}<small>${fmt(j * 100 + 1)}~${fmt(Math.min(j * 100 + 100, n))}</small><i style="width:${doneSets(j) / k * 100}%"></i></span>`; }).join('');
+      return `<span class="${(P.sid ? CS.has(j) : j === ch) ? 'on' : ''}">${P.sid && CM ? '<i class="cb"></i>' : ''}${P.sid ? `<b class="sno">${j + 1}</b><em class="sbn">★${Math.min(100, n - j * 100)}</em>` : j + 1}<small>${fmt(j * 100 + 1)}~${fmt(Math.min(j * 100 + 100, n))}</small><i style="width:${doneSets(j) / k * 100}%"></i></span>`; }).join('');
 box.querySelectorAll(':scope > span').forEach((x, j) => x.onclick = () => { st = 0;
-  if (P.sid) { CS.has(j) ? CS.delete(j) : CS.add(j); ch = CS.size === 1 ? [...CS][0] : null; if (ch !== null && ![...MS].some(s => s.startsWith(ch + '-'))) MS.add(ch + '-0'); }  /* 챕터 여러 개 = 세트 칸 없이 그 챕터 전부 */
+  if (P.sid) { if (CM) { CS.has(j) ? CS.delete(j) : CS.add(j); } else { const only = CS.size === 1 && CS.has(j); CS.clear(); if (!only) CS.add(j); } if (CS.has(j)) lastC = j; ch = CS.size === 1 ? [...CS][0] : null; if (ch !== null && ![...MS].some(s => s.startsWith(ch + '-'))) MS.add(ch + '-0'); }  /* 챕터 여러 개 = 세트 칸 없이 그 챕터 전부 */
   else ch = ch === j ? null : j; drawChap(); });
-if (ch === null) { summary(); return; }
+if (ch === null) { if (P.sid) fitSetNo(scr); summary(); return; }
 /* 고른 챕터가 있는 줄의 끝 다음에 세트 판을 끼움 */
 const cols = getComputedStyle(box).gridTemplateColumns.split(' ').length || 5;
 const rowEnd = Math.min(m, (Math.floor(ch / cols) + 1) * cols) - 1;
@@ -1694,14 +1767,18 @@ box.children[rowEnd].insertAdjacentHTML('afterend', `<div class="sets-in"><div c
   suPrev.onclick = () => scr.querySelectorAll('.kind span')[prevKind]?.click();
   syncPrev();
   scr._reset = () => { const LS = P.sid ? null : store.get('lastset', {})[id], ks = scr.querySelectorAll('.kind span'), k0 = P.sid ? Math.max(0, (c.counts || []).findIndex(n => n > 0)) : LS && ks[LS.kind] && !String(c.tab?.[LS.kind] || '').startsWith('★') ? LS.kind : 0;  /* 북마크 페이지: 북마크가 있는 첫 종류 */
-    ks.forEach((y, i) => y.classList.toggle('on', i === k0)); prevKind = k0;
+    ks.forEach((y, i) => y.classList.toggle('on', i === k0)); prevKind = k0; CM = false; scr.querySelector('.cmul')?.classList.remove('on');
     scr.querySelectorAll('.ord span').forEach((y, i) => y.classList.toggle('on', i === 0)); ch = LS ? LS.ch : null; st = LS ? LS.st : 0; MS.clear(); CS.clear(); drawChap(); syncPrev(); };
   scr.querySelectorAll('.ord span').forEach(x => x.onclick = () => { scr.querySelectorAll('.ord span').forEach(y => y.classList.remove('on')); x.classList.add('on'); summary(); });
+  scr.querySelector('.cmul') && (scr.querySelector('.cmul').onclick = () => { CM = !CM; scr.querySelector('.cmul').classList.toggle('on', CM);
+    if (!CM && CS.size > 1) { const k = CS.has(lastC) ? lastC : Math.min(...CS); CS.clear(); CS.add(k); ch = k; if (![...MS].some(s => s.startsWith(k + '-'))) MS.add(k + '-0'); }
+    drawChap(); });
   drawChap();
-  scr._redraw = () => { scr.querySelectorAll('.kind span small').forEach((sm, i) => { if (c.counts) sm.textContent = fmt(c.counts[i]); }); drawChap(); };
+  scr._redraw = () => { scr.querySelectorAll('.kind span small').forEach((sm, i) => { if (c.counts) sm.textContent = fmt(c.counts[i]); });
+    scr.querySelectorAll('.kind span em.sbn').forEach((em, i) => { if (c.counts) em.textContent = '★' + fmt(c.counts[i]); }); drawChap(); };
 
   scr.querySelector('[data-go]').onclick = () => { if (bmP()) return window.bmPageOpen?.(id); const ph = document.getElementById('q-' + id).closest('.phone');
-    if (P.go) { if (P.sid) { if (!msList().length) return; P.go(kindIdx(), msList(), ordRandom()); } else P.go(kindIdx(), ch, st, ordRandom()); } else {
+    if (P.go) { if (P.sid) { if (!msList().length) return; P.go(kindIdx(), msList(), ordRandom(), CS.size > 1 || (CS.size === 1 && setsOf([...CS][0]) > 1 && msList().length === setsOf([...CS][0])) ? `북마크 챕터 ${[...CS].sort((p, q) => p - q).map(j => j + 1).join('·')}` : ''); } else P.go(kindIdx(), ch, st, ordRandom()); } else {
     window.SEL = {id, ch, st, rnd: ordRandom(), bm: isBm(), kind: kindIdx()};  /* 전체 데이터 모드: 고른 세트 */
     if (!isBm()) saveLastSet(id, kindIdx(), ch, st);
     if (c.tab && c.start) c.start(kindIdx()); }
@@ -1718,15 +1795,15 @@ const bmList = (id, k) => { const seen = new Set(); return window.BMSRC[id](k).f
 /* 북마크 페이지 출제: 고른 세트들([[챕터, 세트], …])의 북마크 문제를 모아서 (세트 하나면 예전과 같음) */
 /* 초안: 예시 북마크가 몇 개뿐이라 북마크 페이지에서 여러 챕터를 확인할 수 있게 예시 북마크를 되풀이해 230문제로 보여 줌 (앱은 실제 북마크 수) */
 const BM_DEMO = 230, bmItems = (id, k) => { const L = bmList(id, k); return D.full || !L.length ? L : Array.from({length: BM_DEMO}, (_, i) => L[i % L.length]); };
-window.bmGo = (id, k, ch, st, rnd) => { const L = Array.isArray(ch) ? ch : [[ch, st]], all = bmItems(id, k);
+window.bmGo = (id, k, ch, st, rnd, lab0) => { const L = Array.isArray(ch) ? ch : [[ch, st]], all = bmItems(id, k);
   let items = L.flatMap(([a, b]) => all.slice(a * 100 + b * 10, a * 100 + b * 10 + 10)); if (rnd) items = [...items].sort(() => Math.random() - .5);
-  const [lc, ls] = L[L.length - 1], lab = L.length > 1 ? `북마크 ${L[0][0] + 1}-${L[0][1] + 1} 외 ${L.length - 1}세트` : '';
+  const [lc, ls] = L[L.length - 1], lab = lab0 || (L.length > 1 ? `북마크 ${L[0][0] + 1}-${L[0][1] + 1} 외 ${L.length - 1}세트` : '');
   window.SEL = {id, items, same: true, bm: true, bmp: true, kind: k, ch: lc, st: ls, lab}; SETS[id].start(k); };
 window.bmNext = id => { const L = LAST[id]; if (!L) return null; const n = bmItems(id, L.kind).length, m = Math.ceil(n / 100); let ch = L.ch, st = L.st; const k = Math.min(10, Math.ceil((n - ch * 100) / 10));
   if (st + 1 < k) st++; else if (ch + 1 < m) { ch++; st = 0; } else return null; window.bmGo(id, L.kind, ch, st, false); return {ch, st}; };
 Object.keys(window.BMPAGE).forEach(id => { const c = SETS[id], kinds = c.tab.slice(0, -1), sid = 'bm-' + id; if (!document.getElementById(sid)) return;
   const cb = {t: c.t, no: c.no, tab: kinds, counts: kinds.map((_, k) => bmItems(id, k).length)};
-  buildSet(id, cb, {sid, go: (k, L, rnd) => window.bmGo(id, k, L, 0, rnd),
+  buildSet(id, cb, {sid, go: (k, L, rnd, lab) => window.bmGo(id, k, L, 0, rnd, lab),
     cap: `<b>${c.t} 북마크 문제</b>학습 설정 「문제 종류」의 ★를 누르면 바로 나오는 화면. 학습 설정과 같은 구성 — 「문제 종류」(${kinds.join(' / ')}) → 「챕터」(북마크 문제 100문제씩) → 「세트」(10문제씩) → 랜덤/번호순 → 「시작하기」. 그 종류에서 북마크한 문제만 나옴(처음엔 북마크가 있는 첫 종류가 선택됨).${id === 'kanji' ? ' 読み와 書き取り는 같은 예시 문제라 북마크 목록이 같음(푸는 방식만 다름).' : ''} 결과 화면의 「다음 챕터로」 = 북마크의 다음 세트. 왼쪽 위 ‹ = 학습 설정으로.`});
   const scr = document.getElementById(sid);
   scr._recount = () => { cb.counts = kinds.map((_, k) => bmItems(id, k).length); scr._redraw();
@@ -1804,7 +1881,7 @@ $('#fb').innerHTML = `<div class="mincho" style="font-size:44px;text-align:cente
 
 const EX = [['一','読み','1×30'],['二','表外の読み','1×10'],['三','熟語と一字訓','1×10'],['四','共通の漢字','2×5'],['五','書き取り','2×20'],
   ['六','誤字訂正','2×5'],['七','四字熟語','2×15'],['八','対義語・類義語','2×10'],['九','故事・諺','2×10'],['十','文章題','1×10+2×5']];
-/* 간단 모드: 대문별 문제 수의 50% — 홀수면 한 문제 더(올림). 예) 10→5, 5→3, 15→8 → 67문제 · 104점 */
+/* 간단모드: 대문별 문제 수의 50% — 홀수면 한 문제 더(올림). 예) 10→5, 5→3, 15→8 → 67문제 · 104점 */
 const EX_HALF = ['1×15', '1×5', '1×5', '2×3', '2×10', '2×3', '2×8', '2×5', '2×5', '1×5+2×3'];
 /* 「1×15」 → 「1점×15문제」, 여러 배점이면 줄바꿈 */
 const ptFmt = s => s.split('+').map(x => { const [p, n] = x.split('×'); return `${p}점×${n}문제`; }).join('<br>');
@@ -1861,7 +1938,7 @@ drawExam(false);
 /* ── 초안 버튼 동작: 화면 이동은 해당 화면으로 스크롤 + 테두리 반짝임 ── */
 (() => {
   const S = id => document.getElementById(id);
-  window.onScr = id => { if (id.startsWith('set-')) S(id)?._reset?.(); if (id.startsWith('bm-')) { S(id)?._recount?.(); S(id)?._reset?.(); requestAnimationFrame(() => window.fitH3(S(id))); setTimeout(() => window.fitH3(S(id)), 120); } if (/^(res-|scr-exres)/.test(id)) { requestAnimationFrame(() => window.fitWr(S(id))); setTimeout(() => window.fitWr(S(id)), 120); } if (id === 'scr-kdet') { requestAnimationFrame(() => window.fitKnm()); setTimeout(() => window.fitKnm(), 120); } };  /* 학습 설정 화면에 들어올 때마다 기본값으로 */
+  window.onScr = id => { if (id.startsWith('set-')) S(id)?._reset?.(); if (id.startsWith('bm-')) { S(id)?._recount?.(); S(id)?._reset?.(); requestAnimationFrame(() => window.fitH3(S(id))); setTimeout(() => window.fitH3(S(id)), 120); } if (/^(res-|scr-exres)/.test(id)) { requestAnimationFrame(() => window.fitWr(S(id))); setTimeout(() => window.fitWr(S(id)), 120); } if (id.startsWith('q-')) { requestAnimationFrame(() => window.fitH3(S(id))); setTimeout(() => window.fitH3(S(id)), 120); } if (id === 'scr-kdet') { requestAnimationFrame(() => window.fitKnm()); setTimeout(() => window.fitKnm(), 120); } };  /* 학습 설정 화면에 들어올 때마다 기본값으로 */
   const go = id => { if (window.appGo) return window.appGo(id); window.onScr(id); const ph = S(id).closest('.phone');
     ph.scrollIntoView({behavior: 'smooth', block: 'center'});
     ph.animate([{boxShadow: '0 0 0 0 rgba(200,60,40,0)'}, {boxShadow: '0 0 0 8px rgba(200,60,40,.45)'}, {boxShadow: '0 0 0 0 rgba(200,60,40,0)'}], {duration: 1400, delay: 300}); };
@@ -2091,7 +2168,7 @@ window.qDraw = el => { const st = QST[qid(el)], chip = [...el.querySelectorAll('
     const tabL = id === 'kanji' && c.tab && !(L0 && (L0.bm || L0.retry)) ? (c.tab[D.full && L0 ? L0.kind : 0] || '') + ' ' : '';  /* 준1급 예시 문제: 「読み 1-1」처럼 탭 이름도 */
     scr.innerHTML = `
     <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-    <div class="appbar"><span class="res-home ico" data-res-home title="홈" aria-label="홈">${HOME_SVG}</span><h3><span class="mincho">${c.t}</span> <span class="res-ch">${tabL}${chLabel}</span></h3><span class="res-nav"><span class="ico" data-res-list title="학습 설정" aria-label="학습 설정">${LIST_SVG}</span></span></div>
+    <div class="appbar"><span class="res-home ico" data-res-home title="홈" aria-label="홈">${HOME_SVG}</span><h3><span class="mincho">${c.t}</span> <span class="res-ch">${tabL}${chLabel}</span></h3><span class="res-nav"><span class="ico sndbtn${SND.mute ? ' off' : ''}" title="소리 켜기/끄기" aria-label="소리 켜기/끄기">${sndIcon()}</span><span class="ico" data-res-list title="학습 설정" aria-label="학습 설정">${LIST_SVG}</span></span></div>
     <div class="body">
       <div class="score"><div class="pts"><b>80</b>/100</div>
         <div style="margin-top:8px;font-size:14px"><span class="cur" hidden>챕터 1-1</span><b class="okn">10문제 중 8개 정답</b></div></div>
@@ -2169,7 +2246,7 @@ if (D.full) {
   /* 카드 순서: 북마크 한자에서 열었으면 북마크 한자끼리, 아니면 한자 번호 순 */
   const fcList = k => { const LL = kl(k); try { const L = LL.filter(x => KBM.has(x.k)).map(x => x.k); if (L.includes(k)) return L; } catch (e) {} return LL.map(x => x.k); };
   const fcNav = k => { const L = fcList(k), i = L.indexOf(k), srs = S('scr-srs'), pv = L[i - 1], nx = L[i + 1];
-    srs.querySelector('.appbar .sub').textContent = `${i + 1} / ${L.length}`; srs.querySelector('.qhead .bar i').style.width = `${(i + 1) / L.length * 100}%`;
+    srs.querySelector('.qhead .cnt').textContent = `${i + 1}/${L.length}`; srs.querySelector('.qhead .bar i').style.width = `${(i + 1) / L.length * 100}%`;
     const pb = S('fcPrev'), nb = S('fcNext'); pb.disabled = !pv; nb.disabled = !nx;
     pb.innerHTML = pv ? `<i class="ar">‹</i>이전 <b>${pv}</b>` : '처음 카드'; nb.innerHTML = nx ? `다음 <b>${nx}</b><i class="ar r">›</i>` : '마지막 카드';
     pb.onclick = () => { if (pv) { S('flash').classList.remove('flip'); card(pv); } }; nb.onclick = () => { if (nx) { S('flash').classList.remove('flip'); card(nx); } }; };
@@ -2192,7 +2269,7 @@ if (D.full) {
   srs.querySelectorAll('.srs button').forEach(b => b.onclick = () => {
     const when = b.querySelector('small').textContent; si = (si + 1) % D.kd.length; sn = sn % 64 + 1;
     S('flash').classList.remove('flip'); card(D.kd[si].k);
-    srs.querySelector('.appbar .sub').textContent = `${sn} / 64`; srs.querySelector('.qhead .bar i').style.width = `${sn / 64 * 100}%`;
+    srs.querySelector('.qhead .cnt').textContent = `${sn}/64`; srs.querySelector('.qhead .bar i').style.width = `${sn / 64 * 100}%`;
     toast(srs, `다음 복습: ${when} 뒤`); });
 
   /* 북마크 예시: (一) 외 대문은 문제 화면 샘플 앞 2개를 북마크해 둠 */
@@ -2203,6 +2280,7 @@ if (D.full) {
   Object.keys(window.BMPAGE).forEach(id => document.getElementById('bm-' + id)?._recount?.());
   /* ㉔ 사전: 검색, 필터, 한자 누르면 상세 */
   const dict = S('scr-dict'), klist = S('klist');
+  document.querySelectorAll('.appbar .gear:empty').forEach(g => g.innerHTML = GEAR_SVG);  /* 사전·플래쉬 카드·한자 정보의 톱니 */
   dict.querySelector('[data-dict-home]').innerHTML = HOME_SVG; dict.querySelector('[data-dict-home]').onclick = () => go('scr-home');
   dict.querySelector('.search span:not(.sic)').outerHTML = '<input placeholder="한자 · 음독 · 훈독 · 한국어 훈 검색"><span class="sclr" hidden title="지우기" aria-label="검색어 지우기"></span>';
   const kin = dict.querySelector('.search input'), kclr = dict.querySelector('.search .sclr');
@@ -2335,32 +2413,34 @@ if (D.full) {
   exq2.querySelector('[data-exprev]').onclick = () => toast(exq2, '129번 문제로 (초안에는 이 화면만)');
   exq2.querySelector('[data-exnext2]').onclick = () => { if (!iv) return toast(exq2, '먼저 ㊴에서 「시험 시작」'); submitEx(); };
   /* 모드에 맞춰 문제 화면 표시(실전/간단, 전체 문제 수) */
-  const exqMode = half => { [exq1, exq1b, exq2].forEach(s => s.querySelector('.res-ch').textContent = half ? '간단 모드' : '실전 모드');
+  const exqMode = half => { [exq1, exq1b, exq2].forEach(s => s.querySelector('.res-ch').textContent = half ? '간단모드' : '실전모드');
     exq1.querySelector('.cnt').textContent = half ? '15/67' : '30/130'; exq1.querySelector('.bar i').style.width = half ? '22%' : '23%'; exq2.querySelector('.cnt').textContent = half ? '67/67' : '130/130';
     exq1.querySelector('.exq-sec span').textContent = `1점 · ${half ? '15/15' : '30/30'}`;
     exq1b.querySelector('.cnt').textContent = half ? '16/67' : '31/130'; exq1b.querySelector('.exq-sec span').textContent = `1점 · 1/${half ? 5 : 10}`; exq2.querySelector('.exq-sec span').textContent = `書き取り · 2점 · ${half ? '8/8' : '15/15'}`; };
   /* ㊸ 모의시험 결과: 대문별 점수(예시 합계 171) + 틀린 문제 */
   const exr = S('scr-exres'), EXSC = [27, 8, 9, 8, 34, 6, 26, 20, 14, 19], EXMAX = [30, 10, 10, 10, 40, 10, 30, 20, 20, 20];
   ex.querySelector('[data-exam-home]').innerHTML = HOME_SVG; ex.querySelector('[data-exam-home]').onclick = () => { if (iv) return toast(ex, '시험 중에는 「제출하고 채점」 후 나갈 수 있음'); go('scr-home'); };
-  exr.querySelector('[data-exres-home]').innerHTML = HOME_SVG; exr.querySelector('[data-exres-list]').innerHTML = LIST_SVG;
+  exr.querySelector('[data-exres-home]').innerHTML = HOME_SVG; exr.querySelector('[data-exres-list]').innerHTML = LIST_SVG; syncSndBtns();  /* 결과 화면에도 소리 버튼 */
   exr.querySelector('[data-exres-home]').onclick = () => go('scr-home'); exr.querySelector('[data-exres-list]').onclick = () => go('scr-exam');
   /* 틀린 문제 수(예시) = 대문별 잃은 점수 ÷ 배점 → (一)3 (二)2 (三)1 (四)1 (五)3 (六)2 (七)2 (九)3 (十)1 = 18개 */
   const EXPT = [1, 1, 1, 2, 2, 2, 2, 2, 2, 1];
   const exw = SEC.map((id, i) => (D.r10[id] || []).slice(0, Math.round((EXMAX[i] - EXSC[i]) / EXPT[i])));
   const exBm = new Set(D.full ? [] : ['0:0', '1:1', '4:0', '7:0']);  /* 북마크한 틀린 문제 "대문:번호" (초안: 최근 회차 예시 4개) */
-  let exF = null;  /* 펼친 과목 */
+  const exO = new Set();  /* 펼친 과목들(과목 줄을 누를 때마다 켜고 끔 · 「전체보기」 = 모두 펼침/접기) */
   /* 과목별 득점: 과목 줄을 누르면 그 바로 아래에 틀린 문제가 펼쳐짐(다시 누르면 접힘) */
   const drawW = () => {
     S('exrBars').innerHTML = EX.map((e, i) => { const p = EXSC[i] / EXMAX[i] * 100, n = exw[i].length;
-      const row = `<div class="sbar${p < 80 ? ' low' : ''}${exF === i ? ' sel' : ''}" data-i="${i}"><span class="l">(${e[0]}) ${e[1]}</span><span class="bar"><i style="width:${p}%"></i></span><span class="v">${EXSC[i]}/${EXMAX[i]}</span><span class="wn${n ? '' : ' z'}">×${n}</span></div>`;
-      if (exF !== i) return row;
-      return row + `<div class="exr-wl">${n ? exw[i].map((r, j) => `<div class="wr bad${exBm.has(i + ':' + j) ? ' bmk' : ''}" data-j="${j}"><span class="star" title="북마크"></span><span class="k">${esc(r[0])}</span><span style="color:var(--shu)">${esc(r[1])}</span><span class="mark" data-m="x" style="color:var(--shu)">×</span></div>`).join('') : '<div class="exr-none">이 과목은 틀린 문제 없음</div>'}</div>`; }).join('');
-    exr.querySelectorAll('#exrBars .sbar').forEach(b => b.onclick = () => { const i = +b.dataset.i; exF = exF === i ? null : i; drawW();
-      exr.querySelector('#exrBars .sbar.sel')?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); });
-    exr.querySelectorAll('.exr-wl .wr').forEach(w => { const j = +w.dataset.j, r = exw[exF][j];
+      const row = `<div class="sbar${p < 80 ? ' low' : ''}${exO.has(i) ? ' sel' : ''}" data-i="${i}"><span class="l">(${e[0]}) ${e[1]}</span><span class="bar"><i style="width:${p}%"></i></span><span class="v"><b class="${p < 80 ? 'ng' : 'ok'}">${EXSC[i]}</b>/${EXMAX[i]}</span></div>`;
+      if (!exO.has(i)) return row;
+      return row + `<div class="exr-wl" data-i="${i}">${n ? exw[i].map((r, j) => `<div class="wr bad${exBm.has(i + ':' + j) ? ' bmk' : ''}" data-j="${j}"><span class="star" title="북마크"></span><span class="k">${esc(r[0])}</span><span style="color:var(--shu)">${esc(r[1])}</span><span class="mark" data-m="x" style="color:var(--shu)">×</span></div>`).join('') : '<div class="exr-none">이 과목은 틀린 문제 없음</div>'}</div>`; }).join('');
+    exr.querySelectorAll('#exrBars .sbar').forEach(b => b.onclick = () => { const i = +b.dataset.i, open = !exO.has(i); open ? exO.add(i) : exO.delete(i); drawW();
+      if (open) exr.querySelector(`#exrBars .sbar[data-i="${i}"]`)?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); });
+    exr.querySelector('.exr-all').classList.toggle('on', exO.size === EX.length);
+    exr.querySelectorAll('.exr-wl .wr').forEach(w => { const exF = +w.closest('.exr-wl').dataset.i, j = +w.dataset.j, r = exw[exF][j];
       w.onclick = () => { const had = w.nextElementSibling?.classList.contains('wr-x'); exr.querySelectorAll('.wr-x').forEach(x => x.remove());
         if (!had) w.insertAdjacentHTML('afterend', `<div class="wr-x">${esc([r[2], r[3]].filter(Boolean).join('\n'))}</div>`); };
       w.querySelector('.star').onclick = ev => { ev.stopPropagation(); const k = exF + ':' + j, on = w.classList.toggle('bmk'); on ? exBm.add(k) : exBm.delete(k); window.exStar?.(exF, j, on); window.exbmDraw?.(); toast(exr, on ? '북마크에 추가' : '북마크 해제'); }; }); requestAnimationFrame(() => window.fitWr(exr)); };
+  exr.querySelector('.exr-all').onclick = () => { const all = exO.size === EX.length; exO.clear(); if (!all) EX.forEach((_, i) => exO.add(i)); drawW(); };
   drawW();
   const exTotal = exw.reduce((s, l) => s + l.length, 0);
   exr.querySelector('[data-exr="bm"]').onclick = () => { exw.forEach((l, i) => l.forEach((_, j) => exBm.add(i + ':' + j))); drawW(); window.exbmDraw?.(); toast(exr, `틀린 문제 ${exTotal}개 북마크됨`); };
@@ -2401,7 +2481,7 @@ if (D.full) {
       if (cv && cv.dataset.drawn) { const c = document.createElement('canvas'), r = 0.5; c.width = cv.width * r; c.height = cv.height * r; c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height); X.img[i] = c.toDataURL('image/png'); } };
     const drawQ = () => { const it = X.items[X.i], j = it.j, s = XS[j], N = X.items.length, first = it.k === 0, last = it.k === it.n - 1;
       const prevIt = X.items[X.i - 1], nextIt = X.items[X.i + 1];
-      xq.querySelector('.res-ch').textContent = X.pr ? '북마크 연습' : X.half ? '간단 모드' : '실전 모드'; xq.querySelector('.exq-r').style.visibility = '';
+      xq.querySelector('.res-ch').textContent = X.pr ? '북마크 연습' : X.half ? '간단모드' : '실전모드'; xq.querySelector('.exq-r').style.visibility = '';
       const body = xq.querySelector('.body'), foot = xq.querySelector('.qfoot');
       const isIn = s[5] !== 'hw';
       body.innerHTML = `<div class="qhead"><div class="bar"><i style="width:${(X.i + 1) / N * 100}%"></i></div><span class="cnt">${X.i + 1}/${N}</span></div>
@@ -2450,12 +2530,12 @@ if (D.full) {
       const ch = exr.querySelector('.exr-pass .chip'); ch.textContent = diff >= 0 ? '합격' : '불합격'; ch.className = `chip ${diff >= 0 ? 'exr-ok' : 'exr-ng'}`;
       exr.querySelector('.exr-pass .muted').textContent = `합격선 ${pass}점 · ${diff >= 0 ? '+' : ''}${diff}점`;
       const mm = `${String(Math.floor(X.dur / 60)).padStart(2, '0')}:${String(X.dur % 60).padStart(2, '0')}`;
-      exr.querySelector('.exr-meta').innerHTML = `<span>소요 시간 <b>${mm}</b></span>` + (R.prev ? `<span>지난 회차 ${R.prev.total} → <b style="color:var(--shu)">${R.total}</b> (${R.total - R.prev.total >= 0 ? '+' : ''}${R.total - R.prev.total})</span>` : `<span>${X.half ? '간단 모드' : '실전 모드'} 첫 응시</span>`);
+      exr.querySelector('.exr-meta').innerHTML = `<span>소요 시간 <b>${mm}</b></span>` + (R.prev ? `<span>지난 회차 ${R.prev.total} → <b style="color:var(--shu)">${R.total}</b> (${R.total - R.prev.total >= 0 ? '+' : ''}${R.total - R.prev.total})</span>` : `<span>${X.half ? '간단모드' : '실전모드'} 첫 응시</span>`);
       if (X.pr) { const n = X.items.length, ok = X.ok.filter(Boolean).length; ch.textContent = '연습'; ch.className = 'chip'; exr.querySelector('.exr-pass .muted').textContent = `${n}문제 중 ${ok}개 정답`;
         exr.querySelector('.exr-meta').innerHTML = `<span>소요 시간 <b>${mm}</b></span><span>북마크 연습 · 이력에 안 남음</span>`; }
       EXSC.splice(0, 10, ...R.got); EXMAX.splice(0, 10, ...R.max);
       exw.length = 0; R.wrong.forEach((l, sub) => exw.push(l.map(it => { const id = SEC[sub], row = rowOf(id, it.it); return row; })));
-      exw.its = R.wrong; exBm.clear(); exF = null; drawW(); };
+      exw.its = R.wrong; exBm.clear(); exO.clear(); drawW(); };
     /* 결과 화면 ☆ = 실제 문제 북마크 */
     window.exStar = (sub, j, on) => { const it = X?.res?.wrong[sub]?.[j]; if (!it) return; const id = SEC[sub], k = xkey(it.it); on ? BMQ[id]?.add(k) : BMQ[id]?.delete(k);
       if (X.at) { const E = store.get('exbm', {}), a = (E[X.at] || []).filter(p => !(p[0] === sub && p[1] === k)); if (on) a.push([sub, k]); E[X.at] = a; store.set('exbm', E); window.exbmDraw?.(); }
@@ -2476,7 +2556,7 @@ if (D.full) {
     document.querySelectorAll('[data-exsub]').forEach(b => b.onclick = () => { if (!iv) return toast(b.closest('.scr'), '먼저 「시험 시작」'); if (confirm('지금 제출하고 채점하기')) submitEx(); });
     exBusy = () => !!iv || !!(X && X.phase === 'g');  /* 손글씨 채점 중도 시험 중 */
     exAbort = () => { clearInterval(iv); iv = null; X = null; eb.textContent = '시험 시작'; left = full; setT(); };
-    /* ㊴ 모의시험 결과: 최근 5회 (왼쪽 오래된 것 → 오른쪽 최근), 간단 모드는 (간) */
+    /* ㊴ 모의시험 결과: 최근 5회 (왼쪽 오래된 것 → 오른쪽 최근), 간단모드는 (간) */
     const drawHist = () => { const H = store.get('exams', []).slice(-5), b = ex.querySelector('.exm-last b');
       b.innerHTML = H.length ? H.map((e, n) => `${n === H.length - 1 ? '<span style="color:var(--shu)">' : ''}${e.total}${e.half ? '<small class="kan">(간)</small>' : ''}${n === H.length - 1 ? '</span>' : ''}`).join(' → ') : '<span class="muted" style="font-weight:400">아직 응시 기록 없음</span>'; };
     drawHist();
@@ -2501,38 +2581,39 @@ if (D.full) {
       return H.slice(o).map((e, n) => ({no: o + n + 1, at: e.at, date: new Date(e.at), half: e.half, total: e.total, max: e.max,
         rows: (E[e.at] || []).map(([sub, k]) => { const it = findIt(sub, k); return it ? {sub, r: rowOf(SEC[sub], it), key: k} : null; }).filter(Boolean)})); };
     /* 탭: 0 = 회차별 문제 풀기(회차 칸 여러 개 선택), 1 = 전체 문제 풀기(모든 회차) */
-    let tab = 0, sel = null;
+    let tab = 0, sel = null, mul = false;  /* mul = 「여러 회차 선택하기」 켬(회차 칸에 체크박스, 여러 개 선택) · 끄면 회차 하나씩만 */
+    const mb = xb.querySelector('.exbm-mul');
+    mb.onclick = () => { mul = !mul; if (!mul && sel && sel.size > 1) sel = new Set([Math.max(...sel)]); draw(); };
     const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
     const ukey = x => x.sub + '|' + (D.full ? x.key : x.r[0]);  /* 같은 문제가 여러 회차에 있으면 한 번만 풂 */
-    xb.querySelectorAll('.exbm-tab span').forEach(s => s.onclick = () => { tab = +s.dataset.t; draw(); });
-    const updGo = () => { const gb = S('exbmGo'), u = new Set([...xb.querySelectorAll('#exbmlist .wr.bmk')].map(w => w.dataset.u));
-      gb.disabled = !u.size; gb.textContent = u.size ? `${tab ? '전체' : '선택한 회차'} 문제 풀기 · ${u.size}문제` : (tab ? '북마크한 문제 없음' : '회차를 선택하기'); return u; };
+    /* 탭: 「전체 문제 풀기」 = 모든 회차를 선택(여러 회차 선택 켬) · 「회차별 문제 풀기」 = 가장 최근 회차 하나만 */
+    xb.querySelectorAll('.exbm-tab span').forEach(s => s.onclick = () => { const R = rounds(); if (!R.length) return;
+      const nz = R.map((r, n) => r.rows.length ? n : -1).filter(n => n >= 0);  /* 북마크가 없는 회차는 고를 수 없음 */
+      if (+s.dataset.t) { mul = true; sel = new Set(nz); } else if (tab) { mul = false; sel = new Set(nz.slice(-1)); } draw(); });
+    let curU = new Set();  /* 고른 회차의 북마크 문제(중복 제외) — 목록은 보여 주지 않음 */
+    const updGo = () => { const gb = S('exbmGo'), u = curU;
+      gb.disabled = !u.size; gb.textContent = u.size ? `${tab ? '전체' : '선택한 회차'} 문제 풀기 · ${u.size}문제` : (tab || sel?.size ? '북마크한 문제 없음' : '회차를 선택하기'); return u; };
     const draw = () => { const R = rounds(), tot = R.reduce((s, r) => s + r.rows.length, 0);
       go2.querySelector('.n').textContent = tot; go2.classList.toggle('z', !tot); xb.querySelector('.appbar .muted').textContent = `${tot}문제`;
       xb.querySelectorAll('.exbm-tab span').forEach(s => s.classList.toggle('on', +s.dataset.t === tab));
-      const ch = S('exbmchap'), sum = S('exbmsum'), list = S('exbmlist');
-      if (!R.length) { ch.innerHTML = ''; sum.innerHTML = ''; list.innerHTML = '<div class="kbm-empty"><span class="bl">・응시한 모의시험 없음</span><span class="bl">・모의시험 결과 페이지에서 북마크한 문제가 표시됨</span></div>'; updGo(); return; }
-      if (!sel) sel = new Set([R.length - 1]); [...sel].forEach(n => { if (n >= R.length) sel.delete(n); });
-      ch.hidden = tab === 1;
-      ch.innerHTML = R.map((r, n) => `<span class="${sel.has(n) ? 'on' : ''}${r.rows.length ? '' : ' zero'}" data-n="${n}">${r.no}회${r.half ? '<small class="kan" style="display:inline">(간)</small>' : ''}<small>${md(r.date)} · ★${r.rows.length}</small></span>`).join('');
-      ch.querySelectorAll('span[data-n]').forEach(s => s.onclick = () => { const n = +s.dataset.n; sel.has(n) ? sel.delete(n) : sel.add(n); draw(); });
+      const ch = S('exbmchap'), sum = document.createElement('div'),  /* 고른 회차 요약 줄은 없앰(응시이력에 다 나옴) */ list = S('exbmlist');
+      S('exbmhh').hidden = !R.length; if (!R.length) { ch.innerHTML = ''; sum.innerHTML = ''; S('exbmhist').innerHTML = ''; list.innerHTML = '<div class="kbm-empty"><span class="bl">・응시한 모의시험 없음</span><span class="bl">・모의시험 결과 페이지에서 북마크한 문제가 표시됨</span></div>'; updGo(); return; }
+      const nz = R.map((r, n) => r.rows.length ? n : -1).filter(n => n >= 0);  /* 북마크가 있는 회차만 고를 수 있음(없는 회차 = 체크박스 없음·눌러도 안 고름) */
+      if (!sel) sel = new Set(nz.slice(-1)); [...sel].forEach(n => { if (n >= R.length || !R[n].rows.length) sel.delete(n); });
+      tab = nz.length > 1 && nz.every(n => sel.has(n)) ? 1 : 0;  /* 북마크가 있는 회차를 모두 고르면 「전체 문제 풀기」 탭이 켜짐 */
+      xb.querySelectorAll('.exbm-tab span').forEach(s => s.classList.toggle('on', +s.dataset.t === tab)); mb.classList.toggle('on', mul);
+      ch.innerHTML = R.map((r, n) => `<span class="${sel.has(n) ? 'on' : ''}${r.rows.length ? '' : ' zero'}" data-n="${n}">${mul && r.rows.length ? '<i class="cb"></i>' : ''}${r.no}회${r.half ? '<small class="kan" style="display:inline">(간)</small>' : ''}<small>${md(r.date)} · <em class="bn">★${r.rows.length}</em></small></span>`).join('');
+      S('exbmhist').innerHTML = R.map((r, n) => `<div class="hr"><b>${r.no}회${r.half ? '<small class="kan">(간)</small>' : ''}</b><span>${r.date.getFullYear()}.${md(r.date).replace('/', '.')}</span><span>${r.half ? '간단모드' : '실전모드'}</span><span class="sc"><b class="${r.total / r.max >= .8 ? 'ok' : 'ng'}">${r.total}</b>/${r.max}점</span><span class="bm">★${r.rows.length}</span></div>`).reverse().join('');  /* 응시이력: 항상 모든 회차, 최신 회차부터 */
+      ch.querySelectorAll('span[data-n]').forEach(s => s.onclick = () => { const n = +s.dataset.n; if (!R[n].rows.length) return; if (mul) sel.has(n) ? sel.delete(n) : sel.add(n); else sel = new Set([n]); draw(); });
       const picked = tab ? R.map((_, n) => n) : [...sel].sort((p, q) => p - q), multi = picked.length > 1;
       const rows = picked.flatMap(n => R[n].rows.map(x => ({...x, ri: n})));
       if (tab) sum.innerHTML = `<span><b>전체</b> · ${R[0].no}회 ~ ${R[R.length - 1].no}회</span><span>북마크 ${rows.length}</span>`;
       else if (!picked.length) sum.innerHTML = '';
-      else if (!multi) { const r = R[picked[0]]; sum.innerHTML = `<span><b>${r.no}회</b> · ${r.date.getFullYear()}.${md(r.date).replace('/', '.')} · ${r.half ? '간단 모드' : '실전 모드'}</span><span><b>${r.total}</b>/${r.max}점 · 북마크 ${r.rows.length}</span>`; }
+      else if (!multi) { const r = R[picked[0]]; sum.innerHTML = `<span><b>${r.no}회</b> · ${r.date.getFullYear()}.${md(r.date).replace('/', '.')} · ${r.half ? '간단모드' : '실전모드'}</span><span><b>${r.total}</b>/${r.max}점 · 북마크 ${r.rows.length}</span>`; }
       else sum.innerHTML = `<span><b>${picked.length}개 회차</b> 선택 (${picked.map(n => R[n].no + '회').join('·')})</span><span>북마크 ${rows.length}</span>`;
-      list.innerHTML = rows.length ? rows.map((x, j) => `<div class="wr bmk" data-j="${j}" data-u="${esc(ukey(x))}"><span class="star" title="북마크"></span>${multi ? `<span class="rn">${R[x.ri].no}회</span>` : ''}<span class="sec">(${EX[x.sub][0]})</span><span class="k">${esc(x.r[0])}</span><span>${esc(x.r[1])}</span></div>`).join('')
-        : `<div class="kbm-empty">${!picked.length ? '<span class="bl">・회차를 선택하면 해당 회차에서 북마크한 문제가 표시됨</span><span class="bl">・여러 회차 동시 선택 가능</span>' : multi || tab ? '선택한 회차에 북마크한 문제 없음' : '이 회차에 북마크한 문제가 없음'}</div>`;
-      list.querySelectorAll('.wr').forEach(w => { const x = rows[+w.dataset.j], r = R[x.ri];
-        w.onclick = () => { const had = w.nextElementSibling?.classList.contains('wr-x'); list.querySelectorAll('.wr-x').forEach(y => y.remove());
-          if (!had) w.insertAdjacentHTML('afterend', `<div class="wr-x">${esc([x.r[2], x.r[3]].filter(Boolean).join('\n'))}</div>`); };
-        w.querySelector('.star').onclick = ev => { ev.stopPropagation(); const on = w.classList.toggle('bmk'), id = SEC[x.sub];
-          if (D.full) { const E = store.get('exbm', {}), a = (E[r.at] || []).filter(p => !(p[0] === x.sub && p[1] === x.key)); if (on) a.push([x.sub, x.key]); E[r.at] = a; store.set('exbm', E);
-            on ? BMQ[id]?.add(x.key) : BMQ[id]?.delete(x.key); window.bmSync(id); }
-          else { const ok = (r.no - 1) + '|' + x.key; on ? exOff.delete(ok) : exOff.add(ok); if (x.ri === R.length - 1) { on ? exBm.add(x.key) : exBm.delete(x.key); drawW(); } }
-          go2.querySelector('.n').textContent = tot + [...list.querySelectorAll('.wr')].filter(y => !y.classList.contains('bmk')).length * -1;
-          updGo(); toast(xb, on ? '북마크에 추가' : '북마크 해제'); }; });
+      curU = new Set(rows.map(ukey));
+      list.innerHTML = picked.length && rows.length ? ''  /* 고른 회차의 북마크 문제 목록은 보여 주지 않음(「문제 풀기」로 바로 풂) */
+        : `<div class="kbm-empty">${!picked.length ? '<span class="bl">・회차를 선택하고 「문제 풀기」를 누르면 그 회차에서 북마크한 문제를 풂</span><span class="bl">・「여러 회차 선택하기」를 누르면 여러 회차 선택 가능</span>' : multi || tab ? '선택한 회차에 북마크한 문제 없음' : '이 회차에 북마크한 문제가 없음'}</div>`;
       updGo(); };
     /* 문제 풀기: ★인 문제(중복 제외)를 모의시험 화면에서 풂 — 시간 제한 없음, 응시 이력에는 남기지 않음 */
     S('exbmGo').onclick = () => { const u = updGo(); if (!u.size) return; const R = rounds(), seen = new Set(), list = [];
@@ -2540,8 +2621,8 @@ if (D.full) {
       if (!D.full) { go('scr-exq1'); return setTimeout(() => toast(S('scr-exq1'), `북마크 연습 · ${list.length}문제 (시간 제한 없음)`), 400); }
       window.exPractice?.(list.map(x => ({sub: x.sub, it: findIt(x.sub, x.key)})).filter(x => x.it)); };
     window.exbmDraw = draw;
-    window.exbmBack = () => { if (tab !== 1) return false; tab = 0; draw(); return true; };
-    go2.onclick = () => { sel = null; draw(); go('scr-exbm'); };
+    window.exbmBack = () => false;
+    go2.onclick = () => { sel = null; mul = false; draw(); go('scr-exbm'); };
     draw(); }
 
 
