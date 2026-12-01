@@ -964,7 +964,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
         <div class="appbar"><span class="res-home ico" data-dict-home title="홈" aria-label="홈"></span><h3>준1급 한자 사전 <span class="muted" data-c4="배당"></span></h3></div>
         <div class="body">
-          <div class="dict-top"><div class="search">⌕ <span>한자 · 음독 · 훈독 · 한국어 훈 검색</span></div><div class="clip-go" title="클립 한자로 이동"><span class="s"></span><span class="n"></span></div><div class="kbm-go" title="북마크 한자"><span class="s">★</span><span class="n"></span></div></div>
+          <div class="dict-top"><div class="search"><span class="sic">⌕</span><span>한자 · 음독 · 훈독 · 한국어 훈 검색</span></div><div class="clip-go" title="클립 한자로 이동"><span class="s"></span><span class="n"></span></div><div class="kbm-go" title="북마크 한자"><span class="s">★</span><span class="n"></span></div></div>
           <div class="kgr" id="kgr"></div>
           <div class="kchap" id="kchap"></div>
           <div class="klist" id="klist"></div>
@@ -1208,7 +1208,7 @@ document.addEventListener('click', e => { const b = e.target.closest('.sndbtn');
   const tt = document.createElement('div'); tt.className = 'toast'; tt.textContent = SND.mute ? '모든 소리 꺼짐' : '소리 켜짐'; scr.appendChild(tt); setTimeout(() => tt.remove(), 1500); });
 const frame = (title, sub, inner, chip) => `
   <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-  <div class="appbar"><span class="res-home ico" data-qhome title="홈" aria-label="홈">${HOME_SVG}</span><h3><span class="mincho">${title}</span>${chip || ''}</h3><span class="sub gear" title="설정">${GEAR_SVG}</span></div>
+  <div class="appbar"><span class="res-home ico" data-qhome title="홈" aria-label="홈">${HOME_SVG}</span><h3><span class="mincho">${title}</span>${chip || ''}</h3><span class="res-nav"><span class="ico sndbtn${SND.mute ? ' off' : ''}" title="소리 켜기/끄기" aria-label="소리 켜기/끄기">${sndIcon()}</span><span class="ico" data-qlist title="학습 설정" aria-label="학습 설정">${LIST_SVG}</span></span></div>
   <div class="body">${inner}</div>`;
 /* 훈음 영역: 준1급 한자 행마다 오른쪽 끝에 「사전」(누르면 한자 정보 플로팅 창) */
 const hunHtml = h => { const ks = window._ks ||= new Set([...(D.kall || D.kd.map(x => x.k).join('')), ...(D.jy || []).map(r => r[0])]);
@@ -1227,6 +1227,8 @@ const qTimes = (el, i) => { if (D.full) { const r = REC[el.id.slice(2)]?.[el.dat
 const qStudied = el => { if (D.full) return; const k = `${el.id}|${el.dataset.idx}`; QTIMES[k] = (QTIMES[k] || 0) + 1; };
 /* 세트 고르기 (전체 데이터 모드): 챕터 = 100문제, 세트 = 10문제 (配当漢字는 한자 번호 10자에 딸린 예시 전부) */
 const LAST = {};
+/* 마지막에 푼 챕터·세트(과목별, 기기에 저장) → 학습 설정을 열면 그 세트를 펼친 상태로 (북마크·재도전은 제외) */
+const saveLastSet = (id, kind, ch, st) => { const M = store.get('lastset', {}); M[id] = {kind, ch, st}; store.set('lastset', M); };
 /* 세트를 끝까지 풀면 완료로 저장 (북마크·재도전 모드는 제외) → 학습 설정의 체크·진도 막대 */
 window.setDone = id => { const L = LAST[id]; if (!D.full || !L || L.bm || L.retry) return; SDONE.add(`${id}|${L.kind}|${L.ch}|${L.st}`); store.set('sets', [...SDONE]); document.getElementById('set-' + id)?._redraw?.(); };
 const pickSet = (el, items) => { const id = el.id.slice(2), s = window.SEL && window.SEL.id === id ? window.SEL : null; window.SEL = null;
@@ -1238,6 +1240,7 @@ const pickSet = (el, items) => { const id = el.id.slice(2), s = window.SEL && wi
   if (s && s.rnd) L = [...L].sort(() => Math.random() - .5);
   if (!L.length) L = items.slice(0, 1);
   LAST[id] = {ch, st, kind, bm: !!(s && s.bm), retry: !!(s && s.items && !s.same), items: L};
+  if (!(s && (s.bm || s.items))) saveLastSet(id, kind, ch, st);
   window.resBuild?.(id); return L; };
 /* 문제 화면 제목 뒤 챕터명 (1-1 · 북마크 · 재도전) */
 const qChip = el => { const id = el.id.slice(2), L = D.full ? LAST[id] : null; const s = !D.full ? (/북마크/.test(el._quizBase?.title || '') ? '' : '1-1') : !L ? '' : L.retry ? '재도전' : `${L.ch + 1}-${L.st + 1}`; return s ? ` <span class="res-ch">${s}</span>` : ''; };
@@ -1565,14 +1568,16 @@ box.children[rowEnd].insertAdjacentHTML('afterend', `<div class="sets-in"><div c
   scr.querySelectorAll('.kind span').forEach(x => x.onclick = () => { if (!isBm()) prevKind = kindIdx(); scr.querySelectorAll('.kind span').forEach(y => y.classList.remove('on')); x.classList.add('on'); ch = null; st = 0; drawChap(); syncPrev(); });
   suPrev.onclick = () => scr.querySelectorAll('.kind span')[prevKind]?.click();
   syncPrev();
-  scr._reset = () => { scr.querySelectorAll('.kind span').forEach((y, i) => y.classList.toggle('on', i === 0)); prevKind = 0;
-    scr.querySelectorAll('.ord span').forEach((y, i) => y.classList.toggle('on', i === 0)); ch = null; st = 0; drawChap(); syncPrev(); };
+  scr._reset = () => { const LS = store.get('lastset', {})[id], ks = scr.querySelectorAll('.kind span'), k0 = LS && ks[LS.kind] && !String(c.tab?.[LS.kind] || '').startsWith('★') ? LS.kind : 0;
+    ks.forEach((y, i) => y.classList.toggle('on', i === k0)); prevKind = k0;
+    scr.querySelectorAll('.ord span').forEach((y, i) => y.classList.toggle('on', i === 0)); ch = LS ? LS.ch : null; st = LS ? LS.st : 0; drawChap(); syncPrev(); };
   scr.querySelectorAll('.ord span').forEach(x => x.onclick = () => { scr.querySelectorAll('.ord span').forEach(y => y.classList.remove('on')); x.classList.add('on'); summary(); });
   drawChap();
   scr._redraw = () => { scr.querySelectorAll('.kind span small').forEach((sm, i) => { if (c.counts) sm.textContent = fmt(c.counts[i]); }); drawChap(); };
 
   scr.querySelector('[data-go]').onclick = () => { const ph = document.getElementById('q-' + id).closest('.phone');
     window.SEL = {id, ch, st, rnd: ordRandom(), bm: isBm(), kind: kindIdx()};  /* 전체 데이터 모드: 고른 세트 */
+    if (!isBm()) saveLastSet(id, kindIdx(), ch, st);
     if (c.tab && c.start) c.start(kindIdx());
     if (window.appGo) return window.appGo('q-' + id);  /* PWA: 문제 화면으로 전환 */
     ph.scrollIntoView({behavior: 'smooth', block: 'center'});
@@ -1690,6 +1695,12 @@ drawExam(false);
   .search{display:flex;align-items:center;gap:6px}
   .search input{flex:1;border:0;background:transparent;font:inherit;font-size:13px;outline:none;min-width:0;color:var(--ink)}
   #scr-dict .search input{font-size:15.6px}
+  .search .sic{font-size:2em;line-height:0;flex:none}  /* 돋보기 2배 */
+  .search .sclr{flex:none;margin-left:auto;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink2);font-size:1em;line-height:1;cursor:pointer}
+  .search .sclr{position:relative}
+  .search .sclr::before, .search .sclr::after{content:'';position:absolute;left:50%;top:50%;width:46%;height:1.6px;border-radius:1px;background:currentColor;transform:translate(-50%, -50%) rotate(45deg)}
+  .search .sclr::after{transform:translate(-50%, -50%) rotate(-45deg)}  /* × 를 선으로 그려 원 정중앙에 */
+  .search .sclr[hidden]{display:none}
   .klist .none{grid-column:1/-1;aspect-ratio:auto;padding:16px;font-size:12px;font-family:inherit;color:var(--ink3)}
   .klist .kbm-empty{aspect-ratio:auto;display:block;font-size:12px;font-family:inherit;color:var(--ink3)}  /* 북마크 화면 안내문: 한자 칸 글씨 크기를 물려받지 않게 */
   #kbmlist .kbm-empty{zoom:.9091;padding:16px}  /* 북마크 화면은 121%라서 안내문만 사전(110%)과 같은 크기로 */
@@ -1751,7 +1762,8 @@ drawExam(false);
     const n = e.target.closest('.nav > div');
     if (n) { const to = NAV[n.textContent.slice(1).trim()], here = n.closest('.scr');
       if (to === here.id) toast(here, '지금 보고 있는 화면'); else go(to); return; }
-    if (e.target.closest('[data-qhome]')) { go('scr-home'); return; }  /* 학습 설정·문제 화면의 홈 버튼 */
+    if (e.target.closest('[data-qhome]')) { go('scr-home'); return; }
+    { const ql = e.target.closest('[data-qlist]'); if (ql) { go('set-' + ql.closest('.scr').id.slice(2)); return; } }  /* 문제 화면 오른쪽 위 리스트 → 이 과목 학습 설정 */  /* 학습 설정·문제 화면의 홈 버튼 */
     const qb = e.target.closest('[data-qback]'); if (qb) { const s = qb.closest('.scr'); if (!(s._prev && s._prev()) && !window.appBack?.()) go('set-' + s.id.slice(2)); return; }  /* 문제 화면 아래 ‹ */
     const back = e.target.closest('.appbar .back');
     if (back) { const scr = back.closest('.scr'), id = scr.id;
@@ -2027,8 +2039,10 @@ if (D.full) {
   /* ㉔ 사전: 검색, 필터, 한자 누르면 상세 */
   const dict = S('scr-dict'), klist = S('klist');
   dict.querySelector('[data-dict-home]').innerHTML = HOME_SVG; dict.querySelector('[data-dict-home]').onclick = () => go('scr-home');
-  dict.querySelector('.search span').outerHTML = '<input placeholder="한자 · 음독 · 훈독 · 한국어 훈 검색">';
-  const kin = dict.querySelector('.search input');
+  dict.querySelector('.search span:not(.sic)').outerHTML = '<input placeholder="한자 · 음독 · 훈독 · 한국어 훈 검색"><span class="sclr" hidden title="지우기" aria-label="검색어 지우기"></span>';
+  const kin = dict.querySelector('.search input'), kclr = dict.querySelector('.search .sclr');
+  const syncClr = () => { kclr.hidden = !kin.value; };
+  kclr.onclick = () => { kin.value = ''; syncClr(); drawList(); kin.focus(); };  /* × = 입력한 검색어 지우기 */
   const KBM = D.full ? savedSet(new Set(store.get('kbm', [])), () => store.set('kbm', [...KBM])) : new Set(['乍', '亥', '亨', '伍', '佑', '侃']);  /* 사전에서 북마크한 한자 (초안 예시 6자) */
   /* 클립 = 여기까지 학습한 한자 (한 자만, 기기에 저장). 사전 목록에 빨간 점 */
   /* 사전 챕터: 한자 번호 100자씩 (1~100, 101~200 … 801~858). 누르면 그 챕터 한자가 아래에 펼쳐짐. 처음엔 클립이 있는 챕터(없으면 1~50) */
@@ -2123,7 +2137,7 @@ if (D.full) {
   window.fcStarToggle = () => { const k = S('fk').textContent, on = !KBM.has(k); on ? KBM.add(k) : KBM.delete(k); window.fcStarSync(); fcNav(k);
     klist.querySelector(`[data-k="${k}"]`)?.classList.toggle('bmk', on); window.kdStarSync(S('kdet').dataset.k); drawBm(); toast(S('scr-srs'), on ? `${k} 북마크에 추가` : `${k} 북마크 해제`); };
   window.fcStarSync();
-  kin.oninput = drawList;
+  kin.oninput = () => { syncClr(); drawList(); };
 
   drawGr(); dictTitle(); drawList();
 
