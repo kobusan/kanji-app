@@ -964,7 +964,7 @@ html.app *{-webkit-tap-highlight-color:transparent}
         <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
         <div class="appbar"><span class="res-home ico" data-dict-home title="홈" aria-label="홈"></span><h3>준1급 한자 사전 <span class="muted" data-c4="배당"></span></h3></div>
         <div class="body">
-          <div class="dict-top"><div class="search"><span class="sic">⌕</span><span>한자 · 음독 · 훈독 · 한국어 훈 검색</span></div><div class="clip-go" title="클립 한자로 이동"><span class="s"></span><span class="n"></span></div><div class="kbm-go" title="북마크 한자"><span class="s">★</span><span class="n"></span></div></div>
+          <div class="dict-top"><div class="search"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><span>한자 · 음독 · 훈독 · 한국어 훈 검색</span></div><div class="clip-go" title="클립 한자로 이동"><span class="s"></span><span class="n"></span></div><div class="kbm-go" title="북마크 한자"><span class="s">★</span><span class="n"></span></div></div>
           <div class="kgr" id="kgr"></div>
           <div class="kchap" id="kchap"></div>
           <div class="klist" id="klist"></div>
@@ -1695,7 +1695,7 @@ drawExam(false);
   .search{display:flex;align-items:center;gap:6px}
   .search input{flex:1;border:0;background:transparent;font:inherit;font-size:13px;outline:none;min-width:0;color:var(--ink)}
   #scr-dict .search input{font-size:15.6px}
-  .search .sic{font-size:2em;line-height:0;flex:none}  /* 돋보기 2배 */
+  .search .sic{flex:none;display:grid;place-items:center;width:1.35em;height:1.35em}  .search .sic svg{width:100%;height:100%;display:block}  /* 돋보기: 그림(SVG)으로 그려 줄 가운데에 */
   .search .sclr{flex:none;margin-left:auto;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink2);font-size:1em;line-height:1;cursor:pointer}
   .search .sclr{position:relative}
   .search .sclr::before, .search .sclr::after{content:'';position:absolute;left:50%;top:50%;width:46%;height:1.6px;border-radius:1px;background:currentColor;transform:translate(-50%, -50%) rotate(45deg)}
