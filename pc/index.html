@@ -1310,7 +1310,8 @@ const ansExp = p => { const m = p.match(/^(.*?)[［\[（(]([^］\]）)]*)[］\]�
   inner.split('・').filter(Boolean).forEach(b => { set.add(pre + b); for (let k = 1; k <= Math.min(4, pre.length); k++) set.add(pre.slice(0, -k) + b); });
   return [...set].flatMap(x => ansExp(x + post)); };
 const ansAlts = s => [...new Set(ansSplit(s).flatMap(ansExp))];
-const ansOk = (v, a) => { const n = String(v ?? '').replace(/[\s　]/g, ''); return !!n && ansAlts(a).includes(n); };
+const toHira = s => String(s ?? '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));  /* 채점은 히라가나·가타카나 구분 없이 */
+const ansOk = (v, a) => { const n = toHira(String(v ?? '').replace(/[\s　]/g, '')); return !!n && ansAlts(a).map(toHira).includes(n); };
 /* 답 표시: ・ 대신 ／, ［ ］는 펼쳐서 (ほ［は］んぜん → ほんぜん／はんぜん). （ ）표기는 그대로 */
 const ansDisp = s => ansSplit(s).flatMap(p => { const m = p.match(/^(.*?)(.)[［\[](.*?)[］\]](.*)$/);
   return m ? [m[1] + m[2] + m[4], ...m[3].split('・').map(b => m[1] + b + m[4])] : [p]; }).join('／');
@@ -1630,8 +1631,8 @@ const rei = (mode, el, src, name) => {
   <div class="canvas" style="height:115px"><canvas></canvas><span class="clr">지우기</span></div>`,
   {input: mode === '읽', head,
    panelHtml: it => panel({a: it.w, r: it.a ? `${ansDisp(it.a)}　（전체: ${ansDisp(it.r)}）` : ansDisp(it.r), h: it.hk || '', ko: it.m}).replace(`<div class="a">${esc(it.w)}</div>`, `<div class="a qtext" style="font-size:26px">${ul(it)}</div>`),
-   check: (it, v) => { const n = s => String(s ?? '').replace(/[\s　]/g, '');
-     if (multi(it)) { const rs = it.r.split('／'); return rs.every((r, j) => cands(r).includes(n(v[j])) || ansOk(v[j], r)); }
+   check: (it, v) => { const n = s => toHira(String(s ?? '').replace(/[\s　]/g, ''));
+     if (multi(it)) { const rs = it.r.split('／'); return rs.every((r, j) => cands(r).map(toHira).includes(n(v[j])) || ansOk(v[j], r)); }
      return ansOk(v[0], it.a || it.r); }});
 };
 kanjiQ('읽');
