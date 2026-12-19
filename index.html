@@ -1836,11 +1836,16 @@ bunsho('읽');
 
 const groups = {}; D.s4.forEach(x => { const g = x.k; (groups[g] = groups[g] || []).push(x); });
 const kItems = Object.values(groups).map(arr => ({arr, id: D.full ? 'k4:' + arr[0].k : undefined, a: arr[0].k, r: arr[0].on, h: arr.map(x => `${x.a}（${x.r}）`).join('\n') + '\n' + [...new Set(arr.flatMap(x => x.hk.split('\n')))].join('\n'), ko: arr.map(x => `${x.a}: ${x.ko}`).join('  /  '), ja: arr.map(x => `${x.a}: ${x.ja}`).join('\n'), f: arr[0].f}));
-const opts4 = ['あ','あい','いん','えい','かん','きょう','こう','しょう'];
+const R4 = [...new Set([...kItems.map(x => x.r), 'あ','あい','いん','えい','かん','きょう','こう','しょう'].filter(Boolean))];
+const opts4 = it => { let s = [...String(it.a || '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);  /* 보기 = 정답 읽기 + 다른 읽기 7개(한자마다 늘 같은 보기) */
+  const rnd = () => (s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296;
+  const pool = R4.filter(r => r !== it.r), o = it.r ? [it.r] : [];
+  while (o.length < 8 && pool.length) o.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+  return o.sort((a, b) => a.localeCompare(b, 'ja')); };
 quiz($('#q-kyotsu'), '(四) 共通の漢字', kItems, it => `
   <div class="qcard" style="min-height:160px"><div class="qinst">두 문장의 （　）에 공통으로 들어갈 한자를 보기의 읽기에서 고르기</div>
   ${it.arr.map((x, j) => `<div class="qtext" style="font-size:18px">${j + 1}. ${mark(x.q)}</div>`).join('')}</div>
-  <div class="choices">${opts4.map(o => `<span>${o}</span>`).join('')}</div>
+  <div class="choices">${opts4(it).map(o => `<span>${esc(o)}</span>`).join('')}</div>
   <div class="canvas" style="height:105px"><canvas></canvas><span class="clr">지우기</span></div>`,
   {after: (el) => el.querySelectorAll('.choices span').forEach(s => s.onclick = () => {
      const on = s.classList.contains('on');
