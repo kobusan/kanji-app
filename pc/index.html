@@ -372,6 +372,9 @@ body.dev-cover .tile.wide b{font-size:14px}
   .qcard > .qtimes{position:absolute;top:10px;right:14px;margin:0;line-height:14px}
   /* 「N회 학습」 아래로 5px 띄움: 카드 위쪽 여백 = 10(위치) + 14(글자) + 5 */
   .qcard:has(> .qtimes){padding-top:29px !important}
+  .qcard > .yk{position:absolute;top:7px;left:12px;width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mincho);font-size:12px;font-weight:700;color:#fff;line-height:1}
+  .qcard > .yk.on{background:var(--shu)} .qcard > .yk.kun{background:var(--ai)}  /* 音 = 음독 · 訓 = 훈독 */
+  .qcard:has(> .yk){padding-top:29px !important}
   .qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
   .qhead .bar{flex:1}
   .qhead .cnt{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
@@ -1512,11 +1515,12 @@ if (D.full) { const sv = store.get('bmq', {}), save = () => store.set('bmq', Obj
 const BM_EXTRA = D.full ? {} : {hyogai: 30, jukugo: 30, kyotsu: 30, write: 30, goji: 30, yoji: 30, taigi: 30, kotowaza: 30, bunsho: 30, kanji: 30};  /* 샘플 2 + 30 = 모두 32개 */
 const BM_SHOW = D.full ? {} : {read: 1202, hyogai: 535};  /* 초안: 학습 설정 ★ 칸에 4자리(1,234)·3자리(567) 북마크 수 예시 */
 const bmTotal = id => BMQ[id].size + (BM_EXTRA[id] || 0) + (BM_SHOW[id] || 0);
+const ykIcon = it => it && (it.c === '音' || it.c === '訓') ? `<span class="yk ${it.c === '音' ? 'on' : 'kun'}" title="${it.c === '音' ? '음독' : '훈독'}">${it.c}</span>` : '';  /* 음독/훈독 아이콘 */
 const yomi = (mode) => {
   const tab = (m, label) => `<span class="${m === mode || mode === '全' ? 'on' : ''}" data-m="${m}">${label} <small>${D.c1[m].toLocaleString()}</small></span>`;
   const head = `<div class="seg s10 lock" style="margin-bottom:12px">${tab('音', '音読み')}${tab('訓', '訓読み')}</div>`;
   quiz($('#q-read'), '(一) 読み · ' + {音: '音読み', 訓: '訓読み', 全: 'すべて', '★': '북마크'}[mode], mode === '全' ? D.s1 : mode === '★' ? [...D.bm1, ...D.s1].filter((x, k, a) => BMQ.read.has(itemKey(x)) && a.findIndex(y => itemKey(y) === itemKey(x)) === k) : D.s1.filter(x => x.c === mode), it => `
-  <div class="qcard"><div class="qinst">밑줄 친 한자의 읽기를 히라가나로</div><div class="qtext">${mark(it.q)}</div></div>
+  <div class="qcard">${ykIcon(it)}<div class="qinst">밑줄 친 한자의 읽기를 히라가나로</div><div class="qtext">${mark(it.q)}</div></div>
   <div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"><button>확인</button></div>
   <div class="muted demo-ans" style="margin-top:6px">예시 정답: ${esc(it.a)} (초안 확인용 표시)</div>`,
   {input: true, head});
@@ -2496,7 +2500,7 @@ if (D.full) {
       const isIn = s[5] !== 'hw';
       body.innerHTML = `<div class="qhead"><div class="bar"><i style="width:${(X.i + 1) / N * 100}%"></i></div><span class="cnt">${X.i + 1}/${N}</span></div>
         <div class="exq-sec"><b>${secLabel(j)}${X.i === N - 1 ? ' <em class="exq-last">마지막 문제</em>' : last ? ' <em class="exq-last">과목 마지막 문제</em>' : first && X.i ? ' <em class="exq-last">새 과목</em>' : ''}</b><span>${j >= 9 ? (j === 9 ? '読み · ' : '書き取り · ') : ''}${s[4]}점 · ${it.k + 1}/${it.n}</span></div>
-        <div class="qcard"${isIn ? '' : ' style="min-height:110px"'}>${prompt(j, it.it)}</div>
+        <div class="qcard"${isIn ? '' : ' style="min-height:110px"'}>${j === 0 ? ykIcon(it.it) : ''}${prompt(j, it.it)}</div>
         ${isIn ? (s[5] === 'in2' ? '<div class="ans-in"><input placeholder="① 熟語の読み" lang="ja"></div><div class="ans-in"><input placeholder="② 一字訓の読み" lang="ja"></div>' : '<div class="ans-in"><input placeholder="ひらがなで入力" lang="ja"></div>')
           : '<div class="canvas"><canvas></canvas><span class="clr">지우기</span></div>'}
         <div class="muted exq-note">${isIn ? '정답·오답은 제출한 후 결과 화면에서 공개' : '書取り 문제는 제출 후 결과 화면에서 정답을 보고 직접 ○/X 채점'}</div>`;
